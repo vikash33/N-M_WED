@@ -3,11 +3,833 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=./music-card.html" />
-  <title>Neha &amp; Mayank — Wedding Invitation</title>
-  <script>window.location.replace('./music-card.html');</script>
+  <title>Wedding Invitation | Neha & Mayank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f6e29c;
+      --gold-dark: #b8860b;
+      --maroon: #680512;
+      --maroon-dark: #3a020a;
+      --maroon-light: #8a1222;
+      --cream: #fffdf5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at center, #5c0812 0%, #290107 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Falling Petals Background */
+    #petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      background: radial-gradient(circle, #ff4d6d 20%, #c9184a 100%);
+      border-radius: 150% 0 150% 150%;
+      opacity: 0.85;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* Traditional Hanging Garlands / Jhumar Decoration */
+    .top-decorations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      pointer-events: none;
+      z-index: 15;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" fill="%23d4af37"><path d="M0,0 h1200 v15 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 q-30,25 -60,0 Z" opacity="0.35"/><circle cx="30" cy="50" r="4"/><circle cx="90" cy="50" r="4"/><circle cx="150" cy="50" r="4"/><circle cx="210" cy="50" r="4"/><circle cx="270" cy="50" r="4"/><circle cx="330" cy="50" r="4"/><circle cx="390" cy="50" r="4"/><circle cx="450" cy="50" r="4"/><circle cx="510" cy="50" r="4"/><circle cx="570" cy="50" r="4"/><circle cx="630" cy="50" r="4"/><circle cx="690" cy="50" r="4"/><circle cx="750" cy="50" r="4"/><circle cx="810" cy="50" r="4"/><circle cx="870" cy="50" r="4"/><circle cx="930" cy="50" r="4"/><circle cx="990" cy="50" r="4"/><circle cx="1050" cy="50" r="4"/><circle cx="1110" cy="50" r="4"/><circle cx="1170" cy="50" r="4"/></svg>');
+      background-repeat: repeat-x;
+      background-size: cover;
+    }
+
+    /* Music Controller */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      background: rgba(104, 5, 18, 0.85);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .music-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold-light);
+    }
+
+    /* ---------- STAGE 1: 3D ENVELOPE OPENING ---------- */
+    #envelope-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #680512 0%, #1e0105 100%);
+      z-index: 100;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+    }
+
+    #envelope-stage.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-title {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      animation: pulse 2s infinite;
+    }
+
+    .envelope-title h3 { font-size: 1.1rem; text-transform: uppercase; margin-bottom: 6px; }
+    .envelope-title p { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: #fff; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    .envelope-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 350px;
+      height: 240px;
+      background: linear-gradient(135deg, #7c0b19, #4a030c);
+      border-radius: 8px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(212, 175, 55, 0.5);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) rotateX(8deg);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 175px solid transparent;
+      border-right: 175px solid transparent;
+      border-top: 135px solid #8e1525;
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.4));
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 175px solid #6b0915;
+      border-right: 175px solid #6b0915;
+      border-bottom: 125px solid #55050f;
+      border-top: 115px solid transparent;
+      border-radius: 0 0 8px 8px;
+      z-index: 3;
+    }
+
+    .envelope-card {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 15px;
+      height: 205px;
+      background: var(--cream);
+      border: 3px double var(--gold);
+      border-radius: 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      text-align: center;
+      padding: 15px;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .envelope-wrapper.open .envelope-card {
+      transform: translateY(-160px) scale(1.05);
+    }
+
+    .envelope-card .ganesha-mini {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .envelope-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--maroon-dark);
+    }
+
+    .envelope-card p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      margin-top: 6px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 105px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f6e29c, #c59b27 65%, #8a680e);
+      border: 3px solid #fff3c4;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--maroon-dark);
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+    }
+
+    /* ---------- STAGE 2: MAIN WEDDING INVITATION ---------- */
+    main {
+      display: none;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      padding: 60px 18px 80px;
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    main.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header & Ganesha */
+    .ganesha-header {
+      margin-bottom: 35px;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .ganesha-icon {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.6));
+    }
+
+    .mantra-title {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .shloka {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .welcome-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .invite-text {
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #f7e6ce;
+      letter-spacing: 0.5px;
+    }
+
+    /* 3D COUPLE CARD - PROPER IMAGE DISPLAY */
+    .card-scene {
+      perspective: 1200px;
+      margin: 40px auto;
+      max-width: 380px;
+    }
+
+    .card-3d {
+      position: relative;
+      background: linear-gradient(155deg, #fffcf5, #f5e6c8);
+      padding: 22px;
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 35px 75px rgba(0, 0, 0, 0.65);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .card-inner-border {
+      border: 1px solid var(--gold-dark);
+      border-radius: 14px;
+      padding: 6px;
+      position: relative;
+    }
+
+    /* Photo Frame with Royal Traditional Arch / Border */
+    .photo-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      aspect-ratio: 10 / 14;
+      background: #3a020a;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+      transform: translateZ(25px);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .card-3d:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    .card-caption {
+      margin-top: 18px;
+      color: var(--maroon);
+      transform: translateZ(35px);
+    }
+
+    .card-caption h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--maroon-dark);
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+      margin-bottom: 2px;
+    }
+
+    .card-caption .wedding-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .card-caption .new-journey {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* Scroll Cue */
+    .scroll-cue {
+      margin: 40px 0 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+
+    /* ---------- SPECIAL REVEAL / SCRATCH CARD SECTION ---------- */
+    #special-reveal {
+      background: rgba(104, 5, 18, 0.45);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 40px 24px;
+      margin: 40px auto;
+      max-width: 480px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    #special-reveal h2 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    #special-reveal .reveal-instruction {
+      font-size: 0.85rem;
+      color: #ecd9be;
+      margin-bottom: 25px;
+      letter-spacing: 0.5px;
+    }
+
+    .scratch-outer-box {
+      position: relative;
+      width: 320px;
+      height: 180px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      background: var(--cream);
+      color: var(--maroon);
+    }
+
+    /* Revealed Underneath Card Details */
+    .scratch-reveal-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .scratch-reveal-content .kalash-icon {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .scratch-reveal-content .wedding-date {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--maroon);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .scratch-reveal-content .wedding-time {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .scratch-reveal-content .wedding-venue {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #3a020a;
+      line-height: 1.3;
+    }
+
+    /* Scratch Foil Canvas */
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* RSVP & Warm Wishes */
+    .rsvp-section {
+      margin-top: 45px;
+      padding-top: 25px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.4);
+    }
+
+    .rsvp-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-details {
+      font-size: 0.85rem;
+      color: #ebd9be;
+      line-height: 1.6;
+    }
+
+    .rsvp-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      margin-top: 10px;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 420px) {
+      .envelope { width: 310px; height: 215px; }
+      .envelope-flap { border-left-width: 155px; border-right-width: 155px; border-top-width: 120px; }
+      .envelope-pocket { border-left-width: 155px; border-right-width: 155px; border-bottom-width: 110px; }
+      .wax-seal { top: 90px; width: 56px; height: 56px; }
+      .envelope-card { height: 180px; }
+      .scratch-outer-box { width: 285px; height: 165px; }
+    }
+  </style>
 </head>
 <body>
-  <p>Opening the invitation… <a href="./music-card.html">Tap here if it does not open.</a></p>
+
+  <!-- Petals Falling effect -->
+  <div id="petals-container"></div>
+
+  <!-- Traditional Top Border -->
+  <div class="top-decorations"></div>
+
+  <!-- Music Toggle Button -->
+  <button class="music-btn" id="musicToggleBtn" aria-label="Toggle Music">
+    <svg viewBox="0 0 24 24" id="musicIcon">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+  </button>
+
+  <!-- Background Music Audio (Traditional instrumental wedding music) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/123/123-200.wav" type="audio/wav">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- 1ST PAGE: 3D ENVELOPE -->
+  <section id="envelope-stage">
+    <div class="envelope-title">
+      <h3>Wedding Invitation</h3>
+      <p>Neha &amp; Mayank</p>
+    </div>
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-card">
+          <div class="ganesha-mini">🕉️</div>
+          <h2>We Are Getting Married!</h2>
+          <p>Shree Ganeshay Namah</p>
+          <div style="font-size: 0.65rem; color: #a17918; margin-top: 10px;">TAP SEAL TO OPEN</div>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="wax-seal">ॐ</div>
+      </div>
+    </div>
+    <div style="margin-top: 35px; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px; color: var(--gold-light);">
+      TAP THE WAX SEAL TO OPEN INVITATION
+    </div>
+  </section>
+
+  <!-- 2ND PAGE: MAIN WEDDING CARD & SCRATCH SECTION -->
+  <main id="mainInvite">
+    <header class="ganesha-header">
+      <!-- Ganesha Golden Artwork SVG -->
+      <svg class="ganesha-icon" viewBox="0 0 100 100">
+        <path d="M50 10 C35 10, 25 25, 25 40 C25 50, 32 60, 40 65 C43 67, 44 70, 44 75 C44 80, 46 83, 50 85 C54 83, 56 80, 56 75 C56 70, 57 67, 60 65 C68 60, 75 50, 75 40 C75 25, 65 10, 50 10 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+        <path d="M42 35 Q40 40 38 45 Q36 50 40 55 Q45 60 50 63 Q55 60 60 55 Q64 50 62 45 Q60 40 58 35" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="50" cy="22" r="3" fill="#d4af37"/>
+        <path d="M47 28 Q50 32 53 28" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+        <path d="M50 42 Q50 62 45 68" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+        <path d="M35 30 Q50 15 65 30" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="50" cy="35" r="1.5" fill="#d4af37"/>
+      </svg>
+      <div class="mantra-title">|| श्री गणेशाय नमः ||</div>
+      <div class="shloka">"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"</div>
+      
+      <div class="welcome-text">Heartiest Welcome</div>
+      <p class="invite-text">
+        With the divine blessings of Lord Ganesha, we invite you to join us on this sacred new life journey as we celebrate the wedding of
+      </p>
+    </header>
+
+    <!-- 3D COUPLE CARD -->
+    <div class="card-scene" id="cardScene">
+      <div class="card-3d" id="card3d">
+        <div class="card-inner-border">
+          <div class="photo-frame">
+            <!-- DISPLAYING REF6A81004.jpg -->
+            <img src="REF6A81004.jpg" alt="Neha and Mayank Wedding Couple" onerror="this.src='https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=600'" />
+          </div>
+          <div class="card-caption">
+            <h1>Neha &amp; Mayank</h1>
+            <div class="wedding-tag">Wedding Invitation</div>
+            <div class="new-journey">Thanking Lord Ganesha for our New Life Journey</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">↓ Scroll Down to Scratch &amp; Reveal Details ↓</div>
+
+    <!-- 3RD SECTION: SPECIAL REVEAL / SCRATCH CARD -->
+    <section id="special-reveal">
+      <h2>✨ Special Reveal ✨</h2>
+      <p class="reveal-instruction">Scratch the gold foil below to reveal Wedding Date &amp; Venue</p>
+
+      <div class="scratch-outer-box">
+        <div class="scratch-reveal-content">
+          <div class="kalash-icon">🪔</div>
+          <div class="wedding-date">14th February 2027</div>
+          <div class="wedding-time">7:00 PM Onwards</div>
+          <div class="wedding-venue">
+            <strong>Grand Heritage Lawn</strong><br>
+            Maharaja Agrasen Marg, New Delhi
+          </div>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+
+      <!-- RSVP -->
+      <div class="rsvp-section">
+        <div class="rsvp-title">— RSVP &amp; Warm Regards —</div>
+        <div class="rsvp-details">
+          Family &amp; Friends of Neha &amp; Mayank<br>
+          Contact: +91 98765 43210 / +91 91234 56789
+        </div>
+        <div class="rsvp-names">We await your blessings!</div>
+      </div>
+    </section>
+
+    <div style="font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--gold-light); margin-top: 30px;">
+      With Love, Blessings &amp; Gratitude
+    </div>
+  </main>
+
+  <script>
+    // 1. Envelope Open Animation
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const envelopeStage = document.getElementById('envelope-stage');
+    const mainInvite = document.getElementById('mainInvite');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+
+    let audioPlaying = false;
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        audioPlaying = true;
+        musicIcon.innerHTML = `<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>`;
+      }).catch(err => console.log('Audio autoplay prevented'));
+    }
+
+    envelopeWrapper.addEventListener('click', () => {
+      if (envelopeWrapper.classList.contains('open')) return;
+      envelopeWrapper.classList.add('open');
+
+      // Try to play audio on click
+      playAudio();
+
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden');
+        mainInvite.classList.add('visible');
+        initScratchCard();
+        createPetals();
+      }, 1500);
+    });
+
+    // Music Toggle
+    musicToggleBtn.addEventListener('click', () => {
+      if (audioPlaying) {
+        bgMusic.pause();
+        audioPlaying = false;
+        musicIcon.innerHTML = `<path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73l4.73 4.73 1.27-1.27L4.27 3zM14 7h4V3h-6v3.27l2 2V7z"/>`;
+      } else {
+        playAudio();
+      }
+    });
+
+    // 2. 3D Tilt Effect on Couple Card
+    const cardScene = document.getElementById('cardScene');
+    const card3d = document.getElementById('card3d');
+
+    cardScene.addEventListener('mousemove', (e) => {
+      const rect = cardScene.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = ((x / rect.width) - 0.5) * 16;
+      const rotateX = ((y / rect.height) - 0.5) * -16;
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    cardScene.addEventListener('mouseleave', () => {
+      card3d.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // 3. Falling Petals Animation
+    function createPetals() {
+      const container = document.getElementById('petals-container');
+      const petalCount = 35;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.width = Math.random() * 12 + 8 + 'px';
+        petal.style.height = Math.random() * 14 + 8 + 'px';
+        petal.style.animationDuration = Math.random() * 4 + 5 + 's';
+        petal.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(petal);
+      }
+    }
+
+    // 4. Scratch Card Feature
+    function initScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.parentElement.getBoundingClientRect();
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Draw Indian traditional gold texture
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#d4af37');
+      grad.addColorStop(0.3, '#f9e79f');
+      grad.addColorStop(0.5, '#b8860b');
+      grad.addColorStop(0.7, '#f4d03f');
+      grad.addColorStop(1, '#9a7d0a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Gold pattern overlay
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < canvas.width; i += 20) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 40, canvas.height);
+        ctx.stroke();
+      }
+
+      // Decorative text on scratch foil
+      ctx.fillStyle = '#4a030c';
+      ctx.font = '700 15px "Cinzel", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ SCRATCH HERE ✨', canvas.width / 2, canvas.height / 2 - 12);
+      ctx.font = '500 11px "Montserrat", sans-serif';
+      ctx.fillText('TO REVEAL WEDDING DATE', canvas.width / 2, canvas.height / 2 + 14);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - bounds.left, y: clientY - bounds.top };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+      canvas.addEventListener('mousemove', scratch);
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+    }
+  </script>
 </body>
 </html>
