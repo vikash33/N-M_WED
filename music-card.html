@@ -3,39 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#E8DFF0" />
-  <title>Neha &amp; Mayank — Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <title>Wedding Invitation | Blessings of Lord Ganesha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --plum: #4A314D;
-      --plum-soft: #6D5071;
-      --lilac: #E8DFF0;
-      --gold: #C9A875;
-      --gold-dark: #946F3D;
-      --ivory: #FDFBF9;
-      --card-inner: #F6F0FA;
+      --gold: #d4af37;
+      --gold-light: #f6e29c;
+      --maroon: #5e0b15;
+      --maroon-dark: #3b040b;
+      --cream: #fdf8ef;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; margin: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #EFE8F6, #D3C3E1);
-      color: var(--plum);
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #7a1220 0%, #3b040b 65%, #1f0206 100%);
+      color: var(--cream);
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    #card {
-      width: min(430px, 100vw);
-      height: 100svh;
+    /* ---------- STAGE 1: 3D ENVELOPE ---------- */
+    #envelope-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #6b0f1a 0%, #2a0308 100%);
+      z-index: 100;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #envelope-stage.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tap-hint {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .envelope-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope {
       position: relative;
+      width: 320px;
+      height: 220px;
+      background: linear-gradient(145deg, #8c1726, #5c0a14);
+      border-radius: 6px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(212, 175, 55, 0.4);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px) rotateX(6deg);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 120px solid #a11c2d;
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid #75101d;
+      border-right: 160px solid #75101d;
+      border-bottom: 115px solid #630c17;
+      border-top: 105px solid transparent;
+      border-radius: 0 0 6px 6px;
+      z-index: 3;
+    }
+
+    .envelope-card {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      height: 180px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      text-align: center;
+      padding: 12px;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .envelope-wrapper.open .envelope-card {
+      transform: translateY(-130px) scale(1.04);
+    }
+
+    .envelope-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--maroon);
+    }
+
+    .envelope-card p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: #8b6914;
+      margin-top: 4px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f6e29c, #c59b27 65%, #8a680e);
+      border: 2px solid #fff3c4;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--maroon-dark);
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    /* ---------- STAGE 2: MAIN INVITE ---------- */
+    main {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+      padding: 40px 18px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    main.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ganesha-header {
+      margin-bottom: 28px;
+    }
+
+    .ganesha-symbol {
+      font-size: 2.6rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+    }
+
+    .mantra {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+    }
+
+    .thank-note {
+      max-width: 600px;
+      margin: 14px auto 0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #f4e6d2;
+    }
+
+    /* 3D Couple Card */
+    .card-scene {
+      perspective: 1100px;
+      margin: 34px auto;
+      max-width: 360px;
+    }
+
+    .card-3d {
+      position: relative;
+      background: linear-gradient(160deg, #fffdf8, #f3e4c3);
+      padding: 16px 16px 26px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .photo-frame {
+      border-radius: 12px;
       overflow: hidden;
-      background: var(--ivory);
-      box-shadow: 0 20px 60px rgba(74, 49, 
+      border: 2px solid var(--gold);
+      aspect-ratio: 3 / 4;
+      background: #2b070c;
+      transform: translateZ(20px);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-caption {
+      margin-top: 16px;
+      color: var(--maroon);
+      transform: translateZ(30px);
+    }
+
+    .card-caption h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .card-caption p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      color: #7d5d12;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue {
+      margin: 36px 0 48px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ---------- STAGE 3: SCRATCH CARD ---------- */
+    .scratch-section {
+      background: rgba(255, 248, 232, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      padding: 36px 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .scratch-section h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.45rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .scratch-section .sub {
+      font-size: 0.9rem;
+      color: #ebd9be;
+      margin-bottom: 24px;
+    }
+
+    .scratch-container {
+      position: relative;
+      width: 310px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      background: var(--cream);
+      color: var(--maroon);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .reveal-content .date {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .reveal-content .time {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8b6914;
+      margin: 4px 0;
+    }
+
+    .reveal-content .venue {
+      font-size: 0.85rem;
+      color: #4a2c2a;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    .footer-note {
+      margin-top: 44px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 420px) {
+      .envelope { width: 280px; height: 195px; }
+      .envelope-flap { border-left-width: 140px; border-right-width: 140px; border-top-width: 108px; }
+      .envelope-pocket { border-left-width: 140px; border-right-width: 140px; border-bottom-width: 102px; }
+      .wax-seal { top: 82px; width: 52px; height: 52px; }
+      .scratch-container { width: 270px; height: 155px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1ST PAGE: 3D ENVELOPE -->
+  <section id="envelope-stage">
+    <div class="tap-hint">Tap the Seal to Open Your Invitation</div>
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-card">
+          <h2>You Are Invited</h2>
+          <p>Shree Ganeshay Namah</p>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="wax-seal">ॐ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2ND PAGE: GANESHA BLESSING & 3D COUPLE CARD -->
+  <main id="mainInvite">
+    <header class="ganesha-header">
+      <div class="ganesha-symbol">ॐ श्री गणेशाय नमः</div>
+      <div class="mantra">With the Divine Blessings of Lord Ganesha</div>
+      <p class="thank-note">
+        We warmly welcome you to celebrate the beginning of our new life journey together.
+        We thank Lord Ganesha for His endless grace, love, and blessings as we step into
+        this sacred bond of marriage.
+      </p>
+    </header>
+
+    <div class="card-scene" id="cardScene">
+      <div class="card-3d" id="card3d">
+        <div class="photo-frame">
+          <!-- Make sure REF6A81004.jpg is in the same folder -->
+          <img src="REF6A81004.jpg" alt="Wedding Couple Portrait" />
+        </div>
+        <div class="card-caption">
+          <h1>Together Forever</h1>
+          <p>New Life Journey • Wedding Invitation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">↓ Scroll Down to Scratch &amp; Reveal the Date ↓</div>
+
+    <!-- 3RD SECTION: SCRATCH CARD -->
+    <section class="scratch-section">
+      <h2>Reveal the Wedding Date</h2>
+      <p class="sub">Use your finger or mouse to scratch the golden foil below</p>
+
+      <div class="scratch-container">
+        <div class="reveal-content">
+          <div class="date">14 February 2027</div>
+          <div class="time">7:00 PM Onwards</div>
+          <div class="venue">Grand Heritage Lawn, New Delhi</div>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+    </section>
+
+    <div class="footer-note">With Love &amp; Gratitude, We Await Your Presence</div>
+  </main>
+
+  <script>
+    // 1. Envelope Open Animation
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const envelopeStage = document.getElementById('envelope-stage');
+    const mainInvite = document.getElementById('mainInvite');
+
+    envelopeWrapper.addEventListener('click', () => {
+      if (envelopeWrapper.classList.contains('open')) return;
+      envelopeWrapper.classList.add('open');
+
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden');
+        mainInvite.classList.add('visible');
+        initScratchCard();
+      }, 1500);
+    });
+
+    // 2. 3D Tilt Effect on Couple Card
+    const cardScene = document.getElementById('cardScene');
+    const card3d = document.getElementById('card3d');
+
+    cardScene.addEventListener('mousemove', (e) => {
+      const rect = cardScene.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = ((x / rect.width) - 0.5) * 18;
+      const rotateX = ((y / rect.height) - 0.5) * -18;
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    cardScene.addEventListener('mouseleave', () => {
+      card3d.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // 3. Interactive Scratch Card
+    function initScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.parentElement.getBoundingClientRect();
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Golden foil layer
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c89b2b');
+      grad.addColorStop(0.5, '#f4df9b');
+      grad.addColorStop(1, '#a67c1e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#4a0710';
+      ctx.font = '600 16px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SCRATCH HERE', canvas.width / 2, canvas.height / 2);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - bounds.left, y: clientY - bounds.top };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+      canvas.addEventListener('mousemove', scratch);
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+    }
+  </script>
+</body>
+</html>
