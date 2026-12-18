@@ -8,12 +8,12 @@
 <style>
   :root {
     --wine: #6e1f2f;
-    --wine-dark: #4a121d;
+    --wine-dark: #450f1a;
     --gold: #d4af37;
-    --gold-light: #f3e5ab;
+    --gold-light: #f6e7b0;
     --blush: #fdf4f0;
     --ivory: #fffbf7;
-    --text: #3d2228;
+    --text: #3b1f25;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -28,73 +28,145 @@
 
   /* Falling Petals */
   #petals {
-    position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden;
+    position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden;
   }
   .petal {
     position: absolute; top: -10%;
     background: radial-gradient(circle at 30% 30%, #f8c8dc, #d9829b);
     border-radius: 60% 40% 60% 40%;
-    opacity: 0.7;
+    opacity: 0.75;
     animation: fall linear infinite;
   }
   @keyframes fall {
-    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.85; }
     100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
   }
 
   /* Music Button */
   #music-btn {
-    position: fixed; bottom: 20px; right: 20px; z-index: 100;
-    width: 46px; height: 46px; border-radius: 50%;
+    position: fixed; bottom: 20px; right: 20px; z-index: 120;
+    width: 48px; height: 48px; border-radius: 50%;
     background: var(--wine); color: var(--gold-light);
     border: 2px solid var(--gold);
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px; cursor: pointer;
+    font-size: 19px; cursor: pointer;
     box-shadow: 0 6px 18px rgba(110,31,47,0.35);
     transition: transform 0.2s;
   }
   #music-btn.playing { animation: pulse 2s infinite; }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.6); }
-    50% { box-shadow: 0 0 0 10px rgba(212,175,55,0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.65); }
+    50% { box-shadow: 0 0 0 11px rgba(212,175,55,0); }
   }
 
-  /* 1. 3D Book Cover Opening */
-  #cover-overlay {
+  /* 1. 3D Envelope Cover Opening */
+  #envelope-screen {
     position: fixed; inset: 0; z-index: 200;
-    background: radial-gradient(circle at center, #fcece6, #eed5cd);
+    background: radial-gradient(circle at top, #fff6f2, #f1dad1);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    perspective: 1200px;
-    transition: opacity 0.8s ease, visibility 0.8s;
+    padding: 20px;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
   }
-  #cover-overlay.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+  #envelope-screen.hidden-screen {
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
 
-  .book {
-    width: 280px; height: 390px; position: relative;
-    transform-style: preserve-3d; cursor: pointer;
-    transition: transform 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+  .envelope-scene {
+    perspective: 1100px;
+    cursor: pointer;
   }
-  .book.open { transform: rotateY(-130deg) scale(1.25); }
-  .book-front {
-    position: absolute; inset: 0;
-    background: linear-gradient(145deg, var(--wine), var(--wine-dark));
-    border: 3px solid var(--gold); border-radius: 6px 14px 14px 6px;
-    box-shadow: inset 0 0 0 8px rgba(212,175,55,0.2), 12px 18px 40px rgba(0,0,0,0.35);
+
+  .envelope {
+    width: 310px; max-width: 88vw; height: 210px;
+    position: relative;
+    background: linear-gradient(160deg, var(--wine), var(--wine-dark));
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 20px 45px rgba(69,15,26,0.35), inset 0 0 0 6px rgba(212,175,55,0.16);
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+  .envelope:hover { transform: translateY(-4px) scale(1.01); }
+
+  /* Inner Card Rising from Envelope */
+  .env-letter {
+    position: absolute; left: 14px; right: 14px; bottom: 10px; height: 175px;
+    background: var(--ivory);
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px; text-align: center; color: var(--gold-light);
-    backface-visibility: hidden;
+    text-align: center; padding: 12px;
+    z-index: 1;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
   }
-  .ganesh-emblem {
+  .envelope.open .env-letter {
+    transform: translateY(-95px);
+    z-index: 4;
+  }
+  .env-letter-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--wine); font-weight: 700;
+  }
+  .env-letter-sub {
+    font-size: 11px; letter-spacing: 2px; color: #7a4b55; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* Left, Right & Bottom Envelope Pockets */
+  .env-pocket-left {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(135deg, #7c2436, #591624);
+    clip-path: polygon(0 0, 54% 52%, 0 100%);
+    border-radius: 12px 0 0 12px;
+  }
+  .env-pocket-right {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(225deg, #7c2436, #591624);
+    clip-path: polygon(100% 0, 46% 52%, 100% 100%);
+    border-radius: 0 12px 12px 0;
+  }
+  .env-pocket-bottom {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(0deg, #4b101c, #6e1f2f);
+    clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid rgba(212,175,55,0.35);
+  }
+
+  /* Top Flap */
+  .env-flap {
+    position: absolute; top: 0; left: 0; right: 0; height: 118px;
+    z-index: 5; transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    background: linear-gradient(180deg, #822639, #631a29);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-top: 2px solid var(--gold);
+  }
+  .envelope.open .env-flap {
+    transform: rotateX(175deg);
+    z-index: 0;
+  }
+
+  /* Wax Seal */
+  .wax-seal {
+    position: absolute; left: 50%; top: 82px; transform: translateX(-50%);
+    z-index: 6; width: 52px; height: 52px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #e5c158, #b5891f);
+    border: 2px solid var(--gold-light);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center;
     font-family: 'Noto Sans Devanagari', sans-serif;
-    font-size: 32px; color: var(--gold); margin-bottom: 10px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    font-size: 18px; font-weight: 600; color: var(--wine-dark);
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
-  .book-title { font-family: 'Playfair Display', serif; font-size: 30px; letter-spacing: 1px; margin: 12px 0; }
-  .book-date { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
-  .tap-hint {
-    margin-top: 28px; font-size: 13px; letter-spacing: 2px;
+  .envelope.open .wax-seal {
+    opacity: 0; transform: translateX(-50%) scale(0.5);
+  }
+
+  .env-prompt {
+    margin-top: 26px; font-size: 12px; letter-spacing: 2px;
     text-transform: uppercase; color: var(--wine); font-weight: 600;
-    animation: bounce 1.8s infinite;
+    text-align: center; animation: bounce 1.8s infinite;
   }
   @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
@@ -106,18 +178,18 @@
 
   .mantra {
     font-family: 'Noto Sans Devanagari', sans-serif;
-    font-size: 12px; color: var(--wine); opacity: 0.85;
+    font-size: 12px; color: var(--wine); opacity: 0.9;
     margin-bottom: 14px; line-height: 1.7;
   }
 
   /* 2. Hero First Page */
   .hero {
     min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    background: linear-gradient(180deg, rgba(255,251,247,0.92), rgba(253,244,240,0.96));
-    border-bottom: 1px solid rgba(212,175,55,0.25);
+    background: linear-gradient(180deg, var(--ivory), var(--blush));
+    border-bottom: 1px solid rgba(212,175,55,0.28);
   }
   .arch-frame {
-    width: 190px; height: 230px; margin: 16px auto;
+    width: 192px; height: 234px; margin: 16px auto;
     border-radius: 100px 100px 12px 12px;
     border: 2.5px solid var(--gold); padding: 6px;
     box-shadow: 0 12px 30px rgba(110,31,47,0.18);
@@ -129,8 +201,8 @@
     animation: slowZoom 8s ease-in-out infinite alternate;
   }
   @keyframes slowZoom {
-    0% { transform: scale(1) rotate(0deg); }
-    100% { transform: scale(1.09) rotate(1deg); }
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
   }
   .names {
     font-family: 'Playfair Display', serif; font-size: 40px; color: var(--wine);
@@ -141,13 +213,13 @@
   .scroll-arrow { margin-top: 20px; font-size: 20px; color: var(--gold); animation: bounce 1.8s infinite; }
 
   /* 3. Pull to Reveal Scroll */
-  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #a37a1e; font-weight: 600; }
   .section-title { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--wine); margin: 4px 0 24px; }
 
   .rod {
     height: 16px; width: 92%; margin: 0 auto;
     background: linear-gradient(90deg, #b88a28, #f3e5ab, #d4af37, #f3e5ab, #b88a28);
-    border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); position: relative; z-index: 2;
+    border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); position: relative; z-index: 2;
   }
   .scroll-paper {
     width: 82%; margin: 0 auto; background: var(--ivory);
@@ -160,11 +232,10 @@
   .reveal-day { font-size: 12px; letter-spacing: 3px; color: #7a4b55; text-transform: uppercase; }
   .reveal-date { font-family: 'Playfair Display', serif; font-size: 52px; color: var(--wine); line-height: 1; margin: 4px 0; }
   .reveal-month { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; color: var(--text); }
-  .reveal-year { font-size: 14px; letter-spacing: 4px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+  .reveal-year { font-size: 14px; letter-spacing: 4px; color: #a37a1e; font-weight: 600; margin-top: 2px; }
 
   .tassel-wrap {
     display: flex; flex-direction: column; align-items: center; cursor: pointer; margin-top: -2px;
-    transition: transform 0.3s;
   }
   .tassel-string { width: 2px; height: 28px; background: var(--gold); }
   .tassel-bead { width: 12px; height: 12px; border-radius: 50%; background: var(--wine); border: 1.5px solid var(--gold); }
@@ -204,7 +275,7 @@
     padding: 4px 12px; border-radius: 20px; background: var(--blush); color: var(--wine); font-weight: 600; margin-bottom: 10px;
   }
   .event-name { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--wine); margin-bottom: 6px; }
-  .event-time { font-size: 14px; font-weight: 600; color: #b5891f; margin-bottom: 10px; }
+  .event-time { font-size: 14px; font-weight: 600; color: #a37a1e; margin-bottom: 10px; }
   .event-venue { font-size: 12px; color: #5c3a42; line-height: 1.5; }
 
   /* 5. Venue & Buttons */
@@ -236,20 +307,26 @@
 <body>
 
 <div id="petals"></div>
-<audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+<audio id="bg-music" src="song.mp3" autoplay loop playsinline preload="auto"></audio>
 <button id="music-btn" title="Play/Pause Music">♫</button>
 
-<!-- 1. 3D Book Cover -->
-<div id="cover-overlay" onclick="openInvite()">
-  <div class="book" id="book">
-    <div class="book-front">
-      <div class="ganesh-emblem">॥ श्री गणेशाय नमः ॥</div>
-      <div class="book-date">Shubh Vivaah</div>
-      <div class="book-title">Neha<br>&amp;<br>Mayank</div>
-      <div class="book-date">25 Jan 2027</div>
+<!-- 1. 3D Envelope Cover -->
+<div id="envelope-screen" onclick="openEnvelope()">
+  <div class="envelope-scene">
+    <div class="envelope" id="envelope">
+      <div class="env-flap"></div>
+      <div class="wax-seal">ॐ</div>
+      <div class="env-letter">
+        <div class="env-letter-sub">Shubh Vivaah</div>
+        <div class="env-letter-names">Neha &amp; Mayank</div>
+        <div class="env-letter-sub">25 Jan 2027</div>
+      </div>
+      <div class="env-pocket-left"></div>
+      <div class="env-pocket-right"></div>
+      <div class="env-pocket-bottom"></div>
     </div>
   </div>
-  <div class="tap-hint">Tap the book to open</div>
+  <div class="env-prompt">Tap the envelope to open</div>
 </div>
 
 <!-- 2. Hero Page -->
@@ -394,34 +471,52 @@
   const music = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-btn');
   let isPlaying = false;
+  let envelopeOpened = false;
 
-  function openInvite() {
-    document.getElementById('book').classList.add('open');
-    setTimeout(() => {
-      document.getElementById('cover-overlay').classList.add('opened');
-    }, 650);
-    playMusicFadeIn();
-    spawnPetals();
-  }
-
-  function playMusicFadeIn() {
-    music.volume = 0;
+  function startAudio() {
+    if (!music) return;
+    music.volume = 0.7;
     music.play().then(() => {
       isPlaying = true;
       musicBtn.classList.add('playing');
-      let vol = 0;
-      const fade = setInterval(() => {
-        if (vol < 0.7) { vol += 0.05; music.volume = Math.min(vol, 0.7); }
-        else clearInterval(fade);
-      }, 150);
     }).catch(() => {});
   }
 
-  musicBtn.addEventListener('click', () => {
+  // Try autoplay on load, and unlock immediately on first interaction anywhere
+  window.addEventListener('DOMContentLoaded', () => {
+    startAudio();
+  });
+
+  ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, function unlockOnce() {
+      if (!isPlaying && music.paused) {
+        startAudio();
+      }
+      if (isPlaying) {
+        document.removeEventListener(evt, unlockOnce);
+      }
+    }, { passive: true });
+  });
+
+  function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    startAudio();
+    document.getElementById('envelope').classList.add('open');
+    spawnPetals();
+    setTimeout(() => {
+      document.getElementById('envelope-screen').classList.add('hidden-screen');
+    }, 1150);
+  }
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (isPlaying) {
-      music.pause(); isPlaying = false; musicBtn.classList.remove('playing');
+      music.pause();
+      isPlaying = false;
+      musicBtn.classList.remove('playing');
     } else {
-      music.play(); isPlaying = true; musicBtn.classList.add('playing');
+      startAudio();
     }
   });
 
@@ -437,6 +532,7 @@
 
   function spawnPetals() {
     const container = document.getElementById('petals');
+    if (container.childElementCount > 0) return;
     for (let i = 0; i < 18; i++) {
       const p = document.createElement('div');
       p.className = 'petal';
