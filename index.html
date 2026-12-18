@@ -1,653 +1,1173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="color-scheme" content="light only">
-<title>Neha & Mayank | Wedding Invitation</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: light only;
-    --wine: #6e1f2f;
-    --wine-dark: #450f1a;
-    --gold: #d4af37;
-    --gold-light: #f6e7b0;
-    --blush: #fdf3ee;
-    --ivory: #fffbf7;
-    --text: #3b1f25;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Neha &amp; Mayank — Wedding Invitation</title>
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-  html, body {
-    background: #efe2dc !important;
-    color: var(--text) !important;
-    font-family: 'Montserrat', sans-serif;
-    overflow-x: hidden;
-    line-height: 1.45;
-  }
+  <!-- Tone.js for Seamless Romantic Instrumental Fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  /* Mobile-first App Frame */
-  .app-shell {
-    width: 100%;
-    max-width: 430px;
-    margin: 0 auto;
-    background: var(--ivory);
-    min-height: 100dvh;
-    position: relative;
-    box-shadow: 0 0 35px rgba(69, 15, 26, 0.14);
-    overflow: hidden;
-  }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  /* Falling Petals */
-  #petals {
-    position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden;
-  }
-  .petal {
-    position: absolute; top: -10%;
-    background: radial-gradient(circle at 30% 30%, #f8c8dc, #d9829b);
-    border-radius: 60% 40% 60% 40%;
-    opacity: 0.78;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.85; }
-    100% { transform: translateY(110vh) rotate(360deg) translateX(35px); opacity: 0; }
-  }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosepetal: {
+              50: '#FFF8FA',
+              100: '#FFF0F5',
+              200: '#FCDCE8',
+              300: '#F6B8D0',
+              400: '#EC8FB4',
+            },
+            blush: {
+              200: '#FBD5E5',
+              400: '#E87DA8',
+              500: '#D45A8B',
+            },
+            plum: {
+              700: '#7D3B56',
+              800: '#632841',
+              900: '#491A2E',
+            },
+            antique: {
+              300: '#ECD4A7',
+              400: '#D4AF6A',
+              500: '#BA8F49',
+              600: '#9A7234',
+            },
+            ivory: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-  /* Music Button */
-  #music-btn {
-    position: fixed; bottom: 16px; right: 16px; z-index: 120;
-    height: 44px; padding: 0 14px; border-radius: 24px;
-    background: var(--wine); color: var(--gold-light);
-    border: 2px solid var(--gold);
-    display: flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
-    box-shadow: 0 6px 18px rgba(110,31,47,0.35);
-  }
-  #music-btn.playing { animation: pulse 2s infinite; }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.65); }
-    50% { box-shadow: 0 0 0 10px rgba(212,175,55,0); }
-  }
+  <style>
+    body {
+      background: radial-gradient(circle at top center, #FFF5F8 0%, #F9E3EC 58%, #F2D2DF 100%);
+      color: #632841;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+    }
 
-  /* 1. Slow-Motion 3D Envelope Cover Opening */
-  #envelope-screen {
-    position: fixed; inset: 0; z-index: 200;
-    background: radial-gradient(circle at top, #fff6f2, #f1dad1);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px;
-    transition: opacity 1.1s ease, visibility 1.1s ease;
-  }
-  #envelope-screen.hidden-screen {
-    opacity: 0; visibility: hidden; pointer-events: none;
-  }
-  .envelope-scene { perspective: 1200px; cursor: pointer; }
-  .envelope {
-    width: 300px; max-width: 86vw; height: 200px;
-    position: relative;
-    background: linear-gradient(160deg, var(--wine), var(--wine-dark));
-    border: 2px solid var(--gold);
-    border-radius: 12px;
-    box-shadow: 0 18px 40px rgba(69,15,26,0.35);
-    transform-style: preserve-3d;
-    transition: transform 0.9s ease;
-  }
-  .envelope.open {
-    transform: translateY(28px) scale(1.03);
-  }
-  .env-letter {
-    position: absolute; left: 12px; right: 12px; bottom: 10px; height: 165px;
-    background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 8px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 10px; z-index: 1;
-    transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.95s, box-shadow 1.2s ease 0.95s;
-  }
-  .envelope.open .env-letter {
-    transform: translateY(-102px) scale(1.02);
-    z-index: 4;
-    box-shadow: 0 12px 30px rgba(110,31,47,0.22);
-  }
-  .env-letter-names { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--wine); font-weight: 700; }
-  .env-letter-sub { font-size: 10px; letter-spacing: 2px; color: #7a4b55; text-transform: uppercase; margin-top: 4px; }
-  .env-pocket-left {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(135deg, #7c2436, #591624);
-    clip-path: polygon(0 0, 54% 52%, 0 100%); border-radius: 12px 0 0 12px;
-  }
-  .env-pocket-right {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(225deg, #7c2436, #591624);
-    clip-path: polygon(100% 0, 46% 52%, 100% 100%); border-radius: 0 12px 12px 0;
-  }
-  .env-pocket-bottom {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: linear-gradient(0deg, #4b101c, #6e1f2f);
-    clip-path: polygon(0 100%, 50% 44%, 100% 100%); border-radius: 0 0 12px 12px;
-  }
-  .env-flap {
-    position: absolute; top: 0; left: 0; right: 0; height: 112px;
-    z-index: 5; transform-origin: top center;
-    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.35s;
-    background: linear-gradient(180deg, #822639, #631a29);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    border-top: 2px solid var(--gold);
-  }
-  .envelope.open .env-flap { transform: rotateX(176deg); z-index: 0; }
-  .wax-seal {
-    position: absolute; left: 50%; top: 76px; transform: translateX(-50%);
-    z-index: 6; width: 52px; height: 52px; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #e5c158, #b5891f);
-    border: 2px solid var(--gold-light);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Noto Sans Devanagari', sans-serif;
-    font-size: 18px; font-weight: 600; color: var(--wine-dark);
-    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
-    transition: opacity 0.45s ease, transform 0.5s ease;
-  }
-  .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(0.4) rotate(25deg); }
-  .env-prompt {
-    margin-top: 26px; font-size: 12px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--wine); font-weight: 700;
-    animation: bounce 1.8s infinite;
-  }
-  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.06); } }
-  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-  @keyframes badgeShimmer {
-    0% { background-position: -100% 0; }
-    100% { background-position: 200% 0; }
-  }
+    /* Embossed Damask Pattern for Pink & White Envelope */
+    .embossed-damask {
+      background-color: #FCE9F1;
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(255, 255, 255, 0.72) 2px, transparent 2.5px),
+        radial-gradient(circle at 0px 0px, rgba(212, 90, 139, 0.12) 4px, transparent 5px),
+        radial-gradient(circle at 50px 50px, rgba(212, 90, 139, 0.1) 6px, transparent 7px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.45) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.45) 25%, transparent 25%);
+      background-size: 50px 50px;
+    }
 
-  /* Compact Sections */
-  section {
-    padding: 26px 16px;
-    text-align: center;
-    position: relative;
-  }
+    /* Soft Pink & Pearl White Vertical Stripes */
+    .pastel-stripes-bg {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FFF2F7 0px,
+        #FFF2F7 26px,
+        #FFFFFF 26px,
+        #FFFFFF 52px
+      );
+    }
 
-  .mantra {
-    font-family: 'Noto Sans Devanagari', sans-serif;
-    font-size: 12px; color: var(--wine);
-    margin-bottom: 10px; line-height: 1.65; font-weight: 600;
-  }
+    /* Soft Watercolor Paper Texture */
+    .watercolor-paper {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(ellipse at 10% 12%, rgba(252, 220, 232, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 34%, rgba(255, 235, 242, 0.65) 0%, transparent 50%),
+        radial-gradient(ellipse at 12% 72%, rgba(252, 220, 232, 0.48) 0%, transparent 55%),
+        radial-gradient(ellipse at 88% 92%, rgba(246, 184, 208, 0.35) 0%, transparent 50%);
+    }
 
-  /* 2. Hero Page with 3D Animated Couple Frame */
-  .hero {
-    padding: 26px 16px 24px;
-    background: linear-gradient(180deg, #fffaf4 0%, #fdf0ea 100%);
-    border-bottom: 1px solid rgba(212,175,55,0.3);
-    perspective: 1000px;
-  }
+    /* Ornate Ceremony Card */
+    .ornate-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 14px 36px -12px rgba(154, 72, 105, 0.16),
+        inset 0 0 0 1px rgba(212, 175, 106, 0.45);
+    }
 
-  .arch-stage {
-    perspective: 1000px;
-    margin: 14px auto;
-    display: flex;
-    justify-content: center;
-  }
+    /* Slow-Motion Rhythmic 3D Envelope Flap Transition */
+    #envelope-overlay {
+      perspective: 1400px;
+      transition: opacity 1.15s ease 1.75s, visibility 1.15s ease 1.75s;
+    }
+    #envelope-overlay.envelope-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .envelope-flap-3d {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 1.45s cubic-bezier(0.32, 0.04, 0.18, 1) 0.2s;
+    }
+    .envelope-opened .envelope-flap-3d {
+      transform: rotateX(178deg);
+    }
+    .flap-front, .flap-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flap-back {
+      transform: rotateX(180deg);
+    }
+    .wax-seal-btn {
+      transition: transform 0.6s ease, opacity 0.55s ease;
+    }
+    .envelope-opened .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.72) rotate(12deg);
+    }
 
-  .arch-frame {
-    width: 190px; height: 234px;
-    border-radius: 100px 100px 14px 14px;
-    border: 3.5px solid var(--gold); padding: 6px;
-    background: linear-gradient(145deg, #fff8e7, #f5e1a4);
-    box-shadow: 0 18px 34px rgba(110,31,47,0.24), 0 0 0 4px rgba(212,175,55,0.18);
-    overflow: hidden;
-    transform-style: preserve-3d;
-    opacity: 0;
-    transform: scale(0.55) rotateY(-18deg) translateY(20px);
-    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
-  }
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(154, 72, 105, 0.24), 0 0 0 0 rgba(212, 175, 106, 0.55);
+      }
+      50% {
+        box-shadow: 0 8px 26px rgba(154, 72, 105, 0.32), 0 0 0 15px rgba(212, 175, 106, 0);
+      }
+    }
+    .seal-pulse {
+      animation: sealPulse 2.4s infinite ease-in-out;
+    }
 
-  body.invite-ready .arch-frame {
-    opacity: 1;
-    transform: scale(1) rotateY(0deg) translateY(0);
-    animation: couple3DFlex 6.5s ease-in-out 1.6s infinite;
-  }
+    /* Slow-Mo Hero Reveal After Envelope Opens */
+    .hero-emblem-stage {
+      opacity: 0;
+      transform: scale(0.84) translateY(22px);
+      transition: opacity 1.5s ease 0.25s, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    body.invite-ready .hero-emblem-stage {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
 
-  @keyframes couple3DFlex {
-    0%, 100% { transform: scale(1) rotateY(-5deg) rotateX(2deg) translateY(0); box-shadow: 0 18px 34px rgba(110,31,47,0.24); }
-    50% { transform: scale(1.05) rotateY(5deg) rotateX(-2deg) translateY(-6px); box-shadow: 0 26px 44px rgba(110,31,47,0.32); }
-  }
+    /* Infinity Love Path Animation */
+    @keyframes infinityDraw {
+      0% { stroke-dashoffset: 380; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes infinityGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 90, 139, 0.28)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 12px rgba(212, 175, 106, 0.55)); transform: scale(1.03); }
+    }
+    .infinity-svg {
+      animation: infinityGlow 4.2s ease-in-out infinite;
+    }
+    .infinity-path {
+      stroke-dasharray: 380;
+      stroke-dashoffset: 380;
+    }
+    body.invite-ready .infinity-path {
+      animation: infinityDraw 2.8s cubic-bezier(0.35, 0, 0.25, 1) 0.5s forwards;
+    }
 
-  .arch-frame img {
-    width: 100%; height: 100%; object-fit: cover; object-position: top;
-    border-radius: 92px 92px 10px 10px;
-    filter: contrast(1.04) saturate(1.08);
-    transition: transform 1.8s ease;
-  }
-  .arch-frame:hover img { transform: scale(1.06); }
+    /* Butterfly Flutter */
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(5deg) scale(1.04); }
+    }
+    .animate-flutter { animation: flutter 4.5s ease-in-out infinite; }
+    .animate-flutter-delayed { animation: flutter 5.2s ease-in-out 1.4s infinite; }
 
-  .names { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--wine); line-height: 1.12; margin: 6px 0; }
-  .amp { font-style: italic; color: #b5891f; font-size: 26px; display: block; margin: -2px 0; }
-  .family-note { font-size: 12px; color: #4e2d34; margin: 6px auto 0; max-width: 340px; }
+    /* Swipe Down Bounce */
+    @keyframes swipeBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .animate-swipe { animation: swipeBounce 2.1s ease-in-out infinite; }
 
-  /* 3. Pull to Reveal Scroll */
-  .section-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: #a37a1e; font-weight: 700; }
-  .section-title { font-family: 'Playfair Display', serif; font-size: 25px; color: var(--wine); margin: 2px 0 14px; }
+    /* Equalizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2.5px; height: 4px; border-radius: 9999px;
+      background-color: #BA8F49; transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar-1 { animation: eqBar 0.75s ease-in-out infinite; }
+    .music-playing .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
+    .music-playing .eq-bar-3 { animation: eqBar 0.85s ease-in-out 0.3s infinite; }
 
-  .rod {
-    height: 13px; width: 92%; margin: 0 auto;
-    background: linear-gradient(90deg, #b88a28, #f3e5ab, #d4af37, #f3e5ab, #b88a28);
-    border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-  }
-  .scroll-paper {
-    width: 82%; margin: 0 auto; background: #fff;
-    border-left: 2px solid var(--gold); border-right: 2px solid var(--gold);
-    max-height: 0; overflow: hidden; opacity: 0;
-    transition: max-height 1.1s ease, opacity 0.6s ease, padding 0.8s ease;
-  }
-  .scroll-paper.revealed { max-height: 220px; opacity: 1; padding: 18px 12px; }
-  .reveal-day { font-size: 11px; letter-spacing: 2.5px; color: #7a4b55; text-transform: uppercase; font-weight: 600; }
-  .reveal-date { font-family: 'Playfair Display', serif; font-size: 46px; color: var(--wine); line-height: 1; margin: 2px 0; }
-  .reveal-month { font-family: 'Playfair Display', serif; font-style: italic; font-size: 21px; color: var(--text); }
-  .reveal-year { font-size: 13px; letter-spacing: 3px; color: #a37a1e; font-weight: 700; }
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-  .tassel-wrap { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-  .tassel-string { width: 2px; height: 22px; background: var(--gold); }
-  .tassel-bead { width: 11px; height: 11px; border-radius: 50%; background: var(--wine); border: 1.5px solid var(--gold); }
-  .tassel-fringe { width: 14px; height: 20px; background: repeating-linear-gradient(90deg, var(--wine), var(--wine) 2px, #a53d53 2px, #a53d53 4px); border-radius: 2px 2px 5px 5px; }
-  .tassel-btn-text {
-    margin-top: 8px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-    background: #fff; border: 1.5px solid var(--gold); color: var(--wine);
-    padding: 5px 14px; border-radius: 20px; font-weight: 700;
-  }
-
-  .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
-  .cd-box {
-    background: #fff; border: 1.5px solid rgba(212,175,55,0.5);
-    border-radius: 10px; padding: 8px 10px; min-width: 60px;
-  }
-  .cd-num { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--wine); font-weight: 700; display: block; }
-  .cd-lbl { font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: #7a4b55; }
-
-  /* 4. 3D Animated Themed Event Cards */
-  .events-grid {
-    display: flex; flex-direction: column; gap: 15px; margin-top: 6px;
-  }
-  .event-card {
-    border-radius: 18px; padding: 20px 14px; text-align: center;
-    box-shadow: 0 10px 24px rgba(69, 15, 26, 0.14);
-    position: relative; overflow: hidden;
-    transform-style: preserve-3d;
-  }
-  .sticker-3d {
-    position: absolute; font-size: 24px; pointer-events: none; opacity: 0.85;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
-    animation: floatY 3s ease-in-out infinite;
-  }
-  .sticker-left { top: 12px; left: 14px; animation-delay: 0.2s; }
-  .sticker-right { bottom: 12px; right: 14px; animation-delay: 0.8s; }
-
-  .event-icon-3d {
-    width: 58px; height: 58px; margin: 0 auto 8px;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.16), inset 0 2px 6px rgba(255,255,255,0.65);
-    animation: sway 2.8s ease-in-out infinite;
-  }
-  .event-badge {
-    display: inline-block; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 16px; font-weight: 700; margin-bottom: 6px;
-  }
-  .event-name { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 3px; font-weight: 700; }
-  .event-time { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-  .event-venue { font-size: 12px; line-height: 1.45; }
-
-  /* Haldi 3D Theme */
-  .theme-haldi {
-    background: linear-gradient(135deg, #fff8c4 0%, #ffd84d 55%, #f59e0b 125%);
-    border: 2.5px solid #d97706; color: #5c3a00;
-  }
-  .theme-haldi .event-icon-3d {
-    background: radial-gradient(circle at 30% 30%, #fffbeb, #facc15);
-    border: 2px solid #b45309;
-  }
-  .theme-haldi .event-badge { background: #fff; color: #b45309; }
-  .theme-haldi .event-name { color: #713f12; }
-
-  /* Mehandi 3D Theme */
-  .theme-mehandi {
-    background: linear-gradient(135deg, #e8fae5 0%, #a7e0a3 55%, #2e7d32 135%);
-    border: 2.5px solid #1b5e20; color: #10321d;
-  }
-  .theme-mehandi .event-icon-3d {
-    background: radial-gradient(circle at 30% 30%, #f0fdf4, #4ade80);
-    border: 2px solid #166534;
-    animation: floatY 2.4s ease-in-out infinite;
-  }
-  .theme-mehandi .event-badge { background: #fff; color: #166534; }
-  .theme-mehandi .event-name { color: #14532d; }
-
-  /* Bhaat & Chaak */
-  .theme-bhaat {
-    background: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%);
-    border: 2px solid #ea580c; color: #7c2d12;
-  }
-  .theme-bhaat .event-icon-3d {
-    background: radial-gradient(circle at 30% 30%, #fff7ed, #fb923c);
-    border: 2px solid #c2410c;
-  }
-  .theme-bhaat .event-badge { background: #fff; color: #c2410c; }
-  .theme-bhaat .event-name { color: #7c2d12; }
-
-  /* Barat & Dinner */
-  .theme-barat {
-    background: linear-gradient(135deg, #6e1f2f 0%, #4a121d 100%);
-    border: 2px solid var(--gold); color: var(--ivory);
-  }
-  .theme-barat .event-icon-3d {
-    background: radial-gradient(circle at 30% 30%, #fef3c7, #d4af37);
-    border: 2px solid #fff;
-  }
-  .theme-barat .event-badge { background: var(--gold); color: var(--wine-dark); }
-  .theme-barat .event-name { color: var(--gold-light); }
-  .theme-barat .event-time { color: var(--gold-light); }
-
-  /* Doli */
-  .theme-doli {
-    background: linear-gradient(135deg, #ffe4ec 0%, #f9c6d6 100%);
-    border: 2px solid #be185d; color: #500724;
-  }
-  .theme-doli .event-icon-3d {
-    background: radial-gradient(circle at 30% 30%, #fff1f2, #f472b6);
-    border: 2px solid #9d174d;
-  }
-  .theme-doli .event-badge { background: #fff; color: #9d174d; }
-  .theme-doli .event-name { color: #831843; }
-
-  /* 5. Venue Cards */
-  .venue-card {
-    background: linear-gradient(145deg, var(--wine), var(--wine-dark));
-    color: var(--ivory); border-radius: 16px; padding: 20px 16px;
-    border: 2px solid var(--gold); margin-bottom: 12px;
-  }
-  .venue-card h3 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 20px; margin-bottom: 4px; }
-  .venue-card p { font-size: 12px; opacity: 0.94; margin-bottom: 12px; }
-  .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; text-decoration: none; cursor: pointer;
-    padding: 9px 14px; border-radius: 22px; font-size: 11px;
-    letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
-    border: 1.5px solid var(--gold); background: var(--gold); color: var(--wine-dark);
-  }
-  .btn-outline { background: transparent; color: var(--gold-light); }
-
-  /* 6. Closing */
-  .footer {
-    background: #fff8f3; border-top: 1px solid rgba(212,175,55,0.35);
-    padding: 24px 16px 76px;
-  }
-  .contacts { font-size: 13px; color: var(--wine); font-weight: 700; margin: 8px 0; }
-</style>
+    #heart-scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    #heart-scratch-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-rosepetal-200 selection:text-plum-900">
 
-<div id="petals"></div>
-<audio id="bg-music" src="song.mp3" autoplay loop playsinline preload="auto"></audio>
-<button id="music-btn" title="Play/Pause Music">♫ Play</button>
+  <!-- Background Audio Element -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
 
-<!-- 1. Slow-Motion 3D Envelope Cover -->
-<div id="envelope-screen" onclick="openEnvelope()">
-  <div class="envelope-scene">
-    <div class="envelope" id="envelope">
-      <div class="env-flap"></div>
-      <div class="wax-seal">ॐ</div>
-      <div class="env-letter">
-        <div class="env-letter-sub">Shubh Vivaah</div>
-        <div class="env-letter-names">Neha &amp; Mayank</div>
-        <div class="env-letter-sub">25 Jan 2027</div>
+  <!-- Hidden File Input for Live Song Preview -->
+  <input id="song-file-input" type="file" accept="audio/*,video/*" class="hidden" onchange="handleCustomSongUpload(event)" />
+
+  <!-- Continuous Falling Rose Petals Canvas -->
+  <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control Pill -->
+  <div id="music-pill" class="fixed bottom-5 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-full bg-white/95 backdrop-blur-md border border-antique-400/70 text-plum-800 shadow-[0_8px_28px_rgba(154,72,105,0.2)]">
+    <div class="flex items-end gap-[2.5px] h-4 px-1" aria-hidden="true">
+      <span class="eq-bar eq-bar-1"></span>
+      <span class="eq-bar eq-bar-2"></span>
+      <span class="eq-bar eq-bar-3"></span>
+    </div>
+
+    <button onclick="toggleAudio()" aria-label="Play or pause wedding song"
+      class="flex items-center gap-1.5 pr-1.5 text-[11px] font-sans font-semibold tracking-wide text-plum-800 hover:text-antique-600 transition">
+      <svg id="icon-play" class="w-4 h-4 text-plum-800" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="icon-pause" class="w-4 h-4 hidden text-plum-800" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+      <span id="song-status-label" class="max-w-[92px] truncate">Wedding Song</span>
+    </button>
+
+    <span class="w-[1px] h-4 bg-antique-400/45"></span>
+
+    <button onclick="document.getElementById('song-file-input').click()" title="Load your audio file" aria-label="Load song file"
+      class="p-1 rounded-full hover:bg-rosepetal-200/70 text-antique-600 hover:text-plum-900 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-plum-900/95 text-white text-xs font-sans tracking-wide shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+    Notification
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1 — EMBOSSED PINK & WHITE ENVELOPE ENTRY                      -->
+  <!-- ===================================================================== -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#FCE9F1]">
+    <div id="envelope-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap the seal to open wedding invitation"
+      class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden shadow-[0_25px_70px_rgba(154,72,105,0.28)] embossed-damask cursor-pointer select-none border border-white/80">
+
+      <!-- Subtle Damask Pattern -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" viewBox="0 0 430 820" fill="none">
+        <defs>
+          <pattern id="damaskPattern" x="0" y="0" width="86" height="86" patternUnits="userSpaceOnUse">
+            <path d="M43 8 C52 20, 62 28, 43 43 C24 28, 34 20, 43 8 Z" stroke="#B44D78" stroke-width="0.9"/>
+            <path d="M43 78 C52 66, 62 58, 43 43 C24 58, 34 66, 43 78 Z" stroke="#B44D78" stroke-width="0.9"/>
+            <circle cx="43" cy="43" r="4" stroke="#BA8F49" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="430" height="820" fill="url(#damaskPattern)"/>
+      </svg>
+
+      <!-- Inner Preview Card (No repeated N & M / Date) -->
+      <div class="absolute inset-x-6 top-[18%] bottom-[16%] rounded-2xl bg-white/95 border border-antique-400/50 shadow-inner flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+        <span class="font-sans text-[10px] uppercase tracking-[0.28em] text-antique-600">You Are Cordially Invited</span>
+        <h2 class="font-script text-5xl text-plum-800 mt-2">Shubh Vivaah</h2>
+        <p class="font-serif italic text-base text-plum-700/80 mt-2">A celebration of love &amp; togetherness</p>
       </div>
-      <div class="env-pocket-left"></div>
-      <div class="env-pocket-right"></div>
-      <div class="env-pocket-bottom"></div>
+
+      <!-- Envelope Lower Pocket Folds -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 430 820" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="leftPocket" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF0F5"/>
+            <stop offset="100%" stop-color="#F8D8E6"/>
+          </linearGradient>
+          <linearGradient id="rightPocket" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFEDF4"/>
+            <stop offset="100%" stop-color="#F6D2E1"/>
+          </linearGradient>
+          <linearGradient id="bottomPocket" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#F9DCE8"/>
+          </linearGradient>
+        </defs>
+        <polygon points="0,0 215,435 0,820" fill="url(#leftPocket)" stroke="#D4AF6A" stroke-opacity="0.35" stroke-width="1"/>
+        <polygon points="430,0 215,435 430,820" fill="url(#rightPocket)" stroke="#D4AF6A" stroke-opacity="0.35" stroke-width="1"/>
+        <polygon points="0,820 215,405 430,820" fill="url(#bottomPocket)" stroke="#BA8F49" stroke-opacity="0.45" stroke-width="1.2"/>
+      </svg>
+
+      <!-- 3D Top Triangular Flap -->
+      <div class="envelope-flap-3d absolute top-0 inset-x-0 h-[55%] z-20 pointer-events-none">
+        <div class="flap-front absolute inset-0">
+          <svg class="w-full h-full drop-shadow-[0_12px_18px_rgba(154,72,105,0.14)]" viewBox="0 0 430 450" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="topFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#F9DCE8"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 430,0 215,435" fill="url(#topFlapGrad)" stroke="#D4AF6A" stroke-opacity="0.55" stroke-width="1.3"/>
+            <polyline points="20,0 215,405 410,0" fill="none" stroke="#BA8F49" stroke-opacity="0.35" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="flap-back absolute inset-0">
+          <svg class="w-full h-full" viewBox="0 0 430 450" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="liningClip">
+                <polygon points="0,0 430,0 215,435"/>
+              </clipPath>
+              <radialGradient id="roseBloom" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E87DA8" stop-opacity="0.72"/>
+                <stop offset="65%" stop-color="#FCDCE8" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g clip-path="url(#liningClip)">
+              <rect width="430" height="450" fill="#FFF7FA"/>
+              <circle cx="110" cy="95" r="78" fill="url(#roseBloom)"/>
+              <circle cx="320" cy="110" r="82" fill="url(#roseBloom)"/>
+              <circle cx="215" cy="240" r="95" fill="url(#roseBloom)"/>
+            </g>
+            <polygon points="0,0 430,0 215,435" fill="none" stroke="#D4AF6A" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Gold-Rimmed Infinity Heart Wax Seal -->
+      <div class="wax-seal-btn absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
+        <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#F7E6BF] via-[#D4AF6A] to-[#9A7234] seal-pulse flex items-center justify-center relative">
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FCE4EE] to-[#F3B9D0] border-2 border-[#F1DCB0] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
+            <svg class="w-12 h-12 text-plum-800 relative z-10" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M32 20 C24 8, 8 8, 8 20 C8 32, 24 32, 32 20 C40 8, 56 8, 56 20 C56 32, 40 32, 32 20 Z"/>
+            </svg>
+            <span class="text-[8px] font-sans uppercase tracking-[0.22em] text-antique-600 font-semibold relative z-10 -mt-1">Tap Open</span>
+          </div>
+        </div>
+
+        <div class="mt-6 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-antique-400/45 shadow-sm">
+          <p id="seal-hint-text" class="font-sans text-[10.5px] uppercase tracking-[0.24em] text-plum-800 font-medium animate-pulse">
+            Tap the seal to open
+          </p>
+        </div>
+      </div>
+
+      <div class="absolute bottom-7 inset-x-0 text-center z-20 pointer-events-none px-6">
+        <p class="font-serif italic text-sm text-plum-700/85">
+          With the blessings of Sharma &amp; Arora Families
+        </p>
+      </div>
     </div>
   </div>
-  <div class="env-prompt" id="env-prompt">Tap the envelope to open</div>
-</div>
 
-<!-- Mobile-Friendly App Container -->
-<div class="app-shell">
+  <!-- ===================================================================== -->
+  <!-- MAIN MOBILE-FIRST INVITATION CONTAINER (MAX-WIDTH 430PX)              -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[430px] mx-auto min-h-screen watercolor-paper shadow-[0_0_65px_rgba(154,72,105,0.16)] relative overflow-hidden">
 
-  <!-- 2. Hero Page -->
-  <section class="hero">
-    <div class="mantra">
-      || श्री गणेशाय नमः ||<br>
-      मंगलम् भगवान विष्णु, मंगलम् गरुड़ध्वजः।<br>
-      मंगलम् पुण्डरीकाक्षः, मंगलाय तनोऽहरि ॥
-    </div>
+    <!-- =================================================================== -->
+    <!-- SECTION 2 — HERO WITH ANIMATED INFINITY LOVE CREST                  -->
+    <!-- =================================================================== -->
+    <section class="relative min-h-[96svh] flex flex-col items-center justify-between px-6 py-10 text-center overflow-hidden">
+      <!-- Top Watercolor Rose Arch -->
+      <svg class="absolute top-0 inset-x-0 w-full h-72 pointer-events-none" viewBox="0 0 430 280" fill="none" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <radialGradient id="wcRose" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E87DA8" stop-opacity="0.58"/>
+            <stop offset="65%" stop-color="#FCDCE8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wcGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ECD4A7" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="55" cy="40" r="110" fill="url(#wcRose)"/>
+        <circle cx="375" cy="45" r="115" fill="url(#wcRose)"/>
+        <circle cx="215" cy="20" r="95" fill="url(#wcGold)"/>
+      </svg>
 
-    <p class="section-label">Smt. Beena Sharma &amp; Sh. Vijay Sharma</p>
-    <p class="family-note">cordially invite you to the wedding celebration of</p>
+      <!-- Gentle Butterflies -->
+      <svg class="absolute top-36 left-7 w-9 h-9 animate-flutter pointer-events-none" viewBox="0 0 48 48">
+        <path d="M24 24 C14 10, 2 14, 7 25 C10 31, 18 29, 24 25 C30 29, 38 31, 41 25 C46 14, 34 10, 24 24 Z" fill="#EC8FB4" fill-opacity="0.72"/>
+        <path d="M24 26 C17 31, 12 39, 18 41 C22 42, 24 34, 24 28 C24 34, 26 42, 30 41 C36 39, 31 31, 24 26 Z" fill="#F6B8D0" fill-opacity="0.8"/>
+        <line x1="24" y1="18" x2="24" y2="32" stroke="#632841" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <svg class="absolute bottom-36 right-7 w-8 h-8 animate-flutter-delayed pointer-events-none" viewBox="0 0 48 48">
+        <path d="M24 24 C14 10, 2 14, 7 25 C10 31, 18 29, 24 25 C30 29, 38 31, 41 25 C46 14, 34 10, 24 24 Z" fill="#F6B8D0" fill-opacity="0.82"/>
+        <path d="M24 26 C17 31, 12 39, 18 41 C22 42, 24 34, 24 28 C24 34, 26 42, 30 41 C36 39, 31 31, 24 26 Z" fill="#E87DA8" fill-opacity="0.65"/>
+        <line x1="24" y1="18" x2="24" y2="32" stroke="#632841" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
 
-    <div class="arch-stage">
-      <div class="arch-frame">
-        <img src="couple.jpg" alt="Neha and Mayank">
-      </div>
-    </div>
+      <div class="h-10"></div>
 
-    <h1 class="names">Neha<span class="amp">&amp;</span>Mayank</h1>
+      <!-- Slow-Motion Animated Infinity Love Crest (No N & M / No Date) -->
+      <div class="hero-emblem-stage relative z-10 flex flex-col items-center justify-center my-auto py-4">
+        <p class="font-sans text-[10px] uppercase tracking-[0.34em] text-antique-600 font-semibold mb-4">
+          The Wedding Celebration Of
+        </p>
 
-    <p class="family-note">
-      <strong>Bride:</strong> Grand D/o Late Smt. Gyarsi Devi &amp; Late Sh. Dani Ram Sharma<br>
-      <strong>Groom:</strong> S/o Smt. Jyoti Arora &amp; Sh. Vijay Kumar Arora<br>
-      R/o 5/71, Nehru Nagar, New Delhi-65
-    </p>
-  </section>
+        <div class="relative w-64 h-80 sm:w-72 sm:h-[340px] flex flex-col items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 340" fill="none">
+            <ellipse cx="140" cy="170" rx="126" ry="156" stroke="#D4AF6A" stroke-width="1.3" stroke-opacity="0.85"/>
+            <ellipse cx="140" cy="170" rx="116" ry="146" stroke="#E87DA8" stroke-width="0.9" stroke-dasharray="3 4"/>
+            <path d="M124 14 Q140 2 156 14" stroke="#BA8F49" stroke-width="1.2" fill="none"/>
+            <circle cx="140" cy="14" r="3" fill="#BA8F49"/>
+            <path d="M124 326 Q140 338 156 326" stroke="#BA8F49" stroke-width="1.2" fill="none"/>
+            <circle cx="140" cy="326" r="3" fill="#BA8F49"/>
+          </svg>
 
-  <!-- 3. Save the Date (Pull to Reveal) -->
-  <section style="background:#fdf4ef;">
-    <div class="section-label">Save the Date</div>
-    <div class="section-title">Pull to Reveal</div>
+          <div class="relative z-10 px-6 flex flex-col items-center">
+            <!-- Animated Infinity Love Emblem -->
+            <svg class="w-36 h-20 infinity-svg mb-2" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="infGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#D45A8B"/>
+                  <stop offset="50%" stop-color="#D4AF6A"/>
+                  <stop offset="100%" stop-color="#D45A8B"/>
+                </linearGradient>
+              </defs>
+              <path class="infinity-path" d="M90 45 C68 12, 24 12, 24 45 C24 78, 68 78, 90 45 C112 12, 156 12, 156 45 C156 78, 112 78, 90 45 Z"
+                stroke="url(#infGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Tiny Center Heart -->
+              <path d="M90 36 C86 30, 78 33, 82 40 L90 49 L98 40 C102 33, 94 30, 90 36 Z" fill="#D45A8B"/>
+            </svg>
+            <span class="font-sans text-[9.5px] uppercase tracking-[0.3em] text-antique-600 font-medium mb-3">
+              Forever Begins
+            </span>
 
-    <div class="rod"></div>
-    <div class="scroll-paper" id="scroll-paper">
-      <div class="reveal-day">Monday</div>
-      <div class="reveal-date">25</div>
-      <div class="reveal-month">January</div>
-      <div class="reveal-year">2027</div>
-    </div>
-    <div class="rod"></div>
-
-    <div class="tassel-wrap" onclick="revealDate()">
-      <div class="tassel-string"></div>
-      <div class="tassel-bead"></div>
-      <div class="tassel-fringe"></div>
-      <div class="tassel-btn-text" id="tassel-text">Tap tassel to reveal</div>
-    </div>
-
-    <div class="countdown">
-      <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Hrs</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Min</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Sec</span></div>
-    </div>
-  </section>
-
-  <!-- 4. Golden Moments (3D Sticker Themed Cards) -->
-  <section>
-    <div class="section-label">Golden Moments</div>
-    <div class="section-title">Wedding Festivities</div>
-
-    <div class="events-grid">
-      <!-- Haldi -->
-      <div class="event-card theme-haldi">
-        <span class="sticker-3d sticker-left">🌻</span>
-        <span class="sticker-3d sticker-right">✨</span>
-        <div class="event-icon-3d">🌼</div>
-        <div class="event-badge">Day 1 • Sun, 24 Jan 2027</div>
-        <div class="event-name">Haldi</div>
-        <div class="event-time">10:00 AM</div>
-        <div class="event-venue">Royal Guest House, Near CNG Pump,<br>Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
-      </div>
-
-      <!-- Mehandi -->
-      <div class="event-card theme-mehandi">
-        <span class="sticker-3d sticker-left">🍃</span>
-        <span class="sticker-3d sticker-right">🌸</span>
-        <div class="event-icon-3d">🌿</div>
-        <div class="event-badge">Day 1 • Sun, 24 Jan 2027</div>
-        <div class="event-name">Mehandi</div>
-        <div class="event-time">02:00 PM</div>
-        <div class="event-venue">Royal Guest House, Near CNG Pump,<br>Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+            <h1 class="font-script text-4xl sm:text-5xl text-plum-800 leading-snug">
+              Neha &amp; Mayank
+            </h1>
+          </div>
+        </div>
       </div>
 
-      <!-- Bhaat & Chaak -->
-      <div class="event-card theme-bhaat">
-        <div class="event-icon-3d">🪔</div>
-        <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
-        <div class="event-name">Bhaat &amp; Chaak</div>
-        <div class="event-time">Bhaat: 01:00 PM • Chaak: 02:00 PM</div>
-        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+      <!-- Swipe Down Indicator -->
+      <div class="relative z-10 w-full pt-4 pb-2 flex flex-col items-center">
+        <a href="#special-reveal" class="flex flex-col items-center gap-1.5 text-plum-700/80 hover:text-plum-900 transition">
+          <span class="font-sans text-[10px] uppercase tracking-[0.3em] font-medium">Swipe Down</span>
+          <svg class="w-4 h-4 text-antique-500 animate-swipe" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3 — "A SPECIAL REVEAL" PINK HEART SCRATCH CARD              -->
+    <!-- =================================================================== -->
+    <section id="special-reveal" class="relative px-6 py-12 text-center bg-gradient-to-b from-transparent via-rosepetal-100/80 to-transparent reveal">
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <svg class="w-4 h-4 text-antique-500" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
+        </svg>
+        <h2 class="font-serif text-2xl sm:text-[26px] font-semibold tracking-[0.22em] text-plum-800 uppercase">
+          A Special Reveal
+        </h2>
+        <svg class="w-4 h-4 text-antique-500" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
+        </svg>
+      </div>
+      <p class="font-serif italic text-base text-plum-700/80 mb-7">
+        Gently rub the heart to unveil our auspicious wedding date
+      </p>
+
+      <div id="heart-scratch-wrapper" class="relative mx-auto w-[290px] h-[270px] flex items-center justify-center select-none">
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 290 270" fill="none">
+            <path d="M145 245 C145 245, 22 172, 22 92 C22 46, 58 20, 96 20 C121 20, 138 35, 145 52 C152 35, 169 20, 194 20 C232 20, 268 46, 268 92 C268 172, 145 245, 145 245 Z"
+              fill="#FFF8FB" stroke="#E87DA8" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <path d="M145 234 C145 234, 33 166, 33 93 C33 53, 64 31, 97 31 C119 31, 136 45, 145 61 C154 45, 171 31, 193 31 C226 31, 257 53, 257 93 C257 166, 145 234, 145 234 Z"
+              fill="none" stroke="#BA8F49" stroke-width="0.9" stroke-opacity="0.7"/>
+          </svg>
+
+          <div class="relative z-10 text-center -mt-3 px-6">
+            <span class="font-sans text-[9px] uppercase tracking-[0.26em] text-antique-600 font-semibold">
+              Save The Date
+            </span>
+            <p class="font-serif text-[25px] font-bold text-plum-900 leading-tight mt-1">
+              25th January 2027
+            </p>
+            <div class="w-12 h-[1px] bg-blush-400/70 mx-auto my-2"></div>
+            <p class="font-sans text-xs font-semibold tracking-[0.32em] text-blush-500 uppercase">
+              MONDAY
+            </p>
+          </div>
+        </div>
+
+        <canvas id="heart-scratch-canvas" class="relative z-20 w-full h-full"></canvas>
       </div>
 
-      <!-- Reception of Barat & Dinner -->
-      <div class="event-card theme-barat">
-        <div class="event-icon-3d">🎺</div>
-        <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
-        <div class="event-name">Reception of Barat</div>
-        <div class="event-time">07:00 PM • Dinner: 08:00 PM</div>
-        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+      <button id="heart-reveal-fallback" onclick="dissolveHeartFoil()"
+        class="mt-4 font-sans text-[11px] uppercase tracking-[0.2em] text-plum-700/70 underline underline-offset-4 hover:text-blush-500 transition">
+        Tap to Reveal
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4 — LIVE COUNTDOWN TIMER (25 JAN 2027, 7:00 PM IST)         -->
+    <!-- =================================================================== -->
+    <section class="relative px-6 py-8 text-center reveal">
+      <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-semibold mb-1">
+        Counting Down To Forever
+      </p>
+      <p class="font-serif italic text-base text-plum-700/85 mb-5">
+        Until the Reception of Barat begins
+      </p>
+
+      <div class="grid grid-cols-4 gap-2.5 max-w-[350px] mx-auto">
+        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/45 shadow-sm">
+          <div id="cd-days" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
+          <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1.5">Days</div>
+        </div>
+        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/45 shadow-sm">
+          <div id="cd-hours" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
+          <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1.5">Hours</div>
+        </div>
+        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/45 shadow-sm">
+          <div id="cd-mins" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
+          <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1.5">Mins</div>
+        </div>
+        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/45 shadow-sm">
+          <div id="cd-secs" class="font-serif text-3xl font-bold text-blush-500 leading-none">--</div>
+          <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1.5">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5 — GANESHA BLESSING & FORMAL WEDDING INVITATION            -->
+    <!-- =================================================================== -->
+    <section class="relative px-7 pt-6 pb-14 text-center reveal">
+      <!-- Lord Ganesha Emblem -->
+      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-white to-rosepetal-100 border border-antique-400/60 shadow-sm flex items-center justify-center mb-4">
+        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="28" stroke="#D4AF6A" stroke-width="0.9" stroke-dasharray="2 2"/>
+          <path d="M24 16 Q32 8 40 16" stroke="#BA8F49" stroke-width="2" fill="#ECD4A7" fill-opacity="0.35"/>
+          <path d="M27 12 L32 6 L37 12" stroke="#D45A8B" stroke-width="1.8"/>
+          <path d="M32 16 L32 21" stroke="#D45A8B" stroke-width="2.2"/>
+          <path d="M22 25 C11 21, 10 36, 21 37" stroke="#D45A8B" stroke-width="2" fill="#FCDCE8" fill-opacity="0.35"/>
+          <path d="M42 25 C53 21, 54 36, 43 37" stroke="#D45A8B" stroke-width="2" fill="#FCDCE8" fill-opacity="0.35"/>
+          <path d="M23 24 Q32 19 41 24" stroke="#BA8F49" stroke-width="1.8"/>
+          <path d="M32 24 C32 34, 25 39, 27 48 C29 54, 38 54, 40 48 C41 45, 38 43, 36 45" stroke="#D45A8B" stroke-width="2.4"/>
+          <circle cx="27" cy="28" r="1.2" fill="#632841"/>
+          <circle cx="37" cy="28" r="1.2" fill="#632841"/>
+        </svg>
       </div>
 
-      <!-- Doli -->
-      <div class="event-card theme-doli">
-        <div class="event-icon-3d">✨</div>
-        <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
-        <div class="event-name">Doli</div>
-        <div class="event-time">Taro Ki Chown Mei</div>
-        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+      <!-- Sacred Mantra & Shloka -->
+      <p class="font-hindi text-sm font-semibold text-blush-500 tracking-wide">
+        || श्री गणेशाय नमः ||
+      </p>
+      <p class="font-hindi text-xs leading-relaxed text-plum-800/90 mt-2 max-w-[330px] mx-auto">
+        मंगलम् भगवान विष्णु, मंगलम् गरुड़ध्वजः।<br />
+        मंगलम् पुण्डरीकाक्षः, मंगलाय तनोऽहरि ॥
+      </p>
+
+      <div class="flex items-center justify-center gap-3 my-6">
+        <span class="h-[1px] w-14 bg-antique-400/60"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-antique-500"></span>
+        <span class="h-[1px] w-14 bg-antique-400/60"></span>
       </div>
-    </div>
-  </section>
 
-  <!-- 5. Venue & Location -->
-  <section style="background:#fdf4ef;">
-    <div class="section-label">How to Reach</div>
-    <div class="section-title">Venues</div>
+      <h3 class="font-serif text-xl font-bold tracking-wide text-plum-900">
+        Smt. Beena Sharma &amp; Sh. Vijay Sharma
+      </h3>
+      <p class="font-serif text-[16px] leading-relaxed text-plum-700 mt-2 px-1">
+        request the pleasure of your distinguished presence on the auspicious occasion of the wedding ceremony of their beloved daughter
+      </p>
 
-    <div class="venue-card">
-      <h3>Shiven Rudvvik Farms (Wedding Venue)</h3>
-      <p>Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</p>
-      <div class="btn-row">
-        <a class="btn" href="https://maps.google.com/?q=Shiven+Rudvvik+Farms+Main+Jhatikra+More+Najafgarh+New+Delhi" target="_blank">Get Directions</a>
-        <button class="btn btn-outline" onclick="copyText('Shiven Rudvvik Farms, Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043')">Copy Address</button>
+      <div class="my-8 py-7 px-4 rounded-[28px] bg-gradient-to-b from-rosepetal-100/90 via-white to-rosepetal-100/80 border border-antique-400/45 shadow-[0_10px_30px_-10px_rgba(154,72,105,0.12)]">
+        <h2 class="font-script text-6xl text-plum-800 leading-tight">Neha</h2>
+        <p class="font-serif text-[13.5px] leading-snug text-plum-700/90 mt-1 px-2">
+          (Grand D/o Late Smt. Gyarsi Devi &amp; Late Sh. Dani Ram Sharma)
+        </p>
+
+        <div class="my-4 flex items-center justify-center gap-3">
+          <span class="h-[1px] w-12 bg-antique-400/60"></span>
+          <span class="font-script text-3xl text-antique-600">Weds</span>
+          <span class="h-[1px] w-12 bg-antique-400/60"></span>
+        </div>
+
+        <h2 class="font-script text-6xl text-plum-800 leading-tight">Mayank</h2>
+        <p class="font-serif text-[13.5px] leading-relaxed text-plum-700/90 mt-1 px-2">
+          (S/o Smt. Jyoti Arora &amp; Sh. Vijay Kumar Arora,<br />
+          R/o - 5/71, Nehru Nagar, New Delhi-65)
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="venue-card">
-      <h3>Royal Guest House (Haldi &amp; Mehandi)</h3>
-      <p>Near CNG Pump, Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</p>
-      <div class="btn-row">
-        <a class="btn" href="https://maps.google.com/?q=Royal+Guest+House+Near+CNG+Pump+Najafgarh+Chawla+Road+New+Delhi" target="_blank">Get Directions</a>
-        <button class="btn btn-outline" onclick="copyText('Royal Guest House, Near CNG Pump, Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043')">Copy Address</button>
+    <!-- =================================================================== -->
+    <!-- SECTION 6 — PASTEL STRIPED CEREMONY CARDS ("GOLDEN MOMENTS")        -->
+    <!-- =================================================================== -->
+    <section class="relative pastel-stripes-bg px-5 py-14 border-y border-rosepetal-200/80">
+      <div class="text-center mb-9 reveal">
+        <span class="font-sans text-[10px] uppercase tracking-[0.32em] text-antique-600 font-semibold">
+          Wedding Programme
+        </span>
+        <h2 class="font-script text-5xl text-plum-800 mt-1">
+          Golden Moments
+        </h2>
       </div>
-    </div>
-  </section>
 
-  <!-- 6. Closing -->
-  <section class="footer">
-    <div class="mantra">
-      || श्री गणेशाय नमः ||<br>
-      वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः।<br>
-      निर्विघ्नं कुरुमेदेव, सर्वकार्येषु सर्वदा ॥
-    </div>
-    <div class="section-title" style="margin-bottom:8px;">We can't wait to celebrate with you</div>
-    <p class="family-note"><strong>Residence:</strong> RZ-X-3, Block 104C, New Roshanpura, Najafgarh, New Delhi-110043</p>
-    <p class="contacts">9818247765 • 9873819501 • 8076275663 • 9821376486</p>
-    <p class="family-note" style="margin-top:10px;">
-      <strong>R.S.V.P.:</strong> All Sharma Family<br>
-      <strong>Best Compliments From:</strong> All Relatives &amp; Friends
-    </p>
-  </section>
+      <!-- CARD 1: DAY 1 -->
+      <article class="relative ornate-card rounded-[28px] p-6 mb-8 text-center reveal">
+        <h3 class="font-serif text-2xl font-bold tracking-[0.14em] text-plum-900 uppercase">
+          Haldi &amp; Mehandi
+        </h3>
+        <p class="font-serif italic text-lg text-antique-600 font-semibold mt-1">
+          Sunday, 24th January 2027
+        </p>
 
-</div>
+        <div class="mt-4 py-3 px-4 rounded-2xl bg-rosepetal-50 border border-rosepetal-200 space-y-2 text-left">
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
+            <span>Haldi</span>
+            <span class="font-semibold">10:00 AM</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800">
+            <span>Mehandi</span>
+            <span class="font-semibold">02:00 PM</span>
+          </div>
+        </div>
 
-<script>
-  const music = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-btn');
-  let isPlaying = false;
-  let envelopeOpened = false;
+        <div class="mt-4">
+          <p class="font-sans text-[9.5px] uppercase tracking-[0.24em] text-antique-600 font-semibold">Venue</p>
+          <p class="font-serif text-xl font-bold text-plum-900 mt-0.5">Royal Guest House</p>
+          <p class="font-sans text-xs text-plum-700/85 leading-relaxed mt-1 px-2">
+            Near CNG Pump, Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043
+          </p>
+        </div>
 
-  function setMusicUI(playing) {
-    isPlaying = playing;
-    musicBtn.textContent = playing ? '♫ Pause' : '♫ Play';
-    musicBtn.classList.toggle('playing', playing);
-  }
+        <div class="mt-6 grid grid-cols-2 gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Royal+Guest+House,+Najafgarh,+New+Delhi"
+             target="_blank" rel="noopener noreferrer"
+             class="py-2.5 px-3 rounded-full bg-plum-800 text-white font-sans text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-plum-900 active:scale-95 transition flex items-center justify-center gap-1.5 shadow-sm">
+            Google Maps
+          </a>
+          <button onclick="downloadICS('haldi')"
+             class="py-2.5 px-3 rounded-full bg-white border border-antique-500/70 text-plum-800 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-rosepetal-100 active:scale-95 transition flex items-center justify-center gap-1.5">
+            Add to Calendar
+          </button>
+        </div>
+      </article>
 
-  function startAudio() {
-    if (!music) return;
-    music.volume = 0.8;
-    const p = music.play();
-    if (p !== undefined) {
-      p.then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+      <!-- CARD 2: DAY 2 -->
+      <article class="relative ornate-card rounded-[28px] p-6 text-center reveal">
+        <h3 class="font-serif text-2xl font-bold tracking-[0.12em] text-plum-900 uppercase">
+          The Wedding Ceremony
+        </h3>
+        <p class="font-serif italic text-lg text-antique-600 font-semibold mt-1">
+          Monday, 25th January 2027
+        </p>
+
+        <div class="mt-4 py-3.5 px-4 rounded-2xl bg-rosepetal-50 border border-rosepetal-200 space-y-2 text-left">
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
+            <span>Bhaat</span><span class="font-semibold">01:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
+            <span>Chaak</span><span class="font-semibold">02:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-900 font-semibold border-b border-rosepetal-200 pb-1.5">
+            <span>Reception of Barat</span><span class="text-blush-500">07:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
+            <span>Dinner</span><span class="font-semibold">08:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800">
+            <span>Doli</span><span class="font-serif italic text-sm font-semibold text-antique-600">Taro Ki Chown Mei</span>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <p class="font-sans text-[9.5px] uppercase tracking-[0.24em] text-antique-600 font-semibold">Venue</p>
+          <p class="font-serif text-xl font-bold text-plum-900 mt-0.5">Shiven Rudvvik Farms</p>
+          <p class="font-sans text-xs text-plum-700/85 leading-relaxed mt-1 px-2">
+            Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Shiven+Rudvvik+Farms,+Main+Jhatikra+More,+Najafgarh,+New+Delhi"
+             target="_blank" rel="noopener noreferrer"
+             class="py-2.5 px-3 rounded-full bg-plum-800 text-white font-sans text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-plum-900 active:scale-95 transition flex items-center justify-center gap-1.5 shadow-sm">
+            Google Maps
+          </a>
+          <button onclick="downloadICS('wedding')"
+             class="py-2.5 px-3 rounded-full bg-white border border-antique-500/70 text-plum-800 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-rosepetal-100 active:scale-95 transition flex items-center justify-center gap-1.5">
+            Add to Calendar
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 7 — CLOSING, R.S.V.P. & WHATSAPP SHARE                      -->
+    <!-- =================================================================== -->
+    <section class="relative px-7 pt-12 pb-20 text-center overflow-hidden reveal">
+      <p class="font-hindi text-xs leading-relaxed text-plum-800/90 max-w-[320px] mx-auto mb-5">
+        || श्री गणेशाय नमः ||<br />
+        वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः।<br />
+        निर्विघ्नं कुरुमेदेव, सर्वकार्येषु सर्वदा ॥
+      </p>
+
+      <p class="font-serif italic text-[19px] leading-relaxed text-plum-800 max-w-[330px] mx-auto">
+        We would be delighted to share this beautiful beginning with you. With love in our hearts, we await your gracious presence.
+      </p>
+
+      <div class="mt-7 py-6 px-5 rounded-3xl bg-rosepetal-100/80 border border-antique-400/45 shadow-sm space-y-4">
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div>
+            <p class="font-sans text-[9.5px] uppercase tracking-[0.22em] text-antique-600 font-semibold">R.S.V.P.</p>
+            <p class="font-serif text-lg font-bold text-plum-900 mt-0.5">All Sharma Family</p>
+          </div>
+          <div>
+            <p class="font-sans text-[9.5px] uppercase tracking-[0.18em] text-antique-600 font-semibold">Best Compliments</p>
+            <p class="font-serif text-lg font-bold text-plum-900 mt-0.5">All Relatives &amp; Friends</p>
+          </div>
+        </div>
+
+        <div class="w-16 h-[1px] bg-antique-400/50 mx-auto"></div>
+
+        <div>
+          <p class="font-sans text-[9.5px] uppercase tracking-[0.24em] text-antique-600 font-semibold">Residence</p>
+          <p class="font-sans text-xs text-plum-800 leading-relaxed mt-1">
+            RZ-X-3, Block 104C, New Roshanpura,<br />
+            Najafgarh, New Delhi-110043
+          </p>
+        </div>
+
+        <div>
+          <p class="font-sans text-xs font-semibold text-plum-900 tracking-wide leading-relaxed">
+            Contact:
+            <a href="tel:+919818247765" class="underline decoration-antique-400/70 underline-offset-2 hover:text-blush-500">9818247765</a>,
+            <a href="tel:+919873819501" class="underline decoration-antique-400/70 underline-offset-2 hover:text-blush-500">9873819501</a>,<br />
+            <a href="tel:+918076275663" class="underline decoration-antique-400/70 underline-offset-2 hover:text-blush-500">8076275663</a>,
+            <a href="tel:+919821376486" class="underline decoration-antique-400/70 underline-offset-2 hover:text-blush-500">9821376486</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Share on WhatsApp Button -->
+      <div class="mt-6">
+        <button onclick="shareOnWhatsApp()"
+          class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white font-sans text-xs font-semibold uppercase tracking-[0.18em] shadow-md hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2.5">
+          Share on WhatsApp
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* 1. FALLING ROSE PETALS */
+    const petalsCanvas = document.getElementById('petals-canvas');
+    const pCtx = petalsCanvas.getContext('2d');
+    let petals = [];
+    let burstPetals = [];
+
+    function resizePetalsCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      petalsCanvas.width = window.innerWidth * dpr;
+      petalsCanvas.height = window.innerHeight * dpr;
+      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-  }
 
-  function openEnvelope() {
-    if (envelopeOpened) return;
-    envelopeOpened = true;
-    startAudio();
-    document.getElementById('env-prompt').textContent = 'Opening invitation...';
-    document.getElementById('envelope').classList.add('open');
-    spawnPetals();
-
-    // Slow-motion delay before revealing the main card & 3D couple pop-in
-    setTimeout(() => {
-      document.getElementById('envelope-screen').classList.add('hidden-screen');
-      document.body.classList.add('invite-ready');
-    }, 2800);
-  }
-
-  musicBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (isPlaying) {
-      music.pause();
-      setMusicUI(false);
-    } else {
-      startAudio();
+    function createPetal(randomY = false) {
+      const colors = [
+        'rgba(212, 90, 139, 0.48)',
+        'rgba(236, 143, 180, 0.56)',
+        'rgba(252, 220, 232, 0.65)',
+        'rgba(212, 175, 106, 0.35)'
+      ];
+      return {
+        x: Math.random() * window.innerWidth,
+        y: randomY ? Math.random() * window.innerHeight : -20 - Math.random() * 60,
+        size: 6 + Math.random() * 7,
+        speedY: 0.65 + Math.random() * 0.9,
+        speedX: (Math.random() - 0.5) * 0.6,
+        swayAmp: 0.5 + Math.random() * 0.9,
+        swayFreq: 0.01 + Math.random() * 0.015,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
     }
-  });
 
-  function revealDate() {
-    document.getElementById('scroll-paper').classList.add('revealed');
-    document.getElementById('tassel-text').textContent = 'See you on 25 Jan 2027';
-  }
-
-  function copyText(txt) {
-    navigator.clipboard.writeText(txt).then(() => alert('Address copied!'));
-  }
-
-  function spawnPetals() {
-    const container = document.getElementById('petals');
-    if (container.childElementCount > 0) return;
-    for (let i = 0; i < 16; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal';
-      const size = Math.random() * 7 + 7;
-      p.style.width = size + 'px';
-      p.style.height = (size * 1.2) + 'px';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.animationDuration = (Math.random() * 5 + 5) + 's';
-      p.style.animationDelay = (Math.random() * 3) + 's';
-      container.appendChild(p);
+    function initPetals() {
+      resizePetalsCanvas();
+      petals = [];
+      const count = window.innerWidth < 500 ? 18 : 26;
+      for (let i = 0; i < count; i++) petals.push(createPetal(true));
     }
-  }
 
-  // Live Countdown to 25 Jan 2027, 7:00 PM IST
-  const target = new Date('2027-01-25T19:00:00+05:30').getTime();
-  function updateCD() {
-    const now = new Date().getTime();
-    const diff = Math.max(0, target - now);
-    document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-    document.getElementById('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-    document.getElementById('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-    document.getElementById('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-  }
-  updateCD();
-  setInterval(updateCD, 1000);
-</script>
+    function triggerCelebrationBurst(originX, originY) {
+      const colors = ['#D45A8B', '#EC8FB4', '#FCDCE8', '#D4AF6A', '#E87DA8'];
+      for (let i = 0; i < 38; i++) {
+        const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+        const speed = 2.2 + Math.random() * 4.6;
+        burstPetals.push({
+          x: originX, y: originY,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.6,
+          size: 6 + Math.random() * 6,
+          angle: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.14,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function drawRosePetal(ctx, x, y, size, angle, color, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.bezierCurveTo(size * 0.9, -size * 0.6, size * 0.85, size * 0.7, 0, size);
+      ctx.bezierCurveTo(-size * 0.85, size * 0.7, -size * 0.9, -size * 0.6, 0, -size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.phase += p.swayFreq;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
+        p.angle += p.rotSpeed;
+        if (p.y > window.innerHeight + 25) petals[i] = createPetal(false);
+        drawRosePetal(pCtx, p.x, p.y, p.size, p.angle, p.color);
+      }
+      for (let i = burstPetals.length - 1; i >= 0; i--) {
+        const b = burstPetals[i];
+        b.x += b.vx; b.y += b.vy; b.vy += 0.08; b.vx *= 0.985;
+        b.angle += b.rotSpeed; b.alpha -= 0.014;
+        if (b.alpha <= 0) burstPetals.splice(i, 1);
+        else drawRosePetal(pCtx, b.x, b.y, b.size, b.angle, b.color, b.alpha);
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    /* 2. AUDIO ENGINE: song.mp3 + Fallback */
+    const bgAudio = document.getElementById('bg-music');
+    let isPlaying = false;
+    let synthInitialized = false;
+    let melodyPart = null;
+    let padLoop = null;
+    let customObjectUrl = null;
+
+    function updateAudioUI() {
+      const pill = document.getElementById('music-pill');
+      const playIcon = document.getElementById('icon-play');
+      const pauseIcon = document.getElementById('icon-pause');
+      pill.classList.toggle('music-playing', isPlaying);
+      playIcon.classList.toggle('hidden', isPlaying);
+      pauseIcon.classList.toggle('hidden', !isPlaying);
+    }
+
+    async function startFallbackMelody() {
+      try {
+        if (typeof Tone === 'undefined') return;
+        await Tone.start();
+        if (!synthInitialized) {
+          const reverb = new Tone.Reverb({ decay: 5.5, wet: 0.55 }).toDestination();
+          const harp = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.08, decay: 1.4, sustain: 0.18, release: 2.8 },
+            volume: -14
+          }).connect(reverb);
+          const pad = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'sine' },
+            envelope: { attack: 1.8, decay: 1.5, sustain: 0.5, release: 3.5 },
+            volume: -22
+          }).connect(reverb);
+          const chords = [['D3','F#3','A3','C#4'], ['B2','D3','F#3','A3'], ['G2','B2','D3','F#3'], ['A2','C#3','E3','B3']];
+          let cIdx = 0;
+          padLoop = new Tone.Loop((time) => { pad.triggerAttackRelease(chords[cIdx++ % chords.length], '1m', time); }, '1m');
+          const notes = ['F#4','A4','D5','C#5','A4','F#4','E4','F#4','D4','F#4','B4','A4','F#4','E4','D4','E4'];
+          let nIdx = 0;
+          melodyPart = new Tone.Loop((time) => { harp.triggerAttackRelease(notes[nIdx++ % notes.length], '4n', time); }, '4n');
+          synthInitialized = true;
+        }
+        Tone.Transport.bpm.value = 74;
+        padLoop.start(0); melodyPart.start(0); Tone.Transport.start();
+        isPlaying = true; updateAudioUI();
+      } catch (e) {}
+    }
+
+    function stopFallbackMelody() {
+      try { if (typeof Tone !== 'undefined' && synthInitialized) Tone.Transport.pause(); } catch (e) {}
+    }
+
+    async function playBackgroundMusic() {
+      try {
+        stopFallbackMelody();
+        bgAudio.volume = 0.85;
+        await bgAudio.play();
+        isPlaying = true; updateAudioUI();
+      } catch (err) {
+        await startFallbackMelody();
+      }
+    }
+
+    function pauseBackgroundMusic() {
+      try { bgAudio.pause(); } catch (e) {}
+      stopFallbackMelody();
+      isPlaying = false; updateAudioUI();
+    }
+
+    function toggleAudio() { isPlaying ? pauseBackgroundMusic() : playBackgroundMusic(); }
+
+    function handleCustomSongUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (customObjectUrl) URL.revokeObjectURL(customObjectUrl);
+      customObjectUrl = URL.createObjectURL(file);
+      stopFallbackMelody();
+      bgAudio.src = customObjectUrl;
+      bgAudio.load();
+      const cleanName = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('song-status-label').textContent = cleanName || 'Wedding Song';
+      bgAudio.play().then(() => { isPlaying = true; updateAudioUI(); showToast('Playing: ' + cleanName); })
+        .catch(() => showToast('Song loaded! Tap Play.'));
+    }
+
+    /* 3. SLOW-MOTION ENVELOPE OPENING */
+    let envelopeHasOpened = false;
+    function openEnvelope() {
+      if (envelopeHasOpened) return;
+      envelopeHasOpened = true;
+      document.getElementById('seal-hint-text').textContent = 'Opening invitation...';
+      document.getElementById('envelope-stage').classList.add('envelope-opened');
+      document.getElementById('envelope-overlay').classList.add('envelope-dismissed');
+      playBackgroundMusic();
+
+      // Trigger slow-motion Infinity Love crest animation as envelope fades
+      setTimeout(() => {
+        document.body.classList.add('invite-ready');
+        initHeartScratchCard();
+      }, 2100);
+    }
+
+    /* 4. HEART SCRATCH CARD */
+    let heartRevealed = false;
+    let initialHeartPixels = 0;
+
+    function traceHeartPath(ctx, w, h) {
+      const sx = w / 290, sy = h / 270;
+      ctx.beginPath();
+      ctx.moveTo(145 * sx, 244 * sy);
+      ctx.bezierCurveTo(145 * sx, 244 * sy, 22 * sx, 172 * sy, 22 * sx, 92 * sy);
+      ctx.bezierCurveTo(22 * sx, 46 * sy, 58 * sx, 20 * sy, 96 * sx, 20 * sy);
+      ctx.bezierCurveTo(121 * sx, 20 * sy, 138 * sx, 35 * sy, 145 * sx, 52 * sy);
+      ctx.bezierCurveTo(152 * sx, 35 * sy, 169 * sx, 20 * sy, 194 * sx, 20 * sy);
+      ctx.bezierCurveTo(232 * sx, 20 * sy, 268 * sx, 46 * sy, 268 * sx, 92 * sy);
+      ctx.bezierCurveTo(268 * sx, 172 * sy, 145 * sx, 244 * sy, 145 * sx, 244 * sy);
+      ctx.closePath();
+    }
+
+    function initHeartScratchCard() {
+      const wrapper = document.getElementById('heart-scratch-wrapper');
+      const canvas = document.getElementById('heart-scratch-canvas');
+      if (!wrapper || !canvas || heartRevealed) return;
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = rect.width, h = rect.height;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      traceHeartPath(ctx, w, h);
+      ctx.clip();
+      const foilGrad = ctx.createLinearGradient(0, 0, w, h);
+      foilGrad.addColorStop(0, '#F9C4DA');
+      foilGrad.addColorStop(0.5, '#EC8FB4');
+      foilGrad.addColorStop(1, '#F6B8D0');
+      ctx.fillStyle = foilGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '400 32px "Great Vibes", cursive';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scratch Here', w / 2, h / 2 + 4);
+      ctx.font = '500 10px "Montserrat", sans-serif';
+      ctx.fillText('✦  DRAG TO REVEAL  ✦', w / 2, h / 2 + 28);
+      ctx.restore();
+
+      initialHeartPixels = countOpaquePixels(ctx, canvas.width, canvas.height);
+      let isScratching = false;
+
+      function getCoords(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      function performScratch(e) {
+        if (!isScratching || heartRevealed) return;
+        e.preventDefault();
+        const { x, y } = getCoords(e);
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        const remaining = countOpaquePixels(ctx, canvas.width, canvas.height);
+        if (initialHeartPixels > 0 && (1 - remaining / initialHeartPixels) > 0.45) dissolveHeartFoil();
+      }
+
+      canvas.onmousedown = (e) => { isScratching = true; performScratch(e); };
+      window.addEventListener('mouseup', () => { isScratching = false; });
+      canvas.onmousemove = performScratch;
+      canvas.ontouchstart = (e) => { isScratching = true; performScratch(e); };
+      canvas.ontouchend = () => { isScratching = false; };
+      canvas.ontouchmove = performScratch;
+    }
+
+    function countOpaquePixels(ctx, width, height) {
+      try {
+        const data = ctx.getImageData(0, 0, width, height).data;
+        let count = 0;
+        for (let i = 3; i < data.length; i += 32) { if (data[i] > 128) count++; }
+        return count;
+      } catch (e) { return 0; }
+    }
+
+    function dissolveHeartFoil() {
+      if (heartRevealed) return;
+      heartRevealed = true;
+      const canvas = document.getElementById('heart-scratch-canvas');
+      const btn = document.getElementById('heart-reveal-fallback');
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        canvas.style.transition = 'opacity 0.75s ease, transform 0.75s ease';
+        canvas.style.opacity = '0';
+        canvas.style.transform = 'scale(1.06)';
+        setTimeout(() => canvas.remove(), 800);
+      }
+      if (btn) btn.classList.add('hidden');
+    }
+
+    /* 5. LIVE COUNTDOWN TIMER (25 JAN 2027, 7:00 PM IST) */
+    function updateCountdown() {
+      const target = new Date('2027-01-25T19:00:00+05:30').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    /* 6. CALENDAR & WHATSAPP */
+    function downloadICS(type) {
+      const isHaldi = type === 'haldi';
+      const filename = isHaldi ? 'Neha-Mayank-Haldi-Mehandi.ics' : 'Neha-Mayank-Wedding-Ceremony.ics';
+      const icsContent = isHaldi
+        ? [
+            'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
+            'DTSTART:20270124T043000Z','DTEND:20270124T123000Z',
+            'SUMMARY:Neha & Mayank — Haldi & Mehandi',
+            'DESCRIPTION:Haldi (10:00 AM) & Mehandi (02:00 PM).',
+            'LOCATION:Royal Guest House, Near CNG Pump, Main Najafgarh-Chawla Road, Najafgarh, New Delhi-110043',
+            'END:VEVENT','END:VCALENDAR'
+          ].join('\r\n')
+        : [
+            'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
+            'DTSTART:20270125T073000Z','DTEND:20270125T183000Z',
+            'SUMMARY:Neha & Mayank — The Wedding Ceremony',
+            'DESCRIPTION:Bhaat (01:00 PM), Chaak (02:00 PM), Reception of Barat (07:00 PM), Dinner (08:00 PM), Doli (Taro Ki Chown Mei).',
+            'LOCATION:Shiven Rudvvik Farms, Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043',
+            'END:VEVENT','END:VCALENDAR'
+          ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded!');
+    }
+
+    function shareOnWhatsApp() {
+      const message =
+        `✨ *Wedding Invitation — Neha & Mayank* ✨\n\n` +
+        `Smt. Beena Sharma & Sh. Vijay Sharma cordially invite you to celebrate the wedding ceremony of *Neha* & *Mayank*.\n\n` +
+        `📅 *Sun, 24 Jan 2027* — Haldi & Mehandi (Royal Guest House, Najafgarh)\n` +
+        `💍 *Mon, 25 Jan 2027* — Wedding Ceremony (Shiven Rudvvik Farms, Najafgarh)\n\n` +
+        `Open invitation:\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0'); }, 2800);
+    }
+
+    /* 7. INIT */
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('load', () => {
+      initPetals();
+      animatePetals();
+      initHeartScratchCard();
+      initScrollReveal();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+
+    window.addEventListener('resize', () => {
+      resizePetalsCanvas();
+      if (!heartRevealed) initHeartScratchCard();
+    });
+  </script>
 </body>
 </html>
