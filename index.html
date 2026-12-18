@@ -72,18 +72,18 @@
     50% { box-shadow: 0 0 0 10px rgba(212,175,55,0); }
   }
 
-  /* 1. 3D Envelope Cover Opening */
+  /* 1. Slow-Motion 3D Envelope Cover Opening */
   #envelope-screen {
     position: fixed; inset: 0; z-index: 200;
     background: radial-gradient(circle at top, #fff6f2, #f1dad1);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 20px;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
+    transition: opacity 1.1s ease, visibility 1.1s ease;
   }
   #envelope-screen.hidden-screen {
     opacity: 0; visibility: hidden; pointer-events: none;
   }
-  .envelope-scene { perspective: 1100px; cursor: pointer; }
+  .envelope-scene { perspective: 1200px; cursor: pointer; }
   .envelope {
     width: 300px; max-width: 86vw; height: 200px;
     position: relative;
@@ -92,15 +92,23 @@
     border-radius: 12px;
     box-shadow: 0 18px 40px rgba(69,15,26,0.35);
     transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+  }
+  .envelope.open {
+    transform: translateY(28px) scale(1.03);
   }
   .env-letter {
     position: absolute; left: 12px; right: 12px; bottom: 10px; height: 165px;
     background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; padding: 10px; z-index: 1;
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.95s, box-shadow 1.2s ease 0.95s;
   }
-  .envelope.open .env-letter { transform: translateY(-90px); z-index: 4; }
+  .envelope.open .env-letter {
+    transform: translateY(-102px) scale(1.02);
+    z-index: 4;
+    box-shadow: 0 12px 30px rgba(110,31,47,0.22);
+  }
   .env-letter-names { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--wine); font-weight: 700; }
   .env-letter-sub { font-size: 10px; letter-spacing: 2px; color: #7a4b55; text-transform: uppercase; margin-top: 4px; }
   .env-pocket-left {
@@ -121,35 +129,40 @@
   .env-flap {
     position: absolute; top: 0; left: 0; right: 0; height: 112px;
     z-index: 5; transform-origin: top center;
-    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.35s;
     background: linear-gradient(180deg, #822639, #631a29);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     border-top: 2px solid var(--gold);
   }
-  .envelope.open .env-flap { transform: rotateX(175deg); z-index: 0; }
+  .envelope.open .env-flap { transform: rotateX(176deg); z-index: 0; }
   .wax-seal {
     position: absolute; left: 50%; top: 76px; transform: translateX(-50%);
-    z-index: 6; width: 50px; height: 50px; border-radius: 50%;
+    z-index: 6; width: 52px; height: 52px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #e5c158, #b5891f);
     border: 2px solid var(--gold-light);
     display: flex; align-items: center; justify-content: center;
     font-family: 'Noto Sans Devanagari', sans-serif;
     font-size: 18px; font-weight: 600; color: var(--wine-dark);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    transition: opacity 0.45s ease, transform 0.5s ease;
   }
-  .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(0.4) rotate(25deg); }
   .env-prompt {
-    margin-top: 24px; font-size: 12px; letter-spacing: 2px;
+    margin-top: 26px; font-size: 12px; letter-spacing: 2px;
     text-transform: uppercase; color: var(--wine); font-weight: 700;
     animation: bounce 1.8s infinite;
   }
   @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.06); } }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes badgeShimmer {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+  }
 
-  /* Compact Sections — No Big Gaps */
+  /* Compact Sections */
   section {
-    padding: 28px 16px;
+    padding: 26px 16px;
     text-align: center;
     position: relative;
   }
@@ -160,25 +173,53 @@
     margin-bottom: 10px; line-height: 1.65; font-weight: 600;
   }
 
-  /* 2. Hero Page (No min-height:100vh gap) */
+  /* 2. Hero Page with 3D Animated Couple Frame */
   .hero {
     padding: 26px 16px 24px;
     background: linear-gradient(180deg, #fffaf4 0%, #fdf0ea 100%);
     border-bottom: 1px solid rgba(212,175,55,0.3);
+    perspective: 1000px;
   }
+
+  .arch-stage {
+    perspective: 1000px;
+    margin: 14px auto;
+    display: flex;
+    justify-content: center;
+  }
+
   .arch-frame {
-    width: 175px; height: 215px; margin: 12px auto;
-    border-radius: 95px 95px 12px 12px;
-    border: 3px solid var(--gold); padding: 5px;
-    box-shadow: 0 10px 24px rgba(110,31,47,0.18);
-    background: #fff; overflow: hidden;
+    width: 190px; height: 234px;
+    border-radius: 100px 100px 14px 14px;
+    border: 3.5px solid var(--gold); padding: 6px;
+    background: linear-gradient(145deg, #fff8e7, #f5e1a4);
+    box-shadow: 0 18px 34px rgba(110,31,47,0.24), 0 0 0 4px rgba(212,175,55,0.18);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transform: scale(0.55) rotateY(-18deg) translateY(20px);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
   }
+
+  body.invite-ready .arch-frame {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg) translateY(0);
+    animation: couple3DFlex 6.5s ease-in-out 1.6s infinite;
+  }
+
+  @keyframes couple3DFlex {
+    0%, 100% { transform: scale(1) rotateY(-5deg) rotateX(2deg) translateY(0); box-shadow: 0 18px 34px rgba(110,31,47,0.24); }
+    50% { transform: scale(1.05) rotateY(5deg) rotateX(-2deg) translateY(-6px); box-shadow: 0 26px 44px rgba(110,31,47,0.32); }
+  }
+
   .arch-frame img {
     width: 100%; height: 100%; object-fit: cover; object-position: top;
-    border-radius: 89px 89px 8px 8px;
-    animation: slowZoom 8s ease-in-out infinite alternate;
+    border-radius: 92px 92px 10px 10px;
+    filter: contrast(1.04) saturate(1.08);
+    transition: transform 1.8s ease;
   }
-  @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.07); } }
+  .arch-frame:hover img { transform: scale(1.06); }
+
   .names { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--wine); line-height: 1.12; margin: 6px 0; }
   .amp { font-style: italic; color: #b5891f; font-size: 26px; display: block; margin: -2px 0; }
   .family-note { font-size: 12px; color: #4e2d34; margin: 6px auto 0; max-width: 340px; }
@@ -196,7 +237,7 @@
     width: 82%; margin: 0 auto; background: #fff;
     border-left: 2px solid var(--gold); border-right: 2px solid var(--gold);
     max-height: 0; overflow: hidden; opacity: 0;
-    transition: max-height 0.9s ease, opacity 0.5s ease, padding 0.7s ease;
+    transition: max-height 1.1s ease, opacity 0.6s ease, padding 0.8s ease;
   }
   .scroll-paper.revealed { max-height: 220px; opacity: 1; padding: 18px 12px; }
   .reveal-day { font-size: 11px; letter-spacing: 2.5px; color: #7a4b55; text-transform: uppercase; font-weight: 600; }
@@ -222,65 +263,97 @@
   .cd-num { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--wine); font-weight: 700; display: block; }
   .cd-lbl { font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: #7a4b55; }
 
-  /* 4. Themed Animated Event Cards (Haldi, Mehandi, Bhaat, Barat, Doli) */
+  /* 4. 3D Animated Themed Event Cards */
   .events-grid {
-    display: flex; flex-direction: column; gap: 14px; margin-top: 6px;
+    display: flex; flex-direction: column; gap: 15px; margin-top: 6px;
   }
   .event-card {
-    border-radius: 16px; padding: 18px 14px; text-align: center;
-    box-shadow: 0 8px 20px rgba(69, 15, 26, 0.1);
+    border-radius: 18px; padding: 20px 14px; text-align: center;
+    box-shadow: 0 10px 24px rgba(69, 15, 26, 0.14);
     position: relative; overflow: hidden;
+    transform-style: preserve-3d;
   }
-  .event-icon {
-    font-size: 30px; display: inline-block; margin-bottom: 6px;
-    animation: floatY 2.6s ease-in-out infinite;
+  .sticker-3d {
+    position: absolute; font-size: 24px; pointer-events: none; opacity: 0.85;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+    animation: floatY 3s ease-in-out infinite;
+  }
+  .sticker-left { top: 12px; left: 14px; animation-delay: 0.2s; }
+  .sticker-right { bottom: 12px; right: 14px; animation-delay: 0.8s; }
+
+  .event-icon-3d {
+    width: 58px; height: 58px; margin: 0 auto 8px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.16), inset 0 2px 6px rgba(255,255,255,0.65);
+    animation: sway 2.8s ease-in-out infinite;
   }
   .event-badge {
-    display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 16px; font-weight: 700; margin-bottom: 6px;
+    display: inline-block; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 16px; font-weight: 700; margin-bottom: 6px;
   }
   .event-name { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 3px; font-weight: 700; }
   .event-time { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
   .event-venue { font-size: 12px; line-height: 1.45; }
 
-  /* Haldi Theme: Bright Marigold & Turmeric Yellow */
+  /* Haldi 3D Theme */
   .theme-haldi {
-    background: linear-gradient(135deg, #fff6c2 0%, #ffe066 100%);
-    border: 2px solid #eab308; color: #5c3a00;
+    background: linear-gradient(135deg, #fff8c4 0%, #ffd84d 55%, #f59e0b 125%);
+    border: 2.5px solid #d97706; color: #5c3a00;
   }
-  .theme-haldi .event-badge { background: #fff; color: #a16207; }
-  .theme-haldi .event-icon { animation: sway 2.2s ease-in-out infinite; }
+  .theme-haldi .event-icon-3d {
+    background: radial-gradient(circle at 30% 30%, #fffbeb, #facc15);
+    border: 2px solid #b45309;
+  }
+  .theme-haldi .event-badge { background: #fff; color: #b45309; }
   .theme-haldi .event-name { color: #713f12; }
 
-  /* Mehandi Theme: Rich Henna Green */
+  /* Mehandi 3D Theme */
   .theme-mehandi {
-    background: linear-gradient(135deg, #e7f8e5 0%, #b7e4b4 100%);
-    border: 2px solid #2e7d32; color: #1b4332;
+    background: linear-gradient(135deg, #e8fae5 0%, #a7e0a3 55%, #2e7d32 135%);
+    border: 2.5px solid #1b5e20; color: #10321d;
   }
-  .theme-mehandi .event-badge { background: #fff; color: #2e7d32; }
-  .theme-mehandi .event-name { color: #1b4332; }
+  .theme-mehandi .event-icon-3d {
+    background: radial-gradient(circle at 30% 30%, #f0fdf4, #4ade80);
+    border: 2px solid #166534;
+    animation: floatY 2.4s ease-in-out infinite;
+  }
+  .theme-mehandi .event-badge { background: #fff; color: #166534; }
+  .theme-mehandi .event-name { color: #14532d; }
 
-  /* Bhaat & Chaak Theme: Festive Saffron/Orange */
+  /* Bhaat & Chaak */
   .theme-bhaat {
     background: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%);
     border: 2px solid #ea580c; color: #7c2d12;
   }
+  .theme-bhaat .event-icon-3d {
+    background: radial-gradient(circle at 30% 30%, #fff7ed, #fb923c);
+    border: 2px solid #c2410c;
+  }
   .theme-bhaat .event-badge { background: #fff; color: #c2410c; }
   .theme-bhaat .event-name { color: #7c2d12; }
 
-  /* Barat & Dinner Theme: Royal Wine & Gold */
+  /* Barat & Dinner */
   .theme-barat {
     background: linear-gradient(135deg, #6e1f2f 0%, #4a121d 100%);
     border: 2px solid var(--gold); color: var(--ivory);
+  }
+  .theme-barat .event-icon-3d {
+    background: radial-gradient(circle at 30% 30%, #fef3c7, #d4af37);
+    border: 2px solid #fff;
   }
   .theme-barat .event-badge { background: var(--gold); color: var(--wine-dark); }
   .theme-barat .event-name { color: var(--gold-light); }
   .theme-barat .event-time { color: var(--gold-light); }
 
-  /* Doli Theme: Soft Rose Gold & Blush */
+  /* Doli */
   .theme-doli {
     background: linear-gradient(135deg, #ffe4ec 0%, #f9c6d6 100%);
     border: 2px solid #be185d; color: #500724;
+  }
+  .theme-doli .event-icon-3d {
+    background: radial-gradient(circle at 30% 30%, #fff1f2, #f472b6);
+    border: 2px solid #9d174d;
   }
   .theme-doli .event-badge { background: #fff; color: #9d174d; }
   .theme-doli .event-name { color: #831843; }
@@ -316,7 +389,7 @@
 <audio id="bg-music" src="song.mp3" autoplay loop playsinline preload="auto"></audio>
 <button id="music-btn" title="Play/Pause Music">♫ Play</button>
 
-<!-- 1. 3D Envelope Cover -->
+<!-- 1. Slow-Motion 3D Envelope Cover -->
 <div id="envelope-screen" onclick="openEnvelope()">
   <div class="envelope-scene">
     <div class="envelope" id="envelope">
@@ -332,7 +405,7 @@
       <div class="env-pocket-bottom"></div>
     </div>
   </div>
-  <div class="env-prompt">Tap the envelope to open</div>
+  <div class="env-prompt" id="env-prompt">Tap the envelope to open</div>
 </div>
 
 <!-- Mobile-Friendly App Container -->
@@ -349,8 +422,10 @@
     <p class="section-label">Smt. Beena Sharma &amp; Sh. Vijay Sharma</p>
     <p class="family-note">cordially invite you to the wedding celebration of</p>
 
-    <div class="arch-frame">
-      <img src="couple.jpg" alt="Neha and Mayank">
+    <div class="arch-stage">
+      <div class="arch-frame">
+        <img src="couple.jpg" alt="Neha and Mayank">
+      </div>
     </div>
 
     <h1 class="names">Neha<span class="amp">&amp;</span>Mayank</h1>
@@ -391,7 +466,7 @@
     </div>
   </section>
 
-  <!-- 4. Golden Moments (Themed Animated Cards) -->
+  <!-- 4. Golden Moments (3D Sticker Themed Cards) -->
   <section>
     <div class="section-label">Golden Moments</div>
     <div class="section-title">Wedding Festivities</div>
@@ -399,7 +474,9 @@
     <div class="events-grid">
       <!-- Haldi -->
       <div class="event-card theme-haldi">
-        <div class="event-icon">🌼</div><br>
+        <span class="sticker-3d sticker-left">🌻</span>
+        <span class="sticker-3d sticker-right">✨</span>
+        <div class="event-icon-3d">🌼</div>
         <div class="event-badge">Day 1 • Sun, 24 Jan 2027</div>
         <div class="event-name">Haldi</div>
         <div class="event-time">10:00 AM</div>
@@ -408,7 +485,9 @@
 
       <!-- Mehandi -->
       <div class="event-card theme-mehandi">
-        <div class="event-icon">🌿</div><br>
+        <span class="sticker-3d sticker-left">🍃</span>
+        <span class="sticker-3d sticker-right">🌸</span>
+        <div class="event-icon-3d">🌿</div>
         <div class="event-badge">Day 1 • Sun, 24 Jan 2027</div>
         <div class="event-name">Mehandi</div>
         <div class="event-time">02:00 PM</div>
@@ -417,29 +496,29 @@
 
       <!-- Bhaat & Chaak -->
       <div class="event-card theme-bhaat">
-        <div class="event-icon">🪔</div><br>
+        <div class="event-icon-3d">🪔</div>
         <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
         <div class="event-name">Bhaat &amp; Chaak</div>
         <div class="event-time">Bhaat: 01:00 PM • Chaak: 02:00 PM</div>
-        <div class="event-venue">Shiven Farm, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
       </div>
 
       <!-- Reception of Barat & Dinner -->
       <div class="event-card theme-barat">
-        <div class="event-icon">🎺</div><br>
+        <div class="event-icon-3d">🎺</div>
         <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
         <div class="event-name">Reception of Barat</div>
         <div class="event-time">07:00 PM • Dinner: 08:00 PM</div>
-        <div class="event-venue">Shiven Farm, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
       </div>
 
       <!-- Doli -->
       <div class="event-card theme-doli">
-        <div class="event-icon">✨</div><br>
+        <div class="event-icon-3d">✨</div>
         <div class="event-badge">Day 2 • Mon, 25 Jan 2027</div>
         <div class="event-name">Doli</div>
         <div class="event-time">Taro Ki Chown Mei</div>
-        <div class="event-venue">Shiven Farm, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
+        <div class="event-venue">Shiven Rudvvik Farms, Main Jhatikra More,<br>Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</div>
       </div>
     </div>
   </section>
@@ -450,11 +529,11 @@
     <div class="section-title">Venues</div>
 
     <div class="venue-card">
-      <h3>Shiven Farm (Wedding Venue)</h3>
+      <h3>Shiven Rudvvik Farms (Wedding Venue)</h3>
       <p>Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043</p>
       <div class="btn-row">
-        <a class="btn" href="https://maps.google.com/?q=Shiven+Farm+Main+Jhatikra+More+Najafgarh+New+Delhi" target="_blank">Get Directions</a>
-        <button class="btn btn-outline" onclick="copyText('Shiven Farm, Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043')">Copy Address</button>
+        <a class="btn" href="https://maps.google.com/?q=Shiven+Rudvvik+Farms+Main+Jhatikra+More+Najafgarh+New+Delhi" target="_blank">Get Directions</a>
+        <button class="btn btn-outline" onclick="copyText('Shiven Rudvvik Farms, Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043')">Copy Address</button>
       </div>
     </div>
 
@@ -511,11 +590,15 @@
     if (envelopeOpened) return;
     envelopeOpened = true;
     startAudio();
+    document.getElementById('env-prompt').textContent = 'Opening invitation...';
     document.getElementById('envelope').classList.add('open');
     spawnPetals();
+
+    // Slow-motion delay before revealing the main card & 3D couple pop-in
     setTimeout(() => {
       document.getElementById('envelope-screen').classList.add('hidden-screen');
-    }, 1050);
+      document.body.classList.add('invite-ready');
+    }, 2800);
   }
 
   musicBtn.addEventListener('click', (e) => {
