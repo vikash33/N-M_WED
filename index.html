@@ -106,6 +106,35 @@
       box-shadow:
         0 14px 36px -12px rgba(154, 72, 105, 0.16),
         inset 0 0 0 1px rgba(212, 175, 106, 0.45);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .ornate-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 20px 40px -14px rgba(154, 72, 105, 0.22),
+        inset 0 0 0 1px rgba(212, 175, 106, 0.65);
+    }
+
+    /* Gold Shimmer Text/Badge Animation for Envelope Front */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-badge {
+      background: linear-gradient(90deg, #9A7234 0%, #D4AF6A 25%, #FFF3CE 50%, #D4AF6A 75%, #9A7234 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 4.5s linear infinite;
+    }
+
+    /* Smooth Floating Entry on Envelope Text */
+    @keyframes envFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.95; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+    .animate-env-float {
+      animation: envFloat 3.6s ease-in-out infinite;
     }
 
     /* Slow-Motion Rhythmic 3D Envelope Flap Transition */
@@ -136,9 +165,22 @@
     .wax-seal-btn {
       transition: transform 0.6s ease, opacity 0.55s ease;
     }
-    .envelope-opened .wax-seal-btn {
+    .envelope-opened .wax-seal-btn,
+    .envelope-opened .env-front-copy {
       opacity: 0;
+      transform: translateY(-8px) scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .envelope-opened .wax-seal-btn {
       transform: translate(-50%, -50%) scale(0.72) rotate(12deg);
+    }
+
+    /* Inner Card Glide Up on Open */
+    .env-inner-preview {
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+    }
+    .envelope-opened .env-inner-preview {
+      transform: translateY(-48px) scale(1.03);
     }
 
     @keyframes sealPulse {
@@ -215,12 +257,12 @@
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     #heart-scratch-canvas {
@@ -234,8 +276,8 @@
 </head>
 <body class="antialiased selection:bg-rosepetal-200 selection:text-plum-900">
 
-  <!-- Background Audio Element -->
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <!-- Background Audio Element (Updated to sng.mp3) -->
+  <audio id="bg-music" src="sng.mp3" loop preload="auto"></audio>
 
   <!-- Hidden File Input for Live Song Preview -->
   <input id="song-file-input" type="file" accept="audio/*,video/*" class="hidden" onchange="handleCustomSongUpload(event)" />
@@ -278,7 +320,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1 — EMBOSSED PINK & WHITE ENVELOPE ENTRY                      -->
+  <!-- SECTION 1 — CLASSY EMBOSSED PINK & WHITE ENVELOPE ENTRY               -->
   <!-- ===================================================================== -->
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#FCE9F1]">
     <div id="envelope-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap the seal to open wedding invitation"
@@ -296,11 +338,12 @@
         <rect width="430" height="820" fill="url(#damaskPattern)"/>
       </svg>
 
-      <!-- Inner Preview Card (No repeated N & M / Date) -->
-      <div class="absolute inset-x-6 top-[18%] bottom-[16%] rounded-2xl bg-white/95 border border-antique-400/50 shadow-inner flex flex-col items-center justify-center text-center p-6 pointer-events-none">
-        <span class="font-sans text-[10px] uppercase tracking-[0.28em] text-antique-600">You Are Cordially Invited</span>
+      <!-- Inner Preview Card (Glides up smoothly when envelope opens) -->
+      <div class="env-inner-preview absolute inset-x-6 top-[18%] bottom-[16%] rounded-2xl bg-white/95 border border-antique-400/55 shadow-inner flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+        <span class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-medium">You Are Cordially Invited</span>
         <h2 class="font-script text-5xl text-plum-800 mt-2">Shubh Vivaah</h2>
-        <p class="font-serif italic text-base text-plum-700/80 mt-2">A celebration of love &amp; togetherness</p>
+        <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-antique-400 to-transparent my-3"></div>
+        <p class="font-serif italic text-lg text-plum-700/90">A celebration of love &amp; togetherness</p>
       </div>
 
       <!-- Envelope Lower Pocket Folds -->
@@ -362,6 +405,22 @@
         </div>
       </div>
 
+      <!-- NEW: Classy Animated Wedding Invitation Header on Envelope Front -->
+      <div class="env-front-copy absolute top-11 inset-x-0 z-30 flex flex-col items-center text-center px-6 pointer-events-none animate-env-float">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-antique-400/60 shadow-sm mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-blush-400 animate-ping"></span>
+          <span class="font-sans text-[9.5px] uppercase tracking-[0.26em] font-semibold shimmer-badge">
+            Special Wedding Invitation
+          </span>
+        </div>
+        <p class="font-script text-4xl text-plum-800 drop-shadow-sm">
+          Neha &amp; Mayank
+        </p>
+        <p class="font-serif italic text-sm text-plum-700/85 mt-1">
+          A heartfelt invitation to join our sacred union
+        </p>
+      </div>
+
       <!-- Gold-Rimmed Infinity Heart Wax Seal -->
       <div class="wax-seal-btn absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
         <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#F7E6BF] via-[#D4AF6A] to-[#9A7234] seal-pulse flex items-center justify-center relative">
@@ -380,7 +439,7 @@
         </div>
       </div>
 
-      <div class="absolute bottom-7 inset-x-0 text-center z-20 pointer-events-none px-6">
+      <div class="env-front-copy absolute bottom-8 inset-x-0 text-center z-20 pointer-events-none px-6">
         <p class="font-serif italic text-sm text-plum-700/85">
           With the blessings of Sharma &amp; Arora Families
         </p>
@@ -429,7 +488,7 @@
 
       <div class="h-10"></div>
 
-      <!-- Slow-Motion Animated Infinity Love Crest (No N & M / No Date) -->
+      <!-- Slow-Motion Animated Infinity Love Crest -->
       <div class="hero-emblem-stage relative z-10 flex flex-col items-center justify-center my-auto py-4">
         <p class="font-sans text-[10px] uppercase tracking-[0.34em] text-antique-600 font-semibold mb-4">
           The Wedding Celebration Of
@@ -457,7 +516,6 @@
               </defs>
               <path class="infinity-path" d="M90 45 C68 12, 24 12, 24 45 C24 78, 68 78, 90 45 C112 12, 156 12, 156 45 C156 78, 112 78, 90 45 Z"
                 stroke="url(#infGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Tiny Center Heart -->
               <path d="M90 36 C86 30, 78 33, 82 40 L90 49 L98 40 C102 33, 94 30, 90 36 Z" fill="#D45A8B"/>
             </svg>
             <span class="font-sans text-[9.5px] uppercase tracking-[0.3em] text-antique-600 font-medium mb-3">
@@ -568,8 +626,7 @@
     <!-- SECTION 5 — GANESHA BLESSING & FORMAL WEDDING INVITATION            -->
     <!-- =================================================================== -->
     <section class="relative px-7 pt-6 pb-14 text-center reveal">
-      <!-- Lord Ganesha Emblem -->
-      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-white to-rosepetal-100 border border-antique-400/60 shadow-sm flex items-center justify-center mb-4">
+      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-white to-rosepetal-100 border border-antique-400/60 shadow-sm flex items-center justify-center mb-4 animate-env-float">
         <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="32" cy="32" r="28" stroke="#D4AF6A" stroke-width="0.9" stroke-dasharray="2 2"/>
           <path d="M24 16 Q32 8 40 16" stroke="#BA8F49" stroke-width="2" fill="#ECD4A7" fill-opacity="0.35"/>
@@ -584,7 +641,6 @@
         </svg>
       </div>
 
-      <!-- Sacred Mantra & Shloka -->
       <p class="font-hindi text-sm font-semibold text-blush-500 tracking-wide">
         || श्री गणेशाय नमः ||
       </p>
@@ -882,7 +938,7 @@
       requestAnimationFrame(animatePetals);
     }
 
-    /* 2. AUDIO ENGINE: song.mp3 + Fallback */
+    /* 2. AUDIO ENGINE: sng.mp3 + Fallback */
     const bgAudio = document.getElementById('bg-music');
     let isPlaying = false;
     let synthInitialized = false;
