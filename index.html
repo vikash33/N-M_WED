@@ -23,7 +23,7 @@
         extend: {
           colors: {
             emeraldLux: {
-              950: '#09261E',
+              950: '#071E17',
               900: '#0E3A2D',
               800: '#174E3E',
               700: '#236854',
@@ -48,7 +48,7 @@
               900: '#491A2E',
             },
             antique: {
-              300: '#F1DCAD',
+              300: '#F3DFB3',
               400: '#D4AF6A',
               500: '#BA8F49',
               600: '#9A7234',
@@ -67,47 +67,91 @@
   </script>
 
   <style>
+    /* Transitions from Light (Before Open) to Deep Luxury Dark (After Open) */
     body {
-      background: radial-gradient(circle at top center, #1E5C4A 0%, #103F31 58%, #08231B 100%);
+      background: radial-gradient(circle at top center, #F7FBF8 0%, #E3EFE9 58%, #CFE2D8 100%);
       color: #632841;
       overflow-x: hidden;
       font-family: 'Montserrat', sans-serif;
+      transition: background 1.4s ease;
+    }
+    body.invite-ready {
+      background: radial-gradient(circle at top center, #144435 0%, #0B2D23 58%, #061A14 100%);
     }
 
-    /* Luxury Emerald & Gold Damask Surround */
+    /* Surround Backdrop: Light Before Open -> Dark After Open */
     .luxury-green-bg {
-      background-color: #0E3A2D;
+      background-color: #EBF4EE;
       background-image:
-        radial-gradient(circle at 50% 12%, rgba(212, 175, 106, 0.22), transparent 52%),
-        radial-gradient(circle at 25px 25px, rgba(241, 220, 173, 0.12) 1.5px, transparent 2px),
-        radial-gradient(circle at 50px 50px, rgba(241, 220, 173, 0.08) 4px, transparent 5px);
-      background-size: 100% 100%, 50px 50px, 50px 50px;
+        radial-gradient(circle at 50% 12%, rgba(212, 175, 106, 0.24), transparent 55%),
+        radial-gradient(circle at 25px 25px, rgba(23, 78, 62, 0.08) 1.5px, transparent 2px);
+      background-size: 100% 100%, 48px 48px;
+      transition: background-color 1.2s ease;
+    }
+    .luxury-green-bg.is-dark-open {
+      background-color: #071E17;
+      background-image:
+        radial-gradient(circle at 50% 12%, rgba(212, 175, 106, 0.22), transparent 55%),
+        radial-gradient(circle at 25px 25px, rgba(243, 223, 179, 0.09) 1.5px, transparent 2px);
     }
 
-    /* Embossed Emerald & Ivory Envelope */
+    /* Envelope Surface: Light Before Open -> Dark After Open */
     .embossed-damask {
-      background-color: #144939;
+      background-color: #F4F9F5;
       background-image:
-        radial-gradient(circle at 25px 25px, rgba(241, 220, 173, 0.14) 2px, transparent 2.5px),
-        radial-gradient(circle at 0px 0px, rgba(255, 255, 255, 0.06) 4px, transparent 5px),
-        linear-gradient(135deg, rgba(212, 175, 106, 0.12) 25%, transparent 25%),
-        linear-gradient(225deg, rgba(212, 175, 106, 0.12) 25%, transparent 25%);
+        radial-gradient(circle at 25px 25px, rgba(212, 175, 106, 0.16) 2px, transparent 2.5px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.55) 25%, transparent 25%);
       background-size: 50px 50px;
+      transition: background-color 1.2s ease, border-color 1.2s ease;
     }
+    .envelope-opened .embossed-damask,
+    .envelope-stage-dark {
+      background-color: #0D3529;
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(243, 223, 179, 0.14) 2px, transparent 2.5px),
+        linear-gradient(135deg, rgba(212, 175, 106, 0.1) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(212, 175, 106, 0.1) 25%, transparent 25%);
+    }
+
+    /* Inner Card Color Shift (Light -> Rich Dark) */
+    .env-inner-preview {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0E3A2D;
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.65s, background-color 1.2s ease 0.5s, color 1.2s ease 0.5s;
+    }
+    .envelope-opened .env-inner-preview {
+      transform: translateY(-48px) scale(1.03);
+      background: rgba(9, 34, 26, 0.96);
+      color: #F3DFB3;
+    }
+
+    /* Envelope Pocket Color Shift (Light -> Dark) */
+    .pocket-fill {
+      transition: fill 1.2s ease;
+    }
+    .envelope-opened .pocket-left { fill: #0E3A2D; }
+    .envelope-opened .pocket-right { fill: #0B3126; }
+    .envelope-opened .pocket-bottom { fill: #08251C; }
 
     /* Animated Luxury Invitation Card Frame on Envelope Front */
     @keyframes framePulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.35), 0 12px 28px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.35), 0 12px 26px rgba(14, 58, 45, 0.14);
         transform: translateY(0px);
       }
       50% {
-        box-shadow: 0 0 0 8px rgba(212, 175, 106, 0), 0 16px 34px rgba(0, 0, 0, 0.42);
+        box-shadow: 0 0 0 8px rgba(212, 175, 106, 0), 0 16px 32px rgba(14, 58, 45, 0.22);
         transform: translateY(-3px);
       }
     }
     .invite-card-frame {
       animation: framePulse 3.8s ease-in-out infinite;
+      transition: background-color 1.1s ease, border-color 1.1s ease;
+    }
+    .envelope-opened .invite-card-frame {
+      background-color: rgba(7, 30, 23, 0.92);
+      border-color: rgba(243, 223, 179, 0.85);
     }
 
     /* Soft Pink & Pearl White Vertical Stripes */
@@ -131,23 +175,16 @@
         radial-gradient(ellipse at 88% 92%, rgba(246, 184, 208, 0.35) 0%, transparent 50%);
     }
 
-    /* Ornate Ceremony Card */
     .ornate-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       box-shadow:
         0 14px 36px -12px rgba(154, 72, 105, 0.16),
         inset 0 0 0 1px rgba(212, 175, 106, 0.45);
       transition: transform 0.5s ease, box-shadow 0.5s ease;
     }
-    .ornate-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 20px 40px -14px rgba(154, 72, 105, 0.22),
-        inset 0 0 0 1px rgba(212, 175, 106, 0.65);
-    }
+    .ornate-card:hover { transform: translateY(-3px); }
 
-    /* Gold Shimmer Text Animation */
     @keyframes goldShimmer {
       0% { background-position: -200% center; }
       100% { background-position: 200% center; }
@@ -160,19 +197,32 @@
       animation: goldShimmer 4.5s linear infinite;
     }
 
-    /* Bottom Thought Gentle Motion */
     @keyframes thoughtDrift {
-      0%, 100% { transform: translateY(0px); opacity: 0.88; }
+      0%, 100% { transform: translateY(0px); opacity: 0.9; }
       50% { transform: translateY(-4px); opacity: 1; }
     }
-    .animate-thought {
-      animation: thoughtDrift 4.2s ease-in-out infinite;
+    .animate-thought { animation: thoughtDrift 4.2s ease-in-out infinite; }
+
+    /* 4 Corner Infinity Love Accents */
+    .corner-infinity {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      z-index: 32;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: transform 0.9s ease, opacity 0.6s ease;
     }
+    .corner-tl { top: 10px; left: 10px; }
+    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+    .envelope-opened .corner-infinity { opacity: 0.35; }
 
     /* Slow-Motion Rhythmic 3D Envelope Flap Transition */
     #envelope-overlay {
       perspective: 1400px;
-      transition: opacity 1.15s ease 1.75s, visibility 1.15s ease 1.75s;
+      transition: opacity 1.15s ease 1.75s, visibility 1.15s ease 1.75s, background-color 1.2s ease;
     }
     #envelope-overlay.envelope-dismissed {
       opacity: 0;
@@ -184,16 +234,12 @@
       transform-style: preserve-3d;
       transition: transform 1.45s cubic-bezier(0.32, 0.04, 0.18, 1) 0.2s;
     }
-    .envelope-opened .envelope-flap-3d {
-      transform: rotateX(178deg);
-    }
+    .envelope-opened .envelope-flap-3d { transform: rotateX(178deg); }
     .flap-front, .flap-back {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    .flap-back {
-      transform: rotateX(180deg);
-    }
+    .flap-back { transform: rotateX(180deg); }
     .wax-seal-btn, .env-front-copy {
       transition: transform 0.6s ease, opacity 0.55s ease;
     }
@@ -206,25 +252,15 @@
       transform: translate(-50%, -50%) scale(0.72) rotate(12deg);
     }
 
-    /* Inner Card Glide Up on Open */
-    .env-inner-preview {
-      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
-    }
-    .envelope-opened .env-inner-preview {
-      transform: translateY(-48px) scale(1.03);
-    }
-
     @keyframes sealPulse {
       0%, 100% {
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(212, 175, 106, 0.55);
+        box-shadow: 0 6px 20px rgba(14, 58, 45, 0.22), 0 0 0 0 rgba(212, 175, 106, 0.55);
       }
       50% {
-        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 0 15px rgba(212, 175, 106, 0);
+        box-shadow: 0 8px 26px rgba(14, 58, 45, 0.3), 0 0 0 15px rgba(212, 175, 106, 0);
       }
     }
-    .seal-pulse {
-      animation: sealPulse 2.4s infinite ease-in-out;
-    }
+    .seal-pulse { animation: sealPulse 2.4s infinite ease-in-out; }
 
     /* Slow-Mo Hero Reveal After Envelope Opens */
     .hero-emblem-stage {
@@ -237,27 +273,23 @@
       transform: scale(1) translateY(0);
     }
 
-    /* Infinity Love Path Animation */
     @keyframes infinityDraw {
-      0% { stroke-dashoffset: 380; }
+      0% { stroke-dashoffset: 440; }
       100% { stroke-dashoffset: 0; }
     }
     @keyframes infinityGlow {
       0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 90, 139, 0.28)); transform: scale(1); }
       50% { filter: drop-shadow(0 0 12px rgba(212, 175, 106, 0.55)); transform: scale(1.03); }
     }
-    .infinity-svg {
-      animation: infinityGlow 4.2s ease-in-out infinite;
-    }
+    .infinity-svg { animation: infinityGlow 4.2s ease-in-out infinite; }
     .infinity-path {
-      stroke-dasharray: 380;
-      stroke-dashoffset: 380;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
     }
     body.invite-ready .infinity-path {
       animation: infinityDraw 2.8s cubic-bezier(0.35, 0, 0.25, 1) 0.5s forwards;
     }
 
-    /* Butterfly Flutter */
     @keyframes flutter {
       0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
       50% { transform: translateY(-7px) rotate(5deg) scale(1.04); }
@@ -265,14 +297,12 @@
     .animate-flutter { animation: flutter 4.5s ease-in-out infinite; }
     .animate-flutter-delayed { animation: flutter 5.2s ease-in-out 1.4s infinite; }
 
-    /* Swipe Down Bounce */
     @keyframes swipeBounce {
       0%, 100% { transform: translateY(0); opacity: 0.7; }
       50% { transform: translateY(6px); opacity: 1; }
     }
     .animate-swipe { animation: swipeBounce 2.1s ease-in-out infinite; }
 
-    /* Equalizer Bars */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -285,7 +315,6 @@
     .music-playing .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
     .music-playing .eq-bar-3 { animation: eqBar 0.85s ease-in-out 0.3s infinite; }
 
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.98);
@@ -296,13 +325,8 @@
       transform: translateY(0) scale(1);
     }
 
-    #heart-scratch-canvas {
-      touch-action: none;
-      cursor: grab;
-    }
-    #heart-scratch-canvas:active {
-      cursor: grabbing;
-    }
+    #heart-scratch-canvas { touch-action: none; cursor: grab; }
+    #heart-scratch-canvas:active { cursor: grabbing; }
   </style>
 </head>
 <body class="antialiased selection:bg-rosepetal-200 selection:text-plum-900">
@@ -351,53 +375,61 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1 — LUXURY EMERALD & GOLD ENVELOPE ENTRY                      -->
+  <!-- SECTION 1 — ENVELOPE ENTRY (LIGHT BEFORE OPEN -> DARK AFTER OPEN)     -->
   <!-- ===================================================================== -->
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center luxury-green-bg px-3">
     <div id="envelope-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap the seal to open wedding invitation"
-      class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.48)] embossed-damask cursor-pointer select-none border border-antique-400/60">
+      class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden shadow-[0_24px_70px_rgba(14,58,45,0.28)] embossed-damask cursor-pointer select-none border border-antique-400/65">
 
-      <!-- Inner Preview Card (Glides up smoothly when envelope opens) -->
-      <div class="env-inner-preview absolute inset-x-6 top-[18%] bottom-[16%] rounded-2xl bg-white/95 border border-antique-400/65 shadow-inner flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+      <!-- 4 Corner Infinity Love Accents -->
+      <svg class="corner-infinity corner-tl" viewBox="0 0 64 64" fill="none">
+        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BA8F49" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#D4AF6A" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2" fill="#D45A8B"/>
+      </svg>
+      <svg class="corner-infinity corner-tr" viewBox="0 0 64 64" fill="none">
+        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BA8F49" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#D4AF6A" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2" fill="#D45A8B"/>
+      </svg>
+      <svg class="corner-infinity corner-bl" viewBox="0 0 64 64" fill="none">
+        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BA8F49" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#D4AF6A" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2" fill="#D45A8B"/>
+      </svg>
+      <svg class="corner-infinity corner-br" viewBox="0 0 64 64" fill="none">
+        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BA8F49" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#D4AF6A" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2" fill="#D45A8B"/>
+      </svg>
+
+      <!-- Inner Preview Card (Glides up & shifts dark on open) -->
+      <div class="env-inner-preview absolute inset-x-6 top-[18%] bottom-[16%] rounded-2xl border border-antique-400/65 shadow-inner flex flex-col items-center justify-center text-center p-6 pointer-events-none">
         <span class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-semibold">Royal Invitation</span>
-        <h2 class="font-script text-5xl text-emeraldLux-900 mt-2">Shubh Vivaah</h2>
+        <h2 class="font-script text-5xl mt-2">Shubh Vivaah</h2>
         <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-antique-500 to-transparent my-3"></div>
-        <p class="font-serif italic text-lg text-emeraldLux-800">Unfolding a timeless union</p>
+        <p class="font-serif italic text-lg opacity-90">Unfolding a timeless union</p>
       </div>
 
       <!-- Envelope Lower Pocket Folds -->
       <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 430 820" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="leftPocket" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1B5A47"/>
-            <stop offset="100%" stop-color="#0F3A2D"/>
-          </linearGradient>
-          <linearGradient id="rightPocket" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#195443"/>
-            <stop offset="100%" stop-color="#0D3428"/>
-          </linearGradient>
-          <linearGradient id="bottomPocket" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#226853"/>
-            <stop offset="100%" stop-color="#0B2E24"/>
-          </linearGradient>
-        </defs>
-        <polygon points="0,0 215,435 0,820" fill="url(#leftPocket)" stroke="#D4AF6A" stroke-opacity="0.4" stroke-width="1"/>
-        <polygon points="430,0 215,435 430,820" fill="url(#rightPocket)" stroke="#D4AF6A" stroke-opacity="0.4" stroke-width="1"/>
-        <polygon points="0,820 215,405 430,820" fill="url(#bottomPocket)" stroke="#D4AF6A" stroke-opacity="0.55" stroke-width="1.3"/>
+        <polygon class="pocket-fill pocket-left" points="0,0 215,435 0,820" fill="#E8F2EC" stroke="#D4AF6A" stroke-opacity="0.45" stroke-width="1.1"/>
+        <polygon class="pocket-fill pocket-right" points="430,0 215,435 430,820" fill="#DFECE4" stroke="#D4AF6A" stroke-opacity="0.45" stroke-width="1.1"/>
+        <polygon class="pocket-fill pocket-bottom" points="0,820 215,405 430,820" fill="#F2F8F4" stroke="#BA8F49" stroke-opacity="0.6" stroke-width="1.3"/>
       </svg>
 
       <!-- 3D Top Triangular Flap -->
       <div class="envelope-flap-3d absolute top-0 inset-x-0 h-[55%] z-20 pointer-events-none">
         <div class="flap-front absolute inset-0">
-          <svg class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" viewBox="0 0 430 450" preserveAspectRatio="none">
+          <svg class="w-full h-full drop-shadow-[0_12px_20px_rgba(14,58,45,0.16)]" viewBox="0 0 430 450" preserveAspectRatio="none">
             <defs>
               <linearGradient id="topFlapGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#27735C"/>
-                <stop offset="100%" stop-color="#113F31"/>
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#DCEBE2"/>
               </linearGradient>
             </defs>
-            <polygon points="0,0 430,0 215,435" fill="url(#topFlapGrad)" stroke="#D4AF6A" stroke-opacity="0.7" stroke-width="1.5"/>
-            <polyline points="20,0 215,405 410,0" fill="none" stroke="#F1DCAD" stroke-opacity="0.4" stroke-width="1"/>
+            <polygon points="0,0 430,0 215,435" fill="url(#topFlapGrad)" stroke="#D4AF6A" stroke-opacity="0.72" stroke-width="1.5"/>
+            <polyline points="20,0 215,405 410,0" fill="none" stroke="#BA8F49" stroke-opacity="0.42" stroke-width="1"/>
           </svg>
         </div>
 
@@ -408,12 +440,12 @@
                 <polygon points="0,0 430,0 215,435"/>
               </clipPath>
               <radialGradient id="goldBloom" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.55"/>
-                <stop offset="100%" stop-color="#0E3A2D" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#071E17" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <g clip-path="url(#liningClip)">
-              <rect width="430" height="450" fill="#134536"/>
+              <rect width="430" height="450" fill="#0B2E24"/>
               <circle cx="215" cy="180" r="145" fill="url(#goldBloom)"/>
             </g>
             <polygon points="0,0 430,0 215,435" fill="none" stroke="#D4AF6A" stroke-width="1.3"/>
@@ -422,41 +454,45 @@
       </div>
 
       <!-- Animated Wedding Invitation Card Frame on Envelope Front (No Names) -->
-      <div class="env-front-copy absolute top-10 inset-x-7 z-30 flex flex-col items-center text-center pointer-events-none">
-        <div class="invite-card-frame w-full rounded-2xl bg-emeraldLux-950/85 border border-antique-400/75 px-5 py-4 relative">
-          <span class="absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-antique-300/80"></span>
-          <span class="absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-antique-300/80"></span>
-          <span class="absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-antique-300/80"></span>
-          <span class="absolute bottom-1.5 right-1.5 w-3 h-3 border-b border-r border-antique-300/80"></span>
+      <div class="env-front-copy absolute top-11 inset-x-8 z-30 flex flex-col items-center text-center pointer-events-none">
+        <div class="invite-card-frame w-full rounded-2xl bg-white/90 border border-antique-400/75 px-5 py-4 relative">
+          <span class="absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-antique-500/80"></span>
+          <span class="absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-antique-500/80"></span>
+          <span class="absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-antique-500/80"></span>
+          <span class="absolute bottom-1.5 right-1.5 w-3 h-3 border-b border-r border-antique-500/80"></span>
 
-          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-emeraldLux-800/90 border border-antique-400/50 mb-2">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-emeraldLux-900/95 border border-antique-400/50 mb-2">
             <span class="w-1.5 h-1.5 rounded-full bg-antique-300 animate-ping"></span>
             <span class="font-sans text-[9px] uppercase tracking-[0.26em] font-semibold shimmer-badge">
               Wedding Invitation
             </span>
           </div>
-          <p class="font-script text-3xl text-antique-300 leading-tight">
+          <p class="font-script text-3xl text-emeraldLux-900 leading-tight">
             Shubh Vivaah
           </p>
-          <p class="font-serif italic text-xs text-emeraldLux-100/90 mt-1">
+          <p class="font-serif italic text-xs text-emeraldLux-800/90 mt-1">
             A luxury celebration of sacred vows
           </p>
         </div>
       </div>
 
-      <!-- Gold-Rimmed Infinity Heart Wax Seal -->
-      <div class="wax-seal-btn absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
+      <!-- N + M Infinity Monogram Wax Seal -->
+      <div class="wax-seal-btn absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
         <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#FFF3CE] via-[#D4AF6A] to-[#8C662B] seal-pulse flex items-center justify-center relative">
-          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#1C634E] via-[#124234] to-[#09261E] border-2 border-[#F1DCAD] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
-            <svg class="w-12 h-12 text-antique-300 relative z-10" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <path d="M32 20 C24 8, 8 8, 8 20 C8 32, 24 32, 32 20 C40 8, 56 8, 56 20 C56 32, 40 32, 32 20 Z"/>
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#F2F7F4] to-[#DCEBE2] border-2 border-[#F1DCAD] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
+            <!-- Combined N + M + Infinity Love Sign -->
+            <svg class="w-16 h-11 text-emeraldLux-900 relative z-10" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 48 V16 L38 48 V16"/>
+              <path d="M38 16 C48 16, 54 48, 60 48 C66 48, 72 16, 82 16"/>
+              <path d="M82 48 V16 L93 34 L104 16 V48"/>
+              <path d="M24 53 C42 60, 78 60, 96 53" stroke="#BA8F49" stroke-width="1.6" stroke-dasharray="2 3"/>
             </svg>
-            <span class="text-[8px] font-sans uppercase tracking-[0.22em] text-antique-300 font-semibold relative z-10 -mt-1">Tap Open</span>
+            <span class="text-[7.5px] font-sans uppercase tracking-[0.22em] text-antique-600 font-semibold relative z-10 -mt-0.5">Tap Open</span>
           </div>
         </div>
 
-        <div class="mt-5 px-4 py-1.5 rounded-full bg-emeraldLux-950/90 backdrop-blur-sm border border-antique-400/55 shadow-sm">
-          <p id="seal-hint-text" class="font-sans text-[10px] uppercase tracking-[0.24em] text-antique-300 font-medium animate-pulse">
+        <div class="mt-5 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-antique-400/60 shadow-sm">
+          <p id="seal-hint-text" class="font-sans text-[10px] uppercase tracking-[0.24em] text-emeraldLux-900 font-semibold animate-pulse">
             Tap the seal to enter
           </p>
         </div>
@@ -464,8 +500,8 @@
 
       <!-- Animated Bottom Thought -->
       <div class="env-front-copy absolute bottom-7 inset-x-6 text-center z-20 pointer-events-none animate-thought">
-        <div class="inline-block rounded-2xl bg-emeraldLux-950/75 border border-antique-400/40 px-4 py-2.5 backdrop-blur-sm">
-          <p class="font-serif italic text-sm text-antique-300 leading-snug">
+        <div class="inline-block rounded-2xl bg-white/90 border border-antique-400/50 px-4 py-2.5 backdrop-blur-sm shadow-sm">
+          <p class="font-serif italic text-sm text-emeraldLux-900 leading-snug">
             “Two souls, one sacred bond — may every step ahead bloom in grace.”
           </p>
         </div>
@@ -478,9 +514,7 @@
   <!-- ===================================================================== -->
   <main class="max-w-[430px] mx-auto min-h-screen watercolor-paper shadow-[0_0_65px_rgba(0,0,0,0.42)] relative overflow-hidden">
 
-    <!-- =================================================================== -->
-    <!-- SECTION 2 — HERO WITH ANIMATED INFINITY LOVE CREST                  -->
-    <!-- =================================================================== -->
+    <!-- SECTION 2 — HERO WITH ANIMATED N+M INFINITY LOVE CREST -->
     <section class="relative min-h-[96svh] flex flex-col items-center justify-between px-6 py-10 text-center overflow-hidden">
       <svg class="absolute top-0 inset-x-0 w-full h-72 pointer-events-none" viewBox="0 0 430 280" fill="none" preserveAspectRatio="xMidYMin slice">
         <defs>
@@ -513,7 +547,6 @@
 
       <div class="h-10"></div>
 
-      <!-- Slow-Motion Animated Infinity Love Crest -->
       <div class="hero-emblem-stage relative z-10 flex flex-col items-center justify-center my-auto py-4">
         <p class="font-sans text-[10px] uppercase tracking-[0.34em] text-antique-600 font-semibold mb-4">
           The Wedding Celebration Of
@@ -523,14 +556,11 @@
           <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 340" fill="none">
             <ellipse cx="140" cy="170" rx="126" ry="156" stroke="#D4AF6A" stroke-width="1.3" stroke-opacity="0.85"/>
             <ellipse cx="140" cy="170" rx="116" ry="146" stroke="#E87DA8" stroke-width="0.9" stroke-dasharray="3 4"/>
-            <path d="M124 14 Q140 2 156 14" stroke="#BA8F49" stroke-width="1.2" fill="none"/>
-            <circle cx="140" cy="14" r="3" fill="#BA8F49"/>
-            <path d="M124 326 Q140 338 156 326" stroke="#BA8F49" stroke-width="1.2" fill="none"/>
-            <circle cx="140" cy="326" r="3" fill="#BA8F49"/>
           </svg>
 
           <div class="relative z-10 px-6 flex flex-col items-center">
-            <svg class="w-36 h-20 infinity-svg mb-2" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Animated N + M + Infinity Love Emblem -->
+            <svg class="w-44 h-24 infinity-svg mb-2" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="infGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#D45A8B"/>
@@ -538,9 +568,9 @@
                   <stop offset="100%" stop-color="#D45A8B"/>
                 </linearGradient>
               </defs>
-              <path class="infinity-path" d="M90 45 C68 12, 24 12, 24 45 C24 78, 68 78, 90 45 C112 12, 156 12, 156 45 C156 78, 112 78, 90 45 Z"
-                stroke="url(#infGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M90 36 C86 30, 78 33, 82 40 L90 49 L98 40 C102 33, 94 30, 90 36 Z" fill="#D45A8B"/>
+              <path class="infinity-path" d="M32 76 V30 L68 76 V30 C82 30, 94 76, 110 76 C126 76, 138 30, 152 30 V76 L170 46 L188 76 V30"
+                stroke="url(#infGrad)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 40 C106 34, 98 37, 102 44 L110 53 L118 44 C122 37, 114 34, 110 40 Z" fill="#D45A8B"/>
             </svg>
             <span class="font-sans text-[9.5px] uppercase tracking-[0.3em] text-antique-600 font-medium mb-3">
               Forever Begins
@@ -553,7 +583,6 @@
         </div>
       </div>
 
-      <!-- Swipe Down Indicator -->
       <div class="relative z-10 w-full pt-4 pb-2 flex flex-col items-center">
         <a href="#special-reveal" class="flex flex-col items-center gap-1.5 text-plum-700/80 hover:text-plum-900 transition">
           <span class="font-sans text-[10px] uppercase tracking-[0.3em] font-medium">Swipe Down</span>
@@ -564,20 +593,12 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 3 — "A SPECIAL REVEAL" PINK HEART SCRATCH CARD              -->
-    <!-- =================================================================== -->
+    <!-- SECTION 3 — HEART SCRATCH CARD -->
     <section id="special-reveal" class="relative px-6 py-12 text-center bg-gradient-to-b from-transparent via-rosepetal-100/80 to-transparent reveal">
       <div class="flex items-center justify-center gap-2 mb-1">
-        <svg class="w-4 h-4 text-antique-500" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
-        </svg>
         <h2 class="font-serif text-2xl sm:text-[26px] font-semibold tracking-[0.22em] text-plum-800 uppercase">
           A Special Reveal
         </h2>
-        <svg class="w-4 h-4 text-antique-500" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
-        </svg>
       </div>
       <p class="font-serif italic text-base text-plum-700/80 mb-7">
         Gently rub the heart to unveil our auspicious wedding date
@@ -588,8 +609,6 @@
           <svg class="absolute inset-0 w-full h-full" viewBox="0 0 290 270" fill="none">
             <path d="M145 245 C145 245, 22 172, 22 92 C22 46, 58 20, 96 20 C121 20, 138 35, 145 52 C152 35, 169 20, 194 20 C232 20, 268 46, 268 92 C268 172, 145 245, 145 245 Z"
               fill="#FFF8FB" stroke="#E87DA8" stroke-width="1.6" stroke-dasharray="4 4"/>
-            <path d="M145 234 C145 234, 33 166, 33 93 C33 53, 64 31, 97 31 C119 31, 136 45, 145 61 C154 45, 171 31, 193 31 C226 31, 257 53, 257 93 C257 166, 145 234, 145 234 Z"
-              fill="none" stroke="#BA8F49" stroke-width="0.9" stroke-opacity="0.7"/>
           </svg>
 
           <div class="relative z-10 text-center -mt-3 px-6">
@@ -615,9 +634,7 @@
       </button>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 4 — LIVE COUNTDOWN TIMER (25 JAN 2027, 7:00 PM IST)         -->
-    <!-- =================================================================== -->
+    <!-- SECTION 4 — COUNTDOWN -->
     <section class="relative px-6 py-8 text-center reveal">
       <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-semibold mb-1">
         Counting Down To Forever
@@ -646,25 +663,8 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 5 — GANESHA BLESSING & FORMAL WEDDING INVITATION            -->
-    <!-- =================================================================== -->
+    <!-- SECTION 5 — GANESHA BLESSING & FORMAL INVITATION -->
     <section class="relative px-7 pt-6 pb-14 text-center reveal">
-      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-white to-rosepetal-100 border border-antique-400/60 shadow-sm flex items-center justify-center mb-4 animate-thought">
-        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="32" cy="32" r="28" stroke="#D4AF6A" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <path d="M24 16 Q32 8 40 16" stroke="#BA8F49" stroke-width="2" fill="#ECD4A7" fill-opacity="0.35"/>
-          <path d="M27 12 L32 6 L37 12" stroke="#D45A8B" stroke-width="1.8"/>
-          <path d="M32 16 L32 21" stroke="#D45A8B" stroke-width="2.2"/>
-          <path d="M22 25 C11 21, 10 36, 21 37" stroke="#D45A8B" stroke-width="2" fill="#FCDCE8" fill-opacity="0.35"/>
-          <path d="M42 25 C53 21, 54 36, 43 37" stroke="#D45A8B" stroke-width="2" fill="#FCDCE8" fill-opacity="0.35"/>
-          <path d="M23 24 Q32 19 41 24" stroke="#BA8F49" stroke-width="1.8"/>
-          <path d="M32 24 C32 34, 25 39, 27 48 C29 54, 38 54, 40 48 C41 45, 38 43, 36 45" stroke="#D45A8B" stroke-width="2.4"/>
-          <circle cx="27" cy="28" r="1.2" fill="#632841"/>
-          <circle cx="37" cy="28" r="1.2" fill="#632841"/>
-        </svg>
-      </div>
-
       <p class="font-hindi text-sm font-semibold text-blush-500 tracking-wide">
         || श्री गणेशाय नमः ||
       </p>
@@ -706,9 +706,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 6 — PASTEL STRIPED CEREMONY CARDS ("GOLDEN MOMENTS")        -->
-    <!-- =================================================================== -->
+    <!-- SECTION 6 — CEREMONY CARDS -->
     <section class="relative pastel-stripes-bg px-5 py-14 border-y border-rosepetal-200/80">
       <div class="text-center mb-9 reveal">
         <span class="font-sans text-[10px] uppercase tracking-[0.32em] text-antique-600 font-semibold">
@@ -719,7 +717,6 @@
         </h2>
       </div>
 
-      <!-- CARD 1: DAY 1 -->
       <article class="relative ornate-card rounded-[28px] p-6 mb-8 text-center reveal">
         <h3 class="font-serif text-2xl font-bold tracking-[0.14em] text-plum-900 uppercase">
           Haldi &amp; Mehandi
@@ -730,12 +727,10 @@
 
         <div class="mt-4 py-3 px-4 rounded-2xl bg-rosepetal-50 border border-rosepetal-200 space-y-2 text-left">
           <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
-            <span>Haldi</span>
-            <span class="font-semibold">10:00 AM</span>
+            <span>Haldi</span><span class="font-semibold">10:00 AM</span>
           </div>
           <div class="flex items-center justify-between text-xs font-sans text-plum-800">
-            <span>Mehandi</span>
-            <span class="font-semibold">02:00 PM</span>
+            <span>Mehandi</span><span class="font-semibold">02:00 PM</span>
           </div>
         </div>
 
@@ -760,7 +755,6 @@
         </div>
       </article>
 
-      <!-- CARD 2: DAY 2 -->
       <article class="relative ornate-card rounded-[28px] p-6 text-center reveal">
         <h3 class="font-serif text-2xl font-bold tracking-[0.12em] text-plum-900 uppercase">
           The Wedding Ceremony
@@ -809,9 +803,7 @@
       </article>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 7 — CLOSING, R.S.V.P. & WHATSAPP SHARE                      -->
-    <!-- =================================================================== -->
+    <!-- SECTION 7 — CLOSING & WHATSAPP SHARE -->
     <section class="relative px-7 pt-12 pb-20 text-center overflow-hidden reveal">
       <p class="font-hindi text-xs leading-relaxed text-plum-800/90 max-w-[320px] mx-auto mb-5">
         || श्री गणेशाय नमः ||<br />
@@ -1048,6 +1040,7 @@
       if (envelopeHasOpened) return;
       envelopeHasOpened = true;
       document.getElementById('seal-hint-text').textContent = 'Opening invitation...';
+      document.getElementById('envelope-overlay').classList.add('is-dark-open');
       document.getElementById('envelope-stage').classList.add('envelope-opened');
       document.getElementById('envelope-overlay').classList.add('envelope-dismissed');
       playBackgroundMusic();
@@ -1055,7 +1048,7 @@
       setTimeout(() => {
         document.body.classList.add('invite-ready');
         initHeartScratchCard();
-      }, 2100);
+      }, 1700);
     }
 
     let heartRevealed = false;
