@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="color-scheme" content="light only" />
   <title>Neha &amp; Mayank — Wedding Invitation</title>
 
@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -22,7 +22,6 @@
             blush: { 200: '#FBD5E5', 400: '#E87DA8', 500: '#C94473', 600: '#9E2650' },
             plum: { 700: '#7B314A', 800: '#5D1E34', 900: '#421122' },
             antique: { 300: '#F7E5C4', 400: '#D8B272', 500: '#BA8C46', 600: '#8F6629' },
-            ivory: '#FFFFFF',
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -43,15 +42,98 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    .luxury-envelope-surface {
-      background:
-        radial-gradient(circle at 50% 18%, #FFFFFF 0%, #FFF2F7 52%, #F8DCE7 100%);
+    /* 7D Luxury Floral Envelope Stage using your Demo Image */
+    #envelope-overlay {
+      perspective: 1600px;
+      transition: opacity 1.1s ease 2.2s, visibility 1.1s ease 2.2s;
     }
+    #envelope-overlay.envelope-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .envelope-shell {
+      background-image: linear-gradient(180deg, rgba(255,245,249,0.22), rgba(248,214,228,0.28)), url('envelope-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      transform-style: preserve-3d;
+      animation: envBreath 6s ease-in-out infinite;
+    }
+    @keyframes envBreath {
+      0%, 100% { transform: scale(1) rotateX(0deg); }
+      50% { transform: scale(1.012) rotateX(1.2deg); }
+    }
+
+    /* 4-Side Glassy Rose-Gold Petals Opening */
+    .petal-flap {
+      position: absolute; inset: 0; pointer-events: none;
+      transform-style: preserve-3d;
+      transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease 0.6s;
+    }
+    .petal-top { transform-origin: top center; z-index: 22; }
+    .envelope-opened .petal-top { transform: rotateX(170deg) translateY(-14px); opacity: 0; }
+    .petal-bottom { transform-origin: bottom center; z-index: 21; }
+    .envelope-opened .petal-bottom { transform: rotateX(-170deg) translateY(14px); opacity: 0; }
+    .petal-left { transform-origin: left center; z-index: 20; }
+    .envelope-opened .petal-left { transform: rotateY(-170deg) translateX(-14px); opacity: 0; }
+    .petal-right { transform-origin: right center; z-index: 20; }
+    .envelope-opened .petal-right { transform: rotateY(170deg) translateX(14px); opacity: 0; }
+
+    /* Matching 3D Gold Embossed Text for Top & Bottom Envelope Labels */
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0) translateZ(18px); }
+      50% { transform: translateY(-4px) translateZ(26px); }
+    }
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .env-3d-label {
+      background: linear-gradient(110deg, #7A4E16 0%, #C89B4B 28%, #FFF6DA 50%, #C89B4B 72%, #7A4E16 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(93, 30, 52, 0.25));
+      animation: goldShimmer 4.2s linear infinite, float3D 4s ease-in-out infinite;
+    }
+
+    .envelope-opened .env-front-copy,
+    .envelope-opened .wax-seal-btn {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+
+    /* Rotating 3D Seal Halo */
+    @keyframes spinHalo { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .seal-halo {
+      animation: spinHalo 18s linear infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(158,38,80,0.28), 0 0 0 0 rgba(216,178,114,0.65); }
+      50% { box-shadow: 0 14px 36px rgba(158,38,80,0.38), 0 0 0 16px rgba(216,178,114,0); }
+    }
+    .seal-pulse { animation: sealPulse 2.3s infinite ease-in-out; }
+
+    /* Real 4K Ganesh Ji Blessing Interlude */
+    #ganesh-blessing-interlude {
+      opacity: 0; visibility: hidden; pointer-events: none;
+      background: radial-gradient(circle at center, #1E1419 0%, #0D070A 75%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #ganesh-blessing-interlude.active {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    @keyframes ganeshGlow {
+      0%, 100% { transform: scale(0.97); box-shadow: 0 0 32px rgba(216,178,114,0.35), 0 0 0 2px rgba(216,178,114,0.6); }
+      50% { transform: scale(1.03); box-shadow: 0 0 58px rgba(247,229,196,0.65), 0 0 0 3px rgba(247,229,196,0.9); }
+    }
+    .ganesh-photo-frame { animation: ganeshGlow 3s ease-in-out infinite; }
+
+    /* Circular Infinity Crest (Neha & Mayank) */
+    @keyframes slowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .ring-spin { animation: slowRotate 26s linear infinite; }
 
     .pastel-stripes-bg {
       background-image: repeating-linear-gradient(90deg, #FFF2F7 0px, #FFF2F7 26px, #FFFFFF 26px, #FFFFFF 52px);
     }
-
     .watercolor-paper {
       background-color: #FFFFFF;
       background-image:
@@ -59,75 +141,11 @@
         radial-gradient(ellipse at 88% 36%, rgba(247, 229, 196, 0.35) 0%, transparent 48%),
         radial-gradient(ellipse at 15% 75%, rgba(252, 220, 232, 0.52) 0%, transparent 52%);
     }
-
     .ornate-card {
       background: rgba(255, 255, 255, 0.97);
       box-shadow: 0 14px 34px -12px rgba(158, 38, 80, 0.16), inset 0 0 0 1px rgba(216, 178, 114, 0.5);
-      transition: transform 0.45s ease;
-    }
-    .ornate-card:hover { transform: translateY(-2px); }
-
-    /* 4-Side Floral Petal Envelope */
-    #envelope-overlay {
-      perspective: 1600px;
-      transition: opacity 1.1s ease 2.4s, visibility 1.1s ease 2.4s;
-    }
-    #envelope-overlay.envelope-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    .petal-flap {
-      position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none;
-      transition: transform 2s cubic-bezier(0.25, 0.08, 0.18, 1), opacity 1.5s ease 0.7s;
-    }
-    .petal-top { transform-origin: top center; z-index: 22; }
-    .envelope-opened .petal-top { transform: rotateX(172deg) translateY(-10px); opacity: 0.15; }
-    .petal-bottom { transform-origin: bottom center; z-index: 21; }
-    .envelope-opened .petal-bottom { transform: rotateX(-172deg) translateY(10px); opacity: 0.15; }
-    .petal-left { transform-origin: left center; z-index: 20; }
-    .envelope-opened .petal-left { transform: rotateY(-172deg) translateX(-10px); opacity: 0.15; }
-    .petal-right { transform-origin: right center; z-index: 20; }
-    .envelope-opened .petal-right { transform: rotateY(172deg) translateX(10px); opacity: 0.15; }
-
-    .wax-seal-btn, .env-front-copy, .corner-bouquet, .seal-wreath {
-      transition: transform 0.65s ease, opacity 0.5s ease;
-    }
-    .envelope-opened .env-front-copy,
-    .envelope-opened .corner-bouquet,
-    .envelope-opened .seal-wreath { opacity: 0; }
-    .envelope-opened .wax-seal-btn { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
-
-    /* Ganesh Ji Blessing Interlude (Appears right after Tap to Open) */
-    #ganesh-blessing-interlude {
-      opacity: 0; visibility: hidden; pointer-events: none;
-      background: radial-gradient(circle at center, #FFFDF8 0%, #FCEBF2 60%, #F3D1DF 100%);
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-    }
-    #ganesh-blessing-interlude.active {
-      opacity: 1; visibility: visible; pointer-events: auto;
-    }
-    @keyframes blessingPulse {
-      0%, 100% { transform: scale(0.96) translateY(0); filter: drop-shadow(0 10px 22px rgba(158,38,80,0.22)); }
-      50% { transform: scale(1.04) translateY(-6px); filter: drop-shadow(0 18px 34px rgba(186,140,70,0.45)); }
-    }
-    .blessing-3d { animation: blessingPulse 2.4s ease-in-out infinite; }
-
-    @keyframes goldShimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-    .shimmer-gold {
-      background: linear-gradient(90deg, #8F6629 0%, #D8B272 30%, #FFF7DF 50%, #D8B272 70%, #8F6629 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: goldShimmer 4s linear infinite;
     }
 
-    @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 10px 26px rgba(158,38,80,0.24), 0 0 0 0 rgba(216,178,114,0.6); }
-      50% { box-shadow: 0 12px 32px rgba(158,38,80,0.34), 0 0 0 15px rgba(216,178,114,0); }
-    }
-    .seal-pulse { animation: sealPulse 2.4s infinite ease-in-out; }
-
-    /* 3D Scratch Hint Animation */
     @keyframes fingerScratch {
       0%, 100% { transform: translate(0, 0) rotate(-12deg) scale(1); }
       35% { transform: translate(18px, -10px) rotate(4deg) scale(1.08); }
@@ -141,10 +159,7 @@
     .music-playing .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
     .music-playing .eq-bar-3 { animation: eqBar 0.85s ease-in-out 0.3s infinite; }
 
-    .reveal {
-      opacity: 0; transform: translateY(18px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     #heart-scratch-canvas { touch-action: none; cursor: grab; }
@@ -164,7 +179,7 @@
       <span class="eq-bar eq-bar-2"></span>
       <span class="eq-bar eq-bar-3"></span>
     </div>
-    <button onclick="toggleAudio()" aria-label="Play or pause wedding song" class="flex items-center gap-1.5 pr-1.5 text-[11px] font-sans font-semibold text-plum-800 hover:text-blush-600 transition">
+    <button onclick="toggleAudio()" aria-label="Play or pause wedding song" class="flex items-center gap-1.5 pr-1.5 text-[11px] font-sans font-semibold text-plum-800">
       <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       <svg id="icon-pause" class="w-4 h-4 hidden fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       <span id="song-status-label" class="max-w-[92px] truncate">Wedding Song</span>
@@ -178,190 +193,114 @@
   <div id="toast-banner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-plum-900/95 text-white text-xs opacity-0 pointer-events-none transition-opacity duration-300">Notification</div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1 — LUXURY FLORAL ENVELOPE (DEMO INSPIRED)                    -->
+  <!-- SECTION 1 — 7D LUXURY FLORAL ENVELOPE (USES envelope-bg.jpg)          -->
   <!-- ===================================================================== -->
-  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#F8DCE7] px-2.5">
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#F6D6E3] px-2">
     <div id="envelope-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap to open wedding invitation"
-      class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[30px] overflow-hidden shadow-[0_26px_75px_rgba(158,38,80,0.28)] luxury-envelope-surface cursor-pointer select-none border-2 border-antique-400/75">
+      class="envelope-shell relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[30px] overflow-hidden shadow-[0_30px_80px_rgba(93,30,52,0.34)] cursor-pointer select-none border-2 border-antique-400/80">
 
-      <!-- 4 Corner Layered Rose & Peony Bouquets -->
-      <svg class="corner-bouquet absolute -top-2 -left-2 w-36 h-36 z-30 pointer-events-none" viewBox="0 0 180 180" fill="none">
-        <path d="M10 155 Q58 95 152 22" stroke="#7A9A76" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="42" cy="96" rx="28" ry="12" transform="rotate(-38 42 96)" fill="#9EB796"/>
-        <ellipse cx="104" cy="40" rx="28" ry="12" transform="rotate(-18 104 40)" fill="#9EB796"/>
-        <circle cx="52" cy="52" r="26" fill="#FFF7FA" stroke="#E87DA8" stroke-width="2"/>
-        <circle cx="52" cy="52" r="13" fill="#F4B6CE"/>
-        <circle cx="96" cy="28" r="20" fill="#D97A9D" stroke="#9E2650" stroke-width="1.5"/>
-        <circle cx="28" cy="106" r="20" fill="#FFFDF7" stroke="#D8B272" stroke-width="1.5"/>
-        <circle cx="136" cy="22" r="13" fill="#F9DCE8"/>
-      </svg>
-      <svg class="corner-bouquet absolute -top-2 -right-2 w-36 h-36 z-30 pointer-events-none" style="transform:scaleX(-1)" viewBox="0 0 180 180" fill="none">
-        <path d="M10 155 Q58 95 152 22" stroke="#7A9A76" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="42" cy="96" rx="28" ry="12" transform="rotate(-38 42 96)" fill="#9EB796"/>
-        <ellipse cx="104" cy="40" rx="28" ry="12" transform="rotate(-18 104 40)" fill="#9EB796"/>
-        <circle cx="52" cy="52" r="26" fill="#FFF7FA" stroke="#E87DA8" stroke-width="2"/>
-        <circle cx="52" cy="52" r="13" fill="#F4B6CE"/>
-        <circle cx="96" cy="28" r="20" fill="#D97A9D" stroke="#9E2650" stroke-width="1.5"/>
-        <circle cx="28" cy="106" r="20" fill="#FFFDF7" stroke="#D8B272" stroke-width="1.5"/>
-        <circle cx="136" cy="22" r="13" fill="#F9DCE8"/>
-      </svg>
-      <svg class="corner-bouquet absolute -bottom-2 -left-2 w-36 h-36 z-30 pointer-events-none" style="transform:scaleY(-1)" viewBox="0 0 180 180" fill="none">
-        <path d="M10 155 Q58 95 152 22" stroke="#7A9A76" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="42" cy="96" rx="28" ry="12" transform="rotate(-38 42 96)" fill="#9EB796"/>
-        <ellipse cx="104" cy="40" rx="28" ry="12" transform="rotate(-18 104 40)" fill="#9EB796"/>
-        <circle cx="52" cy="52" r="26" fill="#FFF7FA" stroke="#E87DA8" stroke-width="2"/>
-        <circle cx="52" cy="52" r="13" fill="#F4B6CE"/>
-        <circle cx="96" cy="28" r="20" fill="#D97A9D" stroke="#9E2650" stroke-width="1.5"/>
-        <circle cx="28" cy="106" r="20" fill="#FFFDF7" stroke="#D8B272" stroke-width="1.5"/>
-      </svg>
-      <svg class="corner-bouquet absolute -bottom-2 -right-2 w-36 h-36 z-30 pointer-events-none" style="transform:scale(-1,-1)" viewBox="0 0 180 180" fill="none">
-        <path d="M10 155 Q58 95 152 22" stroke="#7A9A76" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="42" cy="96" rx="28" ry="12" transform="rotate(-38 42 96)" fill="#9EB796"/>
-        <ellipse cx="104" cy="40" rx="28" ry="12" transform="rotate(-18 104 40)" fill="#9EB796"/>
-        <circle cx="52" cy="52" r="26" fill="#FFF7FA" stroke="#E87DA8" stroke-width="2"/>
-        <circle cx="52" cy="52" r="13" fill="#F4B6CE"/>
-        <circle cx="96" cy="28" r="20" fill="#D97A9D" stroke="#9E2650" stroke-width="1.5"/>
-        <circle cx="28" cy="106" r="20" fill="#FFFDF7" stroke="#D8B272" stroke-width="1.5"/>
-      </svg>
-
-      <!-- 4-Side Flower Petals -->
+      <!-- Glassy 4-Side Translucent Flaps for Dramatic 3D Opening -->
       <div class="petal-flap petal-left">
         <svg class="w-full h-full" viewBox="0 0 430 820" preserveAspectRatio="none">
-          <polygon points="0,0 218,410 0,820" fill="#FCE5EE" stroke="#D8B272" stroke-opacity="0.55" stroke-width="1.4"/>
+          <polygon points="0,0 218,410 0,820" fill="rgba(255,232,241,0.32)" stroke="#D8B272" stroke-opacity="0.7" stroke-width="1.5"/>
         </svg>
       </div>
       <div class="petal-flap petal-right">
         <svg class="w-full h-full" viewBox="0 0 430 820" preserveAspectRatio="none">
-          <polygon points="430,0 212,410 430,820" fill="#F9DCE8" stroke="#D8B272" stroke-opacity="0.55" stroke-width="1.4"/>
+          <polygon points="430,0 212,410 430,820" fill="rgba(255,224,236,0.32)" stroke="#D8B272" stroke-opacity="0.7" stroke-width="1.5"/>
         </svg>
       </div>
       <div class="petal-flap petal-bottom">
         <svg class="w-full h-full" viewBox="0 0 430 820" preserveAspectRatio="none">
-          <polygon points="0,820 215,392 430,820" fill="#FFF3F8" stroke="#BA8C46" stroke-opacity="0.6" stroke-width="1.4"/>
+          <polygon points="0,820 215,392 430,820" fill="rgba(255,242,247,0.38)" stroke="#BA8C46" stroke-opacity="0.8" stroke-width="1.6"/>
         </svg>
       </div>
       <div class="petal-flap petal-top">
         <svg class="w-full h-full" viewBox="0 0 430 820" preserveAspectRatio="none">
-          <polygon points="0,0 430,0 215,428" fill="#FFFFFF" stroke="#D8B272" stroke-opacity="0.7" stroke-width="1.5"/>
+          <polygon points="0,0 430,0 215,428" fill="rgba(255,250,252,0.42)" stroke="#D8B272" stroke-opacity="0.85" stroke-width="1.6"/>
         </svg>
       </div>
 
-      <!-- Top Header -->
-      <div class="env-front-copy absolute top-20 inset-x-10 z-30 text-center pointer-events-none">
-        <p class="font-serif text-2xl tracking-[0.22em] font-semibold shimmer-gold uppercase leading-tight">
-          Wedding<br/>Invitation
-        </p>
+      <!-- Top Aligned 3D Label -->
+      <div class="env-front-copy absolute top-[12%] inset-x-6 z-30 text-center pointer-events-none">
+        <div class="inline-block px-6 py-2.5 rounded-full bg-white/75 backdrop-blur-md border border-antique-400/75 shadow-lg">
+          <p class="env-3d-label font-serif text-xl sm:text-2xl tracking-[0.22em] font-bold uppercase leading-tight">
+            Wedding Invitation
+          </p>
+        </div>
       </div>
 
-      <!-- Floral Wreath + N & M Seal -->
-      <div class="seal-wreath absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-52 h-52 z-25 pointer-events-none opacity-85">
-        <svg class="w-full h-full" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="64" stroke="#D8B272" stroke-width="1.4" stroke-dasharray="4 4"/>
-          <circle cx="44" cy="76" r="14" fill="#F8C8DC"/><circle cx="156" cy="76" r="14" fill="#F8C8DC"/>
-          <circle cx="52" cy="134" r="12" fill="#FFFDF7" stroke="#D8B272"/><circle cx="148" cy="134" r="12" fill="#FFFDF7" stroke="#D8B272"/>
-          <circle cx="100" cy="36" r="11" fill="#E87DA8"/>
-        </svg>
-      </div>
-
-      <div class="wax-seal-btn absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
-        <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#FFF7DF] via-[#D8B272] to-[#9E2650] seal-pulse flex items-center justify-center">
-          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FFF0F6] to-[#F5C2D6] border-2 border-white flex flex-col items-center justify-center">
-            <span class="font-serif text-xl font-bold text-plum-900 tracking-wider">N &amp; M</span>
-            <span class="text-[8px] font-sans uppercase tracking-[0.22em] text-blush-600 font-bold">Tap to Open</span>
+      <!-- Center Rotating Halo + 3D N & M Seal -->
+      <div class="seal-halo absolute left-1/2 top-1/2 w-40 h-40 z-25 pointer-events-none rounded-full border border-dashed border-antique-400/80"></div>
+      <div class="wax-seal-btn absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
+        <div class="w-28 h-28 rounded-full p-1.5 bg-gradient-to-br from-[#FFF7DF] via-[#D8B272] to-[#9E2650] seal-pulse flex items-center justify-center">
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FFF0F6] to-[#F5C2D6] border-2 border-white flex flex-col items-center justify-center shadow-inner">
+            <span class="font-serif text-2xl font-bold text-plum-900 tracking-wider">N &amp; M</span>
+            <span class="text-[8.5px] font-sans uppercase tracking-[0.24em] text-blush-600 font-bold mt-0.5">Tap to Open</span>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Hindi Label -->
-      <div class="env-front-copy absolute bottom-20 inset-x-12 z-30 text-center pointer-events-none">
-        <p class="font-hindi text-3xl font-bold text-plum-900 drop-shadow-sm">शुभ विवाह</p>
+      <!-- Bottom Aligned 3D Label (Matches Top Perfectly) -->
+      <div class="env-front-copy absolute bottom-[12%] inset-x-6 z-30 text-center pointer-events-none">
+        <div class="inline-block px-7 py-2.5 rounded-full bg-white/75 backdrop-blur-md border border-antique-400/75 shadow-lg">
+          <p class="env-3d-label font-hindi text-2xl sm:text-3xl font-bold tracking-[0.12em] leading-tight">
+            शुभ विवाह
+          </p>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3D GANESHA BLESSING INTERLUDE (AFTER TAP TO OPEN, NO EXTRA BOX)      -->
+  <!-- LUXURIOUS 4K GANESH JI BLESSING INTERLUDE (USES ganesh.jpg)           -->
   <!-- ===================================================================== -->
   <div id="ganesh-blessing-interlude" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center">
-    <div class="max-w-[360px] w-full rounded-[32px] bg-white/92 border-2 border-antique-400/75 p-7 shadow-2xl">
-      <p class="font-hindi text-sm font-semibold text-blush-600 tracking-wide mb-3">|| श्री गणेशाय नमः ||</p>
-
-      <!-- Compact 3D Golden Ganesha Blessing Couple -->
-      <svg class="w-40 h-44 mx-auto blessing-3d" viewBox="0 0 180 200" fill="none">
-        <defs>
-          <radialGradient id="gAura" cx="50%" cy="42%" r="55%">
-            <stop offset="0%" stop-color="#FFF4D4"/>
-            <stop offset="65%" stop-color="#FDE0EA" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF6DD"/>
-            <stop offset="50%" stop-color="#D8B272"/>
-            <stop offset="100%" stop-color="#8F6629"/>
-          </linearGradient>
-        </defs>
-        <circle cx="90" cy="84" r="66" fill="url(#gAura)"/>
-        <path d="M68 42 L90 14 L112 42 L102 53 L78 53 Z" fill="url(#gGold)" stroke="#5D1E34" stroke-width="1.3"/>
-        <path d="M56 64 C26 50, 22 100, 56 110" fill="#FCE5EE" stroke="#9E2650" stroke-width="2.2"/>
-        <path d="M124 64 C154 50, 158 100, 124 110" fill="#FCE5EE" stroke="#9E2650" stroke-width="2.2"/>
-        <path d="M56 60 C56 38, 124 38, 124 60 C124 96, 108 115, 90 115 C72 115, 56 96, 56 60 Z" fill="#FFF9FB" stroke="#9E2650" stroke-width="2.2"/>
-        <path d="M90 50 V74" stroke="#C94473" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="74" cy="72" r="3" fill="#421122"/><circle cx="106" cy="72" r="3" fill="#421122"/>
-        <path d="M90 80 C90 110, 72 128, 95 142 C108 150, 120 140, 114 128" stroke="#9E2650" stroke-width="7" stroke-linecap="round"/>
-        <path d="M90 80 C90 110, 72 128, 95 142 C108 150, 120 140, 114 128" stroke="#FFF9FB" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- Blessing Rays onto N & M -->
-        <path d="M72 162 L90 148 L108 162" stroke="url(#gGold)" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-
-      <p class="font-serif italic text-lg text-plum-900 mt-2">
-        May Lord Ganesha shower eternal grace upon the sacred union of <span class="font-semibold text-blush-600">N &amp; M</span>.
-      </p>
-      <p class="font-sans text-[10px] uppercase tracking-[0.26em] text-antique-600 font-semibold mt-3">
-        Entering Invitation...
+    <div class="max-w-[360px] w-full flex flex-col items-center">
+      <div class="ganesh-photo-frame w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-antique-400/90 bg-black">
+        <img src="ganesh.jpg" alt="Shri Ganesh Ji Blessings" class="w-full h-full object-cover object-top" />
+      </div>
+      <p class="font-hindi text-2xl sm:text-3xl font-bold text-antique-300 mt-6 tracking-wide drop-shadow">
+        ॥ श्री गणेशाय नमः ॥
       </p>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MAIN MOBILE-FIRST INVITATION (NO SCROLL GAPS)                         -->
+  <!-- MAIN INVITATION (NO GANESHA INSIDE, CIRCULAR INFINITY CREST)          -->
   <!-- ===================================================================== -->
   <main class="max-w-[430px] mx-auto min-h-screen watercolor-paper shadow-[0_0_65px_rgba(158,38,80,0.18)] relative overflow-hidden">
 
-    <!-- SECTION 2 — HERO (ORDER: THE WEDDING CELEBRATION OF NEHA & MAYANK -> A NEW BEGINNING) -->
-    <section class="relative px-6 pt-8 pb-6 text-center overflow-hidden">
+    <!-- HERO: LUXURY CIRCULAR NEHA & MAYANK INFINITY BOND -->
+    <section class="relative px-6 pt-9 pb-7 text-center overflow-hidden">
       <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-semibold">
         The Wedding Celebration Of
       </p>
-      <h1 class="font-script text-5xl text-plum-800 leading-tight mt-1">
-        Neha &amp; Mayank
-      </h1>
+
+      <!-- Circular Luxury Infinity Bond Frame -->
+      <div class="relative mx-auto my-5 w-64 h-64 flex items-center justify-center">
+        <div class="ring-spin absolute inset-0 rounded-full border border-dashed border-antique-400/85"></div>
+        <div class="absolute inset-2.5 rounded-full border-2 border-antique-400/65 bg-gradient-to-b from-white via-rosepetal-50 to-rosepetal-100/85 shadow-[0_14px_34px_rgba(158,38,80,0.16)] flex flex-col items-center justify-center px-4">
+          <svg class="w-16 h-9 mb-1" viewBox="0 0 120 56" fill="none">
+            <path d="M22 28 C22 14, 42 14, 60 28 C78 42, 98 42, 98 28 C98 14, 78 14, 60 28 C42 42, 22 42, 22 28 Z" stroke="#BA8C46" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M60 20 L65 28 L60 36 L55 28 Z" fill="#C94473"/>
+          </svg>
+          <h1 class="font-script text-[44px] text-plum-900 leading-none">Neha</h1>
+          <span class="font-serif italic text-lg text-antique-600 leading-tight">&amp;</span>
+          <h1 class="font-script text-[44px] text-plum-900 leading-none">Mayank</h1>
+          <span class="font-sans text-[8.5px] uppercase tracking-[0.26em] text-blush-600 font-semibold mt-2">Infinite Bond</span>
+        </div>
+      </div>
+
+      <p class="font-serif italic text-lg text-antique-600 font-semibold">
+        A New Beginning
+      </p>
       <p class="font-serif italic text-base text-plum-700/85 mt-1">
         A private invitation to witness their sacred union.
       </p>
-
-      <!-- Compact Enhanced 3D Ganesha Blessing Emblem -->
-      <div class="relative mx-auto mt-4 w-44 h-44 rounded-full bg-gradient-to-b from-white to-rosepetal-100 border-2 border-antique-400/75 shadow-md flex flex-col items-center justify-center">
-        <svg class="w-28 h-28 blessing-3d" viewBox="0 0 180 200" fill="none">
-          <circle cx="90" cy="86" r="62" fill="#FFF4D4" fill-opacity="0.7"/>
-          <path d="M68 42 L90 14 L112 42 L102 53 L78 53 Z" fill="#D8B272" stroke="#5D1E34" stroke-width="1.5"/>
-          <path d="M56 64 C26 50, 22 100, 56 110" fill="#FCE5EE" stroke="#9E2650" stroke-width="2.4"/>
-          <path d="M124 64 C154 50, 158 100, 124 110" fill="#FCE5EE" stroke="#9E2650" stroke-width="2.4"/>
-          <path d="M56 60 C56 38, 124 38, 124 60 C124 96, 108 115, 90 115 C72 115, 56 96, 56 60 Z" fill="#FFF9FB" stroke="#9E2650" stroke-width="2.4"/>
-          <path d="M90 50 V74" stroke="#C94473" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="74" cy="72" r="3.2" fill="#421122"/><circle cx="106" cy="72" r="3.2" fill="#421122"/>
-          <path d="M90 80 C90 110, 72 128, 95 142 C108 150, 120 140, 114 128" stroke="#9E2650" stroke-width="7" stroke-linecap="round"/>
-          <path d="M90 80 C90 110, 72 128, 95 142 C108 150, 120 140, 114 128" stroke="#FFF9FB" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M90 176 C90 176, 65 159, 65 143 C65 133, 75 129, 90 139 C105 129, 115 133, 115 143 C115 159, 90 176, 90 176 Z" fill="#C94473"/>
-        </svg>
-        <span class="font-sans text-[8.5px] uppercase tracking-[0.24em] text-blush-600 font-bold -mt-1">Divine Blessings</span>
-      </div>
-
-      <p class="font-serif italic text-lg text-antique-600 font-semibold mt-4">
-        A New Beginning
-      </p>
     </section>
 
-    <!-- SECTION 3 — A SPECIAL REVEAL (3D SCRATCH HINT) -->
+    <!-- A SPECIAL REVEAL (HEART SCRATCH CARD) -->
     <section id="special-reveal" class="relative px-6 py-7 text-center bg-gradient-to-b from-transparent via-rosepetal-100/80 to-transparent reveal">
       <h2 class="font-serif text-2xl font-semibold tracking-[0.22em] text-plum-800 uppercase">A Special Reveal</h2>
       <p class="font-serif italic text-base text-plum-700/85 mt-0.5 mb-4">
@@ -384,7 +323,6 @@
 
         <canvas id="heart-scratch-canvas" class="relative z-20 w-full h-full"></canvas>
 
-        <!-- 3D Animated Scratch Hint -->
         <div id="scratch-3d-hint" class="scratch-hand-3d absolute right-4 bottom-8 z-30 pointer-events-none flex items-center gap-1 bg-white/95 border border-antique-400/70 px-2.5 py-1 rounded-full shadow-md">
           <span class="text-base">👆</span>
           <span class="text-[9px] font-bold uppercase tracking-wider text-blush-600">Scratch</span>
@@ -392,12 +330,12 @@
       </div>
 
       <button id="heart-reveal-fallback" onclick="dissolveHeartFoil()"
-        class="mt-2 font-sans text-[10px] uppercase tracking-[0.2em] text-plum-700/75 underline underline-offset-4 hover:text-blush-600 transition">
+        class="mt-2 font-sans text-[10px] uppercase tracking-[0.2em] text-plum-700/75 underline underline-offset-4">
         Tap to Reveal
       </button>
     </section>
 
-    <!-- SECTION 4 — COUNTDOWN -->
+    <!-- COUNTDOWN -->
     <section class="relative px-6 py-6 text-center reveal">
       <p class="font-sans text-[10px] uppercase tracking-[0.24em] text-antique-600 font-semibold">Keep It Warm</p>
       <p class="font-serif italic text-lg text-plum-800 mb-4">Counting Down To Our Wedding</p>
@@ -407,22 +345,22 @@
           <div id="cd-days" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
           <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1">Days</div>
         </div>
-        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
+        <div class="py-3 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
           <div id="cd-hours" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
           <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1">Hours</div>
         </div>
-        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
+        <div class="py-3 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
           <div id="cd-mins" class="font-serif text-3xl font-bold text-plum-900 leading-none">--</div>
           <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1">Mins</div>
         </div>
-        <div class="py-3.5 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
+        <div class="py-3 px-2 rounded-2xl bg-white border border-antique-400/50 shadow-sm">
           <div id="cd-secs" class="font-serif text-3xl font-bold text-blush-500 leading-none">--</div>
           <div class="font-sans text-[9px] uppercase tracking-[0.18em] text-antique-600 mt-1">Secs</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5 — GANESHA BLESSING & FORMAL INVITATION -->
+    <!-- FORMAL INVITATION -->
     <section class="relative px-7 pt-5 pb-10 text-center reveal">
       <p class="font-hindi text-sm font-semibold text-blush-500 tracking-wide">|| श्री गणेशाय नमः ||</p>
       <p class="font-hindi text-xs leading-relaxed text-plum-800/90 mt-1.5 max-w-[330px] mx-auto">
@@ -455,7 +393,7 @@
       </div>
     </section>
 
-    <!-- SECTION 6 — CEREMONY CARDS -->
+    <!-- CEREMONY CARDS -->
     <section class="relative pastel-stripes-bg px-5 py-10 border-y border-rosepetal-200/80">
       <div class="text-center mb-6 reveal">
         <span class="font-sans text-[10px] uppercase tracking-[0.32em] text-antique-600 font-semibold">Wedding Programme</span>
@@ -466,12 +404,8 @@
         <h3 class="font-serif text-2xl font-bold tracking-[0.14em] text-plum-900 uppercase">Haldi &amp; Mehandi</h3>
         <p class="font-serif italic text-lg text-antique-600 font-semibold mt-1">Sunday, 24th January 2027</p>
         <div class="mt-4 py-3 px-4 rounded-2xl bg-rosepetal-50 border border-rosepetal-200 space-y-2 text-left">
-          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5">
-            <span>Haldi</span><span class="font-semibold">10:00 AM</span>
-          </div>
-          <div class="flex items-center justify-between text-xs font-sans text-plum-800">
-            <span>Mehandi</span><span class="font-semibold">02:00 PM</span>
-          </div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800 border-b border-rosepetal-200 pb-1.5"><span>Haldi</span><span class="font-semibold">10:00 AM</span></div>
+          <div class="flex items-center justify-between text-xs font-sans text-plum-800"><span>Mehandi</span><span class="font-semibold">02:00 PM</span></div>
         </div>
         <div class="mt-4">
           <p class="font-sans text-[9.5px] uppercase tracking-[0.24em] text-antique-600 font-semibold">Venue</p>
@@ -510,7 +444,7 @@
       </article>
     </section>
 
-    <!-- SECTION 7 — CLOSING & WHATSAPP SHARE -->
+    <!-- CLOSING & WHATSAPP SHARE -->
     <section class="relative px-7 pt-9 pb-16 text-center reveal">
       <p class="font-hindi text-xs leading-relaxed text-plum-800/90 max-w-[320px] mx-auto mb-4">
         || श्री गणेशाय नमः ||<br />वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः।<br />निर्विघ्नं कुरुमेदेव, सर्वकार्येषु सर्वदा ॥
@@ -673,15 +607,14 @@
       triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2);
       playBackgroundMusic();
 
-      // Show 3D Ganesha Blessing interlude right after envelope opens (no extra Neha & Mayank box)
       setTimeout(() => {
         document.getElementById('ganesh-blessing-interlude').classList.add('active');
-      }, 950);
+      }, 900);
 
       setTimeout(() => {
         document.getElementById('ganesh-blessing-interlude').classList.remove('active');
         initHeartScratchCard();
-      }, 2950);
+      }, 3200);
     }
 
     let heartRevealed = false, initialPixels = 0;
