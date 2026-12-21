@@ -15,7 +15,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -60,7 +60,6 @@
   </script>
 
   <style>
-    /* Soft Pinkish, Blush, Red-Rose & Pearl White Theme (External & Internal) */
     body {
       background: radial-gradient(circle at top center, #FFF5F8 0%, #FBE0EA 55%, #F4CBD9 100%);
       color: #642038;
@@ -72,7 +71,6 @@
       background: radial-gradient(circle at 50% 15%, #FFFFFF 0%, #FFEFF5 45%, #F8D6E3 100%);
     }
 
-    /* Embossed Blush Damask Envelope */
     .embossed-damask {
       background-color: #FDEBF1;
       background-image:
@@ -83,7 +81,6 @@
       background-size: 48px 48px;
     }
 
-    /* Soft Pink & White Vertical Stripes */
     .pastel-stripes-bg {
       background-image: repeating-linear-gradient(
         90deg,
@@ -94,7 +91,6 @@
       );
     }
 
-    /* Watercolor Paper */
     .watercolor-paper {
       background-color: #FFFFFF;
       background-image:
@@ -114,9 +110,7 @@
     }
     .ornate-card:hover { transform: translateY(-3px); }
 
-    /* ============================================================== */
-    /* 4-SIDE FLOWER (LOTUS) SLOW-MOTION ENVELOPE OPENING             */
-    /* ============================================================== */
+    /* 4-Side Flower (Lotus) Slow-Motion Envelope Opening */
     #envelope-overlay {
       perspective: 1600px;
       transition: opacity 1.3s ease 2.65s, visibility 1.3s ease 2.65s;
@@ -134,23 +128,15 @@
       pointer-events: none;
       transition: transform 2.1s cubic-bezier(0.25, 0.08, 0.18, 1), opacity 1.6s ease 0.8s;
     }
-    /* Top Petal opens upward */
     .petal-top { transform-origin: top center; z-index: 22; }
     .envelope-opened .petal-top { transform: rotateX(172deg) translateY(-10px); opacity: 0.2; }
-
-    /* Bottom Petal opens downward */
     .petal-bottom { transform-origin: bottom center; z-index: 21; }
     .envelope-opened .petal-bottom { transform: rotateX(-172deg) translateY(10px); opacity: 0.2; }
-
-    /* Left Petal opens leftward */
     .petal-left { transform-origin: left center; z-index: 20; }
     .envelope-opened .petal-left { transform: rotateY(-172deg) translateX(-10px); opacity: 0.2; }
-
-    /* Right Petal opens rightward */
     .petal-right { transform-origin: right center; z-index: 20; }
     .envelope-opened .petal-right { transform: rotateY(172deg) translateX(10px); opacity: 0.2; }
 
-    /* Inner Card glides gently forward as all 4 petals bloom open */
     .env-inner-preview {
       opacity: 0.4;
       transform: scale(0.92);
@@ -173,7 +159,6 @@
       transform: translate(-50%, -50%) scale(0.65) rotate(16deg);
     }
 
-    /* Animated Luxury Card Frame */
     @keyframes framePulse {
       0%, 100% {
         box-shadow: 0 0 0 0 rgba(201, 68, 115, 0.25), 0 12px 26px rgba(166, 44, 87, 0.14);
@@ -184,9 +169,7 @@
         transform: translateY(-3px);
       }
     }
-    .invite-card-frame {
-      animation: framePulse 3.8s ease-in-out infinite;
-    }
+    .invite-card-frame { animation: framePulse 3.8s ease-in-out infinite; }
 
     @keyframes goldShimmer {
       0% { background-position: -200% center; }
@@ -210,23 +193,23 @@
     }
     .seal-pulse { animation: sealPulse 2.3s infinite ease-in-out; }
 
-    /* 4 Corner Infinity Love Accents */
-    .corner-infinity {
+    /* 4 Corner Pinkish-Whitish Rose Bouquets */
+    .corner-bouquet {
       position: absolute;
-      width: 54px;
-      height: 54px;
+      width: 96px;
+      height: 96px;
       z-index: 32;
       pointer-events: none;
-      opacity: 0.9;
-      transition: opacity 0.6s ease;
+      opacity: 0.96;
+      transition: opacity 0.6s ease, transform 0.8s ease;
     }
-    .corner-tl { top: 10px; left: 10px; }
-    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
-    .envelope-opened .corner-infinity { opacity: 0.2; }
+    .bouquet-tl { top: -4px; left: -4px; }
+    .bouquet-tr { top: -4px; right: -4px; transform: scaleX(-1); }
+    .bouquet-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
+    .bouquet-br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
+    .envelope-opened .corner-bouquet { opacity: 0.22; }
 
-    /* Slow-Mo Hero Reveal After Envelope Blooms */
+    /* Slow-Mo Hero Reveal */
     .hero-emblem-stage {
       opacity: 0;
       transform: scale(0.84) translateY(22px);
@@ -237,21 +220,12 @@
       transform: scale(1) translateY(0);
     }
 
-    @keyframes infinityDraw {
-      0% { stroke-dashoffset: 440; }
-      100% { stroke-dashoffset: 0; }
+    @keyframes ganeshBlessFloat {
+      0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 8px 16px rgba(201, 68, 115, 0.22)); }
+      50% { transform: translateY(-6px) scale(1.04); filter: drop-shadow(0 14px 24px rgba(216, 178, 114, 0.45)); }
     }
-    @keyframes infinityGlow {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(201, 68, 115, 0.28)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 12px rgba(216, 178, 114, 0.55)); transform: scale(1.03); }
-    }
-    .infinity-svg { animation: infinityGlow 4.2s ease-in-out infinite; }
-    .infinity-path {
-      stroke-dasharray: 440;
-      stroke-dashoffset: 440;
-    }
-    body.invite-ready .infinity-path {
-      animation: infinityDraw 2.8s cubic-bezier(0.35, 0, 0.25, 1) 0.5s forwards;
+    .ganesh-3d-blessing {
+      animation: ganeshBlessFloat 3.8s ease-in-out infinite;
     }
 
     @keyframes flutter {
@@ -339,44 +313,71 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1 — 4-SIDE FLOWER ENVELOPE (PINK, WHITE, BLUSH & ROSE-RED)    -->
+  <!-- SECTION 1 — 4-SIDE FLOWER ENVELOPE WITH ROSE BOUQUETS & LINKED BADGES -->
   <!-- ===================================================================== -->
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center luxury-pink-bg px-3">
     <div id="envelope-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap to unfold the wedding invitation"
       class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden shadow-[0_26px_75px_rgba(166,44,87,0.28)] embossed-damask cursor-pointer select-none border border-antique-400/65">
 
-      <!-- 4 Corner Infinity Love Accents -->
-      <svg class="corner-infinity corner-tl" viewBox="0 0 64 64" fill="none">
-        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BE924B" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#C94473" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="14" cy="14" r="2.2" fill="#C94473"/>
-      </svg>
-      <svg class="corner-infinity corner-tr" viewBox="0 0 64 64" fill="none">
-        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BE924B" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#C94473" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="14" cy="14" r="2.2" fill="#C94473"/>
-      </svg>
-      <svg class="corner-infinity corner-bl" viewBox="0 0 64 64" fill="none">
-        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BE924B" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#C94473" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="14" cy="14" r="2.2" fill="#C94473"/>
-      </svg>
-      <svg class="corner-infinity corner-br" viewBox="0 0 64 64" fill="none">
-        <path d="M4 34 V8 C4 5.8 5.8 4 8 4 H34" stroke="#BE924B" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M12 20 C12 12, 24 12, 24 20 C24 28, 36 28, 36 20 C36 12, 48 12, 48 20" stroke="#C94473" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="14" cy="14" r="2.2" fill="#C94473"/>
+      <!-- Correlated Golden Thread Linking Top Badge -> Seal -> Bottom Hindi Box -->
+      <svg class="env-front-copy absolute inset-0 w-full h-full z-25 pointer-events-none" viewBox="0 0 430 820" fill="none">
+        <line x1="215" y1="126" x2="215" y2="395" stroke="#D8B272" stroke-width="1.3" stroke-dasharray="4 5"/>
+        <line x1="215" y1="535" x2="215" y2="682" stroke="#D8B272" stroke-width="1.3" stroke-dasharray="4 5"/>
+        <circle cx="215" cy="126" r="3" fill="#C94473"/>
+        <circle cx="215" cy="682" r="3" fill="#C94473"/>
       </svg>
 
-      <!-- Inner Preview Card (Revealed as all 4 petals open) -->
+      <!-- 4 Corner Pinkish-Whitish Rose Bouquets (Guldasta) -->
+      <svg class="corner-bouquet bouquet-tl" viewBox="0 0 120 120" fill="none">
+        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
+        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
+        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
+        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
+        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
+        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-bouquet bouquet-tr" viewBox="0 0 120 120" fill="none">
+        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
+        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
+        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
+        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
+        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
+        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-bouquet bouquet-bl" viewBox="0 0 120 120" fill="none">
+        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
+        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
+        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
+        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
+        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
+        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-bouquet bouquet-br" viewBox="0 0 120 120" fill="none">
+        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
+        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
+        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
+        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
+        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
+        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Inner Preview Card -->
       <div class="env-inner-preview absolute inset-x-7 top-[20%] bottom-[20%] rounded-3xl bg-white/95 border border-antique-400/65 shadow-xl flex flex-col items-center justify-center text-center p-6 z-10 pointer-events-none">
-        <span class="font-sans text-[10px] uppercase tracking-[0.3em] text-blush-500 font-semibold">Shubh Vivaah</span>
-        <h2 class="font-script text-5xl text-plum-800 mt-2">Neha &amp; Mayank</h2>
+        <span class="font-hindi text-2xl font-bold text-blush-600">शुभ विवाह</span>
+        <h2 class="font-script text-5xl text-plum-800 mt-1">Neha &amp; Mayank</h2>
         <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-antique-400 to-transparent my-3"></div>
         <p class="font-serif italic text-base text-plum-700/90">A celebration of eternal love</p>
       </div>
 
       <!-- 4-SIDE FLOWER PETAL FLAPS -->
-      <!-- Left Petal -->
       <div class="petal-flap petal-left">
         <svg class="w-full h-full drop-shadow-[4px_0_16px_rgba(166,44,87,0.14)]" viewBox="0 0 430 820" preserveAspectRatio="none">
           <defs>
@@ -389,7 +390,6 @@
         </svg>
       </div>
 
-      <!-- Right Petal -->
       <div class="petal-flap petal-right">
         <svg class="w-full h-full drop-shadow-[-4px_0_16px_rgba(166,44,87,0.14)]" viewBox="0 0 430 820" preserveAspectRatio="none">
           <defs>
@@ -402,7 +402,6 @@
         </svg>
       </div>
 
-      <!-- Bottom Petal -->
       <div class="petal-flap petal-bottom">
         <svg class="w-full h-full drop-shadow-[0_-6px_18px_rgba(166,44,87,0.14)]" viewBox="0 0 430 820" preserveAspectRatio="none">
           <defs>
@@ -415,7 +414,6 @@
         </svg>
       </div>
 
-      <!-- Top Petal -->
       <div class="petal-flap petal-top">
         <svg class="w-full h-full drop-shadow-[0_10px_22px_rgba(166,44,87,0.18)]" viewBox="0 0 430 820" preserveAspectRatio="none">
           <defs>
@@ -429,44 +427,37 @@
         </svg>
       </div>
 
-      <!-- Front Header: Clear Wedding Card Look (No Names) -->
-      <div class="env-front-copy absolute top-11 inset-x-8 z-30 flex flex-col items-center text-center pointer-events-none">
-        <div class="invite-card-frame w-full rounded-2xl bg-white/95 border border-antique-400/75 px-5 py-4 relative">
-          <span class="absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-blush-500/70"></span>
-          <span class="absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-blush-500/70"></span>
-          <span class="absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-blush-500/70"></span>
-          <span class="absolute bottom-1.5 right-1.5 w-3 h-3 border-b border-r border-blush-500/70"></span>
+      <!-- Top Front Badge: Wedding Invitation (English) -->
+      <div class="env-front-copy absolute top-14 inset-x-10 z-30 flex flex-col items-center text-center pointer-events-none">
+        <div class="invite-card-frame w-full rounded-2xl bg-white/95 border border-antique-400/80 px-5 py-3 relative">
+          <span class="font-sans text-[11px] uppercase tracking-[0.28em] font-bold shimmer-badge">
+            Wedding Invitation
+          </span>
+        </div>
+      </div>
 
-          <div class="inline-flex items-center gap-2 px-3.5 py-0.5 rounded-full bg-rosepetal-100 border border-blush-400/40 mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-blush-500 animate-ping"></span>
-            <span class="font-sans text-[9.5px] uppercase tracking-[0.26em] font-bold shimmer-badge">
-              Wedding Invitation
-            </span>
+      <!-- N & M Seal + Tap to Open -->
+      <div class="wax-seal-btn absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
+        <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#FFF4D4] via-[#D8B272] to-[#A62C57] seal-pulse flex items-center justify-center relative">
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FFEBF2] to-[#F6C3D5] border-2 border-[#FFFFFF] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="font-serif text-2xl font-bold text-blush-600 tracking-wider">N &amp; M</span>
+            <span class="text-[8px] font-sans uppercase tracking-[0.24em] text-plum-800 font-bold -mt-0.5">UNFOLD</span>
           </div>
-          <p class="font-script text-4xl text-plum-800 leading-tight">
-            Shubh Vivaah
+        </div>
+
+        <div class="mt-4 px-5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-blush-400/50 shadow-sm">
+          <p id="seal-hint-text" class="font-sans text-[10px] uppercase tracking-[0.26em] text-blush-600 font-bold animate-pulse">
+            Tap To Open
           </p>
         </div>
       </div>
 
-      <!-- N + M Infinity Seal with Single-Word "UNFOLD" CTA -->
-      <div class="wax-seal-btn absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
-        <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#FFF4D4] via-[#D8B272] to-[#A62C57] seal-pulse flex items-center justify-center relative">
-          <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FFEBF2] to-[#F6C3D5] border-2 border-[#FFFFFF] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
-            <svg class="w-16 h-11 text-blush-600 relative z-10" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 48 V16 L38 48 V16"/>
-              <path d="M38 16 C48 16, 54 48, 60 48 C66 48, 72 16, 82 16"/>
-              <path d="M82 48 V16 L93 34 L104 16 V48"/>
-              <path d="M24 53 C42 60, 78 60, 96 53" stroke="#BE924B" stroke-width="1.6" stroke-dasharray="2 3"/>
-            </svg>
-            <span class="text-[8px] font-sans uppercase tracking-[0.26em] text-plum-800 font-bold relative z-10 -mt-0.5">UNFOLD</span>
-          </div>
-        </div>
-
-        <div class="mt-5 px-5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-blush-400/50 shadow-sm">
-          <p id="seal-hint-text" class="font-sans text-[10px] uppercase tracking-[0.28em] text-blush-600 font-bold animate-pulse">
-            Tap to Open
-          </p>
+      <!-- Bottom Linked Box: शुभ विवाह (Hindi) -->
+      <div class="env-front-copy absolute bottom-20 inset-x-14 z-30 flex flex-col items-center text-center pointer-events-none">
+        <div class="invite-card-frame w-full rounded-2xl bg-white/95 border border-antique-400/80 px-5 py-2.5 relative">
+          <span class="font-hindi text-2xl font-bold text-plum-900 tracking-wide">
+            शुभ विवाह
+          </span>
         </div>
       </div>
     </div>
@@ -477,7 +468,7 @@
   <!-- ===================================================================== -->
   <main class="max-w-[430px] mx-auto min-h-screen watercolor-paper shadow-[0_0_65px_rgba(166,44,87,0.18)] relative overflow-hidden">
 
-    <!-- SECTION 2 — HERO WITH ANIMATED N+M INFINITY LOVE CREST -->
+    <!-- SECTION 2 — HERO: ORDER & 3D GANESHA BLESSING -->
     <section class="relative min-h-[96svh] flex flex-col items-center justify-between px-6 py-10 text-center overflow-hidden">
       <svg class="absolute top-0 inset-x-0 w-full h-72 pointer-events-none" viewBox="0 0 430 280" fill="none" preserveAspectRatio="xMidYMin slice">
         <defs>
@@ -508,41 +499,68 @@
         <line x1="24" y1="18" x2="24" y2="32" stroke="#642038" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
 
-      <div class="h-10"></div>
+      <div class="h-8"></div>
 
       <div class="hero-emblem-stage relative z-10 flex flex-col items-center justify-center my-auto py-4">
-        <p class="font-sans text-[10px] uppercase tracking-[0.34em] text-antique-600 font-semibold mb-4">
+        <!-- Requested Order: The Wedding Celebration Of Neha & Mayank FIRST -->
+        <p class="font-sans text-[10px] uppercase tracking-[0.32em] text-antique-600 font-semibold mb-1">
           The Wedding Celebration Of
         </p>
+        <h1 class="font-script text-5xl text-plum-800 leading-snug mb-3">
+          Neha &amp; Mayank
+        </h1>
 
-        <div class="relative w-64 h-80 sm:w-72 sm:h-[340px] flex flex-col items-center justify-center">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 340" fill="none">
-            <ellipse cx="140" cy="170" rx="126" ry="156" stroke="#D8B272" stroke-width="1.3" stroke-opacity="0.85"/>
-            <ellipse cx="140" cy="170" rx="116" ry="146" stroke="#E87DA8" stroke-width="0.9" stroke-dasharray="3 4"/>
+        <!-- 3D Ganesha Blessing Couple Crest (Replaces N & M) -->
+        <div class="relative w-64 h-76 flex flex-col items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 320" fill="none">
+            <ellipse cx="140" cy="160" rx="122" ry="146" stroke="#D8B272" stroke-width="1.4" stroke-opacity="0.85"/>
+            <ellipse cx="140" cy="160" rx="112" ry="136" stroke="#E87DA8" stroke-width="0.9" stroke-dasharray="3 4"/>
           </svg>
 
-          <div class="relative z-10 px-6 flex flex-col items-center">
-            <svg class="w-44 h-24 infinity-svg mb-2" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="relative z-10 flex flex-col items-center">
+            <svg class="w-40 h-44 ganesh-3d-blessing" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="infGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#C94473"/>
-                  <stop offset="50%" stop-color="#D8B272"/>
-                  <stop offset="100%" stop-color="#C94473"/>
+                <radialGradient id="auraGrad" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#FFF4D4" stop-opacity="0.95"/>
+                  <stop offset="65%" stop-color="#FCE0EA" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="gold3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF2CC"/>
+                  <stop offset="48%" stop-color="#D8B272"/>
+                  <stop offset="100%" stop-color="#9B702F"/>
                 </linearGradient>
               </defs>
-              <path class="infinity-path" d="M32 76 V30 L68 76 V30 C82 30, 94 76, 110 76 C126 76, 138 30, 152 30 V76 L170 46 L188 76 V30"
-                stroke="url(#infGrad)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M110 40 C106 34, 98 37, 102 44 L110 53 L118 44 C122 37, 114 34, 110 40 Z" fill="#C94473"/>
+              <circle cx="90" cy="86" r="64" fill="url(#auraGrad)"/>
+              <!-- Crown -->
+              <path d="M68 42 L90 16 L112 42 L102 52 L78 52 Z" fill="url(#gold3D)" stroke="#80344E" stroke-width="1.4"/>
+              <!-- Ears -->
+              <path d="M58 64 C30 52, 26 98, 56 108" fill="#FCE0EA" stroke="#A62C57" stroke-width="2.2"/>
+              <path d="M122 64 C150 52, 154 98, 124 108" fill="#FCE0EA" stroke="#A62C57" stroke-width="2.2"/>
+              <!-- Head -->
+              <path d="M58 62 C58 40, 122 40, 122 62 C122 96, 108 114, 90 114 C72 114, 58 96, 58 62 Z" fill="#FFF7FA" stroke="#A62C57" stroke-width="2.2"/>
+              <!-- Tilak & Eyes -->
+              <path d="M90 52 V74" stroke="#C94473" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="75" cy="72" r="3" fill="#491225"/>
+              <circle cx="105" cy="72" r="3" fill="#491225"/>
+              <!-- Trunk -->
+              <path d="M90 80 C90 108, 72 128, 94 142 C108 151, 120 140, 114 128" stroke="#A62C57" stroke-width="7" stroke-linecap="round"/>
+              <path d="M90 80 C90 108, 72 128, 94 142 C108 151, 120 140, 114 128" stroke="#FFF7FA" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Blessing Hands & Couple Heart -->
+              <path d="M52 146 C32 138, 28 116, 44 112" stroke="#D8B272" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M128 146 C148 138, 152 116, 136 112" stroke="#D8B272" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M90 176 C90 176, 62 158, 62 140 C62 129, 73 124, 90 135 C107 124, 118 129, 118 140 C118 158, 90 176, 90 176 Z" fill="#C94473" stroke="url(#gold3D)" stroke-width="2.2"/>
             </svg>
-            <span class="font-sans text-[9.5px] uppercase tracking-[0.3em] text-antique-600 font-medium mb-3">
-              Forever Begins
+            <span class="font-sans text-[9.5px] uppercase tracking-[0.26em] text-blush-600 font-semibold -mt-1">
+              Ganesh Ji Blessings
             </span>
-
-            <h1 class="font-script text-4xl sm:text-5xl text-plum-800 leading-snug">
-              Neha &amp; Mayank
-            </h1>
           </div>
         </div>
+
+        <!-- Requested Order: A New Beginning AFTER the names -->
+        <p class="font-serif italic text-lg text-antique-600 font-semibold mt-3">
+          A New Beginning
+        </p>
       </div>
 
       <div class="relative z-10 w-full pt-4 pb-2 flex flex-col items-center">
@@ -596,11 +614,11 @@
 
     <!-- SECTION 4 — COUNTDOWN -->
     <section class="relative px-6 py-8 text-center reveal">
-      <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-antique-600 font-semibold mb-1">
-        Counting Down To Forever
+      <p class="font-sans text-[10px] uppercase tracking-[0.26em] text-antique-600 font-semibold mb-1">
+        Keep It Warm
       </p>
-      <p class="font-serif italic text-base text-plum-700/85 mb-5">
-        Until the Reception of Barat begins
+      <p class="font-serif italic text-lg text-plum-800 mb-5">
+        Counting Down To Our Wedding
       </p>
 
       <div class="grid grid-cols-4 gap-2.5 max-w-[350px] mx-auto">
