@@ -266,6 +266,31 @@
     #heart-scratch-canvas { touch-action: none; cursor: grab; }
     #heart-scratch-canvas:active { cursor: grabbing; }
   </style>
+<style>
+#envelope-stage{background:radial-gradient(circle,#fff5f8,#f6cbdb)!important;container-type:size;perspective:1400px}
+#envelope-overlay.envelope-dismissed{transition:opacity 1.4s,visibility 1.4s!important}
+.petal-flap{z-index:20;transition:transform 4s cubic-bezier(.45,.05,.35,1) .3s,opacity 1.6s ease 2.6s!important}
+.title3d{position:absolute;left:14%;right:14%;z-index:32;text-align:center;font-weight:700;font-size:clamp(28px,10cqw,44px);line-height:1.2;color:#9e2650;text-shadow:0 1px #fff,0 2px #f7e5c4,0 3px #d8b272,0 4px #ba8c46,0 5px #8f6629,0 11px 14px rgba(93,30,52,.35);animation:tilt 5s ease-in-out infinite;pointer-events:none}
+@keyframes tilt{0%,100%{transform:perspective(600px) rotateY(-9deg)}50%{transform:perspective(600px) rotateY(9deg) scale(1.04)}}
+.env-front-copy,.wax-seal-btn,.bq{transition:opacity 1s}
+.envelope-opened .env-front-copy,.envelope-opened .wax-seal-btn,.envelope-opened .bq{opacity:0!important}
+.bq{position:absolute;z-index:31;pointer-events:none;filter:drop-shadow(0 7px 6px rgba(93,30,52,.3));animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg;scale:1.06}}
+.bless{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity 1s}
+.envelope-opened .bless{opacity:1;z-index:40;transition:opacity 1.6s ease 1.8s,z-index 0s 4s;background:radial-gradient(circle,#fff8ee,#f9dce7)}
+.rays{position:absolute;width:200cqh;height:200cqh;background:repeating-conic-gradient(rgba(216,178,114,.22) 0 6deg,transparent 0 15deg);animation:spin 40s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.g3d{position:relative;width:min(84cqw,54cqh);padding:5px;border-radius:999px 999px 22px 22px;background:linear-gradient(135deg,#fff1c9,#ba8c46,#fff1c9,#8f6629);box-shadow:0 24px 50px rgba(93,30,52,.35),0 0 60px #f7e5c4}
+.g3d img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px}
+.envelope-opened .g3d{animation:rise 5s cubic-bezier(.2,.8,.2,1) 2s both,float 4s ease-in-out 7s infinite}
+@keyframes rise{from{transform:perspective(900px) translateZ(-500px) translateY(90px) rotateX(28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.bless-text{position:relative;margin-top:14px;text-align:center;font-size:clamp(20px,7cqw,28px);font-weight:700;color:#7b314a}
+.bless-text span{display:block;font-size:.7em;color:#8f6629}
+.hero-g{width:min(64vw,250px);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,#fff1c9,#ba8c46,#fff1c9,#8f6629);box-shadow:0 0 0 7px #fff,0 0 0 9px #e87da8,0 18px 34px rgba(158,38,80,.3);margin:8px auto;animation:float 4s ease-in-out infinite}
+.hero-g img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 38%}
+@media (prefers-reduced-motion:reduce){.title3d,.bq,.rays,.hero-g,.g3d{animation:none!important}}
+</style>
 </head>
 <body class="antialiased selection:bg-rosepetal-200 selection:text-plum-900">
 
@@ -320,61 +345,17 @@
       class="relative w-full max-w-[430px] h-full sm:h-[92vh] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden shadow-[0_26px_75px_rgba(166,44,87,0.28)] embossed-damask cursor-pointer select-none border border-antique-400/65">
 
       <!-- Correlated Golden Thread Linking Top Badge -> Seal -> Bottom Hindi Box -->
-      <svg class="env-front-copy absolute inset-0 w-full h-full z-25 pointer-events-none" viewBox="0 0 430 820" fill="none">
-        <line x1="215" y1="126" x2="215" y2="395" stroke="#D8B272" stroke-width="1.3" stroke-dasharray="4 5"/>
-        <line x1="215" y1="535" x2="215" y2="682" stroke="#D8B272" stroke-width="1.3" stroke-dasharray="4 5"/>
-        <circle cx="215" cy="126" r="3" fill="#C94473"/>
-        <circle cx="215" cy="682" r="3" fill="#C94473"/>
-      </svg>
+      
 
       <!-- 4 Corner Pinkish-Whitish Rose Bouquets (Guldasta) -->
-      <svg class="corner-bouquet bouquet-tl" viewBox="0 0 120 120" fill="none">
-        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
-        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
-        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
-        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
-        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
-        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
-      </svg>
-      <svg class="corner-bouquet bouquet-tr" viewBox="0 0 120 120" fill="none">
-        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
-        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
-        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
-        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
-        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
-        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
-      </svg>
-      <svg class="corner-bouquet bouquet-bl" viewBox="0 0 120 120" fill="none">
-        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
-        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
-        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
-        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
-        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
-        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
-      </svg>
-      <svg class="corner-bouquet bouquet-br" viewBox="0 0 120 120" fill="none">
-        <path d="M8 92 Q36 52 88 18" stroke="#7A9E7E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M16 102 Q52 72 104 42" stroke="#8FB092" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="26" cy="52" rx="18" ry="9" transform="rotate(-35 26 52)" fill="#DCEAD8"/>
-        <ellipse cx="56" cy="24" rx="18" ry="9" transform="rotate(-15 56 24)" fill="#DCEAD8"/>
-        <circle cx="38" cy="38" r="18" fill="#FFF7FA" stroke="#E87DA8" stroke-width="1.5"/>
-        <circle cx="38" cy="38" r="9" fill="#F8C8DC"/>
-        <circle cx="68" cy="22" r="13" fill="#F9C6D8" stroke="#C94473" stroke-width="1.2"/>
-        <circle cx="22" cy="72" r="14" fill="#FFFFFF" stroke="#D8B272" stroke-width="1.2"/>
-      </svg>
+      
+      
+      
+      
 
-      <!-- Inner Preview Card -->
-      <div class="env-inner-preview absolute inset-x-7 top-[20%] bottom-[20%] rounded-3xl bg-white/95 border border-antique-400/65 shadow-xl flex flex-col items-center justify-center text-center p-6 z-10 pointer-events-none">
-        <span class="font-hindi text-2xl font-bold text-blush-600">शुभ विवाह</span>
-        <h2 class="font-script text-5xl text-plum-800 mt-1">Neha &amp; Mayank</h2>
-        <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-antique-400 to-transparent my-3"></div>
-        <p class="font-serif italic text-base text-plum-700/90">A celebration of eternal love</p>
+      <div class="bless"><div class="rays"></div>
+        <div class="g3d"><img src="ganesh.jpg" onerror="this.onerror=null;this.src='ganesh.png'" alt="Shri Ganesh ji giving blessings"></div>
+        <p class="bless-text font-hindi">॥ श्री गणेशाय नमः ॥<span>शुभ आशीर्वाद · मंगल विवाह</span></p>
       </div>
 
       <!-- 4-SIDE FLOWER PETAL FLAPS -->
@@ -428,38 +409,22 @@
       </div>
 
       <!-- Top Front Badge: Wedding Invitation (English) -->
-      <div class="env-front-copy absolute top-14 inset-x-10 z-30 flex flex-col items-center text-center pointer-events-none">
-        <div class="invite-card-frame w-full rounded-2xl bg-white/95 border border-antique-400/80 px-5 py-3 relative">
-          <span class="font-sans text-[11px] uppercase tracking-[0.28em] font-bold shimmer-badge">
-            Wedding Invitation
-          </span>
-        </div>
-      </div>
+      <div class="env-front-copy title3d font-serif" style="top:9%">Wedding<br>Invitation</div>
 
       <!-- N & M Seal + Tap to Open -->
       <div class="wax-seal-btn absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center">
         <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-[#FFF4D4] via-[#D8B272] to-[#A62C57] seal-pulse flex items-center justify-center relative">
           <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#FFEBF2] to-[#F6C3D5] border-2 border-[#FFFFFF] shadow-inner flex flex-col items-center justify-center relative overflow-hidden">
-            <span class="font-serif text-2xl font-bold text-blush-600 tracking-wider">N &amp; M</span>
-            <span class="text-[8px] font-sans uppercase tracking-[0.24em] text-plum-800 font-bold -mt-0.5">UNFOLD</span>
+            <span class="font-serif text-2xl font-bold text-blush-600">N &amp; M</span><span id="seal-hint-text" class="text-[10px] font-bold text-plum-800">Tap to open</span>
+            
           </div>
         </div>
 
-        <div class="mt-4 px-5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-blush-400/50 shadow-sm">
-          <p id="seal-hint-text" class="font-sans text-[10px] uppercase tracking-[0.26em] text-blush-600 font-bold animate-pulse">
-            Tap To Open
-          </p>
-        </div>
+        
       </div>
 
       <!-- Bottom Linked Box: शुभ विवाह (Hindi) -->
-      <div class="env-front-copy absolute bottom-20 inset-x-14 z-30 flex flex-col items-center text-center pointer-events-none">
-        <div class="invite-card-frame w-full rounded-2xl bg-white/95 border border-antique-400/80 px-5 py-2.5 relative">
-          <span class="font-hindi text-2xl font-bold text-plum-900 tracking-wide">
-            शुभ विवाह
-          </span>
-        </div>
-      </div>
+      <div class="env-front-copy title3d font-hindi" style="bottom:9%">शुभ<br>विवाह</div>
     </div>
   </div>
 
@@ -469,7 +434,7 @@
   <main class="max-w-[430px] mx-auto min-h-screen watercolor-paper shadow-[0_0_65px_rgba(166,44,87,0.18)] relative overflow-hidden">
 
     <!-- SECTION 2 — HERO: ORDER & 3D GANESHA BLESSING -->
-    <section class="relative min-h-[96svh] flex flex-col items-center justify-between px-6 py-10 text-center overflow-hidden">
+    <section class="relative flex flex-col items-center gap-4 px-6 py-10 text-center overflow-hidden">
       <svg class="absolute top-0 inset-x-0 w-full h-72 pointer-events-none" viewBox="0 0 430 280" fill="none" preserveAspectRatio="xMidYMin slice">
         <defs>
           <radialGradient id="wcRose" cx="50%" cy="50%" r="50%">
@@ -511,51 +476,7 @@
         </h1>
 
         <!-- 3D Ganesha Blessing Couple Crest (Replaces N & M) -->
-        <div class="relative w-64 h-76 flex flex-col items-center justify-center">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 320" fill="none">
-            <ellipse cx="140" cy="160" rx="122" ry="146" stroke="#D8B272" stroke-width="1.4" stroke-opacity="0.85"/>
-            <ellipse cx="140" cy="160" rx="112" ry="136" stroke="#E87DA8" stroke-width="0.9" stroke-dasharray="3 4"/>
-          </svg>
-
-          <div class="relative z-10 flex flex-col items-center">
-            <svg class="w-40 h-44 ganesh-3d-blessing" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="auraGrad" cx="50%" cy="45%" r="55%">
-                  <stop offset="0%" stop-color="#FFF4D4" stop-opacity="0.95"/>
-                  <stop offset="65%" stop-color="#FCE0EA" stop-opacity="0.6"/>
-                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="gold3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF2CC"/>
-                  <stop offset="48%" stop-color="#D8B272"/>
-                  <stop offset="100%" stop-color="#9B702F"/>
-                </linearGradient>
-              </defs>
-              <circle cx="90" cy="86" r="64" fill="url(#auraGrad)"/>
-              <!-- Crown -->
-              <path d="M68 42 L90 16 L112 42 L102 52 L78 52 Z" fill="url(#gold3D)" stroke="#80344E" stroke-width="1.4"/>
-              <!-- Ears -->
-              <path d="M58 64 C30 52, 26 98, 56 108" fill="#FCE0EA" stroke="#A62C57" stroke-width="2.2"/>
-              <path d="M122 64 C150 52, 154 98, 124 108" fill="#FCE0EA" stroke="#A62C57" stroke-width="2.2"/>
-              <!-- Head -->
-              <path d="M58 62 C58 40, 122 40, 122 62 C122 96, 108 114, 90 114 C72 114, 58 96, 58 62 Z" fill="#FFF7FA" stroke="#A62C57" stroke-width="2.2"/>
-              <!-- Tilak & Eyes -->
-              <path d="M90 52 V74" stroke="#C94473" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="75" cy="72" r="3" fill="#491225"/>
-              <circle cx="105" cy="72" r="3" fill="#491225"/>
-              <!-- Trunk -->
-              <path d="M90 80 C90 108, 72 128, 94 142 C108 151, 120 140, 114 128" stroke="#A62C57" stroke-width="7" stroke-linecap="round"/>
-              <path d="M90 80 C90 108, 72 128, 94 142 C108 151, 120 140, 114 128" stroke="#FFF7FA" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Blessing Hands & Couple Heart -->
-              <path d="M52 146 C32 138, 28 116, 44 112" stroke="#D8B272" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M128 146 C148 138, 152 116, 136 112" stroke="#D8B272" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M90 176 C90 176, 62 158, 62 140 C62 129, 73 124, 90 135 C107 124, 118 129, 118 140 C118 158, 90 176, 90 176 Z" fill="#C94473" stroke="url(#gold3D)" stroke-width="2.2"/>
-            </svg>
-            <span class="font-sans text-[9.5px] uppercase tracking-[0.26em] text-blush-600 font-semibold -mt-1">
-              Ganesh Ji Blessings
-            </span>
-          </div>
-        </div>
+        <div class="hero-g"><img src="ganesh.jpg" onerror="this.onerror=null;this.src='ganesh.png'" alt="Shri Ganesh ji"></div>
 
         <!-- Requested Order: A New Beginning AFTER the names -->
         <p class="font-serif italic text-lg text-antique-600 font-semibold mt-3">
@@ -647,8 +568,8 @@
         || श्री गणेशाय नमः ||
       </p>
       <p class="font-hindi text-xs leading-relaxed text-plum-800/90 mt-2 max-w-[330px] mx-auto">
-        मंगलम् भगवान विष्णु, मंगलम् गरुड़ध्वजः।<br />
-        मंगलम् पुण्डरीकाक्षः, मंगलाय तनोऽहरि ॥
+        मङ्गलं भगवान् विष्णुः, मङ्गलं गरुडध्वजः।<br />
+        मङ्गलं पुण्डरीकाक्षः, मङ्गलाय तनो हरिः ॥
       </p>
 
       <div class="flex items-center justify-center gap-3 my-6">
@@ -755,7 +676,7 @@
             <span>Dinner</span><span class="font-semibold">08:00 PM</span>
           </div>
           <div class="flex items-center justify-between text-xs font-sans text-plum-800">
-            <span>Doli</span><span class="font-serif italic text-sm font-semibold text-antique-600">Taro Ki Chown Mei</span>
+            <span>Doli</span><span class="font-serif italic text-sm font-semibold text-antique-600">Taaron Ki Chhaon Mein</span>
           </div>
         </div>
 
@@ -786,7 +707,7 @@
       <p class="font-hindi text-xs leading-relaxed text-plum-800/90 max-w-[320px] mx-auto mb-5">
         || श्री गणेशाय नमः ||<br />
         वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः।<br />
-        निर्विघ्नं कुरुमेदेव, सर्वकार्येषु सर्वदा ॥
+        निर्विघ्नं कुरु मे देव, सर्वकार्येषु सर्वदा ॥
       </p>
 
       <p class="font-serif italic text-[19px] leading-relaxed text-plum-800 max-w-[330px] mx-auto">
@@ -1017,16 +938,16 @@
     function openEnvelope() {
       if (envelopeHasOpened) return;
       envelopeHasOpened = true;
-      document.getElementById('seal-hint-text').textContent = 'Unfolding...';
+      document.getElementById('seal-hint-text').textContent = 'Opening…';
       document.getElementById('envelope-stage').classList.add('envelope-opened');
-      document.getElementById('envelope-overlay').classList.add('envelope-dismissed');
       triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2);
       playBackgroundMusic();
 
       setTimeout(() => {
+        document.getElementById('envelope-overlay').classList.add('envelope-dismissed');
         document.body.classList.add('invite-ready');
         initHeartScratchCard();
-      }, 2700);
+      }, 10000);
     }
 
     let heartRevealed = false;
@@ -1158,7 +1079,7 @@
             'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
             'DTSTART:20270125T073000Z','DTEND:20270125T183000Z',
             'SUMMARY:Neha & Mayank — The Wedding Ceremony',
-            'DESCRIPTION:Bhaat (01:00 PM), Chaak (02:00 PM), Reception of Barat (07:00 PM), Dinner (08:00 PM), Doli (Taro Ki Chown Mei).',
+            'DESCRIPTION:Bhaat (01:00 PM), Chaak (02:00 PM), Reception of Barat (07:00 PM), Dinner (08:00 PM), Doli (Taaron Ki Chhaon Mein).',
             'LOCATION:Shiven Rudvvik Farms, Main Jhatikra More, Najafgarh-Chawla Road, Najafgarh, New Delhi-110043',
             'END:VEVENT','END:VCALENDAR'
           ].join('\r\n');
@@ -1211,5 +1132,14 @@
       if (!heartRevealed) initHeartScratchCard();
     });
   </script>
+<script>
+(()=>{const P=['#e0648c','#f0a3bb','#a8305a','#e9c99a'],L='#8a9457';
+const rose=(x,y,r,c)=>{let o='';[[7,1,0,'#ffe4ec'],[6,.8,28,c],[5,.6,5,'#ffd1df'],[4,.42,40,c]].forEach(([n,k,f,col])=>{for(let i=0;i<n;i++)o+=`<path transform="rotate(${f+i*360/n}) scale(${k})" d="M0 0C-48-8-44-46-14-48Q0-40 14-48C44-46 48-8 0 0Z" fill="${col}" stroke="${c}" stroke-width="2"/>`});return `<g transform="translate(${x} ${y}) scale(${r/48})">${o}<circle r="6" fill="${c}"/></g>`};
+const st=document.getElementById('envelope-stage');
+// left%, top%, width% of envelope
+[[-16,-7,50],[66,-7,50],[-16,74,50],[66,74,50],[-15,25,34],[81,25,34],[-18,44,38],[80,44,38],[-15,62,34],[81,62,34],[20,-6,24],[56,-6,24],[20,90,24],[56,90,24]].forEach(([x,y,w],n)=>{
+let a='';for(let i=0;i<9;i++)a+=`<path transform="translate(100 100) rotate(${i*40+n*13})" d="M0-30Q24-62 0-97Q-24-62 0-30Z" fill="${i%3?L:'#d8b272'}"/>`;
+st.insertAdjacentHTML('beforeend',`<svg class="bq" viewBox="0 0 200 200" style="left:${x}%;top:${y}%;width:${w}%;animation-delay:-${n*.6}s">${a}${rose(134,78,34,P[(n+1)%4])}${rose(66,128,28,P[(n+2)%4])}${rose(96,98,46,P[n%4])}</svg>`)});})();
+</script>
 </body>
 </html>
